@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { useUser }   from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
 import { Users, FolderOpen, CreditCard, TrendingUp, Trash2, Edit3, RefreshCw } from 'lucide-react'
-import { supabase }  from '@/lib/supabase'
 import { formatCurrency, formatDate } from '@/lib/utils'
 import { toast }     from 'sonner'
 import { PROJECT_STATUS_CONFIG, PAYMENT_STATUS_CONFIG } from '@/types/config'
@@ -17,31 +16,34 @@ export default function AdminPage() {
   const [payments, setPayments] = useState<any[]>([])
   const [loading, setLoading]   = useState(true)
   const [tab, setTab]           = useState<'overview'|'users'|'projects'|'payments'>('overview')
-  const isAdmin = user?.emailAddresses?.[0]?.emailAddress === process.env.NEXT_PUBLIC_ADMIN_EMAIL
-
-  useEffect(() => { if (!isAdmin && user) { router.push('/dashboard') } }, [isAdmin, user])
-
+  // All admin data now comes from server routes that verify the admin role on every request.
+  // The browser never reads or writes these tables directly.
   const fetchAll = async () => {
     setLoading(true)
-    const [{ data:u },{ data:p },{ data:pay }] = await Promise.all([
-      supabase.from('profiles').select('*').order('created_at', { ascending:false }),
-      supabase.from('projects').select('*').order('created_at', { ascending:false }),
-      supabase.from('payments').select('*, projects(title)').order('created_at', { ascending:false }),
-    ])
-    setUsers(u||[]); setProjects(p||[]); setPayments(pay||[])
-    setLoading(false)
+    try {
+      const res = await fetch('/api/admin/overview', { cache: 'no-store' })
+      if (res.status === 401 || res.status === 403) { router.push('/dashboard'); return }
+      const data = await res.json()
+      if (!res.ok) throw new Error(data?.error)
+      setUsers(data.users); setProjects(data.projects); setPayments(data.payments)
+    } catch {
+      toast.error('Could not load admin data')
+    } finally {
+      setLoading(false)
+    }
   }
 
-  useEffect(() => { fetchAll() }, [])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (user) fetchAll() }, [user])
 
   const updateRole = async (id: string, role: string) => {
-    const { error } = await supabase.from('profiles').update({ role }).eq('id', id)
-    if (error) toast.error('Failed'); else { toast.success('Role updated!'); fetchAll() }
+    const res = await fetch(`/api/admin/users/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role }) })
+    if (!res.ok) toast.error('Failed'); else { toast.success('Role updated!'); fetchAll() }
   }
   const deleteProject = async (id: string) => {
     if (!confirm('Delete this project?')) return
-    await supabase.from('projects').delete().eq('id', id)
-    toast.success('Deleted'); fetchAll()
+    const res = await fetch(`/api/admin/projects/${id}`, { method: 'DELETE' })
+    if (!res.ok) toast.error('Delete failed'); else { toast.success('Deleted'); fetchAll() }
   }
 
   const totalRevenue = payments.filter(p=>p.status==='paid').reduce((s,p)=>s+p.amount,0)

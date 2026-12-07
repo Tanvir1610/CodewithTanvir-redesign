@@ -1,4 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { clientIp, rateLimit } from '@/lib/server/rateLimit'
+
+const MAX_MESSAGES = 12
+const MAX_CHARS = 2000
+
+type ChatMsg = { role: 'user' | 'assistant'; content: string }
 
 const SYSTEM_PROMPT = `You are an AI assistant for CodewithTanvir, a premium digital product studio run by Tanvir.
 
@@ -21,14 +27,30 @@ Timeline:
 - Full product: 6–12 weeks
 - Design only: 1–3 weeks
 
-Contact: vhoratanvir1610@gmail.com
+Contact: vhoratanvir1610@gmail.com (or the contact form at /contact)
 Response time: within 24 hours
 
 Be concise, professional, and helpful. Encourage the visitor to reach out via the contact page or email.`
 
 export async function POST(req: NextRequest) {
   try {
-    const { messages } = await req.json()
+    const rl = rateLimit(`chat:${clientIp(req)}`, 15, 60_000)
+    if (!rl.ok) return NextResponse.json({ reply: 'You are sending messages too quickly — please wait a minute.' }, { status: 429 })
+
+    const body = await req.json().catch(() => null)
+    const raw: unknown[] = Array.isArray(body?.messages) ? body.messages : []
+    // Only keep well-formed user/assistant turns, cap count and length (cost + abuse control)
+    const messages: ChatMsg[] = raw
+      .filter((m): m is ChatMsg => !!m && typeof m === 'object'
+        && ((m as ChatMsg).role === 'user' || (m as ChatMsg).role === 'assistant')
+        && typeof (m as ChatMsg).content === 'string')
+      .map(m => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }))
+      .slice(-MAX_MESSAGES)
+    while (messages.length && messages[0].role !== 'user') messages.shift()
+    if (!messages.length) return NextResponse.json({ reply: 'Please type a message.' }, { status: 400 })
+    if (!process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY.startsWith('your_')) {
+      return NextResponse.json({ reply: 'The assistant is offline right now. Please use the contact page or email vhoratanvir1610@gmail.com.' })
+    }
 
     const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -41,12 +63,7 @@ export async function POST(req: NextRequest) {
         model: 'claude-haiku-4-5-20251001',
         max_tokens: 400,
         system: SYSTEM_PROMPT,
-        messages: messages
-          .filter((m: { role: string }) => m.role !== 'system')
-          .map((m: { role: string; content: string }) => ({
-            role: m.role,
-            content: m.content,
-          })),
+        messages,
       }),
     })
 
