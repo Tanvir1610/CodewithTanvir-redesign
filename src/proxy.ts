@@ -7,8 +7,10 @@ import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
  */
 const isProtectedRoute = createRouteMatcher([
   '/dashboard(.*)',
+  '/api/admin(.*)',
   '/api/razorpay/verify(.*)',
-  '/api/course(.*)',
+  '/api/course/content(.*)',
+  '/api/course/enrollment-status(.*)',
 ])
 
 export default clerkMiddleware(async (auth, req) => {

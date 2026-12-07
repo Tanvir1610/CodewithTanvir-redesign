@@ -1,98 +1,101 @@
 import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
-import { createClient } from '@supabase/supabase-js'
+import Razorpay from 'razorpay'
 import { auth } from '@clerk/nextjs/server'
+import { z } from 'zod'
+import { getSupabaseAdmin, ServerConfigError } from '@/lib/server/supabaseAdmin'
+import { COURSES } from '@/lib/server/courses'
 
+const Body = z.object({
+  razorpay_order_id: z.string().min(1).max(64),
+  razorpay_payment_id: z.string().min(1).max(64),
+  razorpay_signature: z.string().min(1).max(256),
+})
+
+function safeEqual(a: string, b: string) {
+  const ab = Buffer.from(a), bb = Buffer.from(b)
+  return ab.length === bb.length && crypto.timingSafeEqual(ab, bb)
+}
+
+/**
+ * Verifies a payment and grants access.
+ * Everything that matters (what was bought, by whom, for how much) is read from Razorpay's
+ * own order + payment records — never from the request body — so it can't be forged.
+ */
 export async function POST(req: NextRequest) {
+  let paymentId = ''
   try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    const razorpaySecret = process.env.RAZORPAY_KEY_SECRET
-
-    if (!supabaseUrl || !supabaseKey || !razorpaySecret) {
-      console.error('Missing env vars for verify route: SUPABASE_URL / SUPABASE_KEY / RAZORPAY_KEY_SECRET')
-      return NextResponse.json(
-        { success: false, error: 'Server is not configured correctly. Contact tanvir@codewithtanvir.in' },
-        { status: 500 }
-      )
-    }
-
-    const supabaseAdmin = createClient(supabaseUrl, supabaseKey)
-
     const { userId } = await auth()
+    if (!userId) return NextResponse.json({ success: false, error: 'Not signed in' }, { status: 401 })
 
-    const {
-      razorpay_order_id,
-      razorpay_payment_id,
-      razorpay_signature,
-      type,          // 'course' | 'invoice' | 'project'
-      amount,
-      email,
-      name,
-      description,
-      courseCode,
-      courseSlug,
-      invoiceId,
-    } = await req.json()
+    const keyId = process.env.RAZORPAY_KEY_ID
+    const keySecret = process.env.RAZORPAY_KEY_SECRET
+    if (!keyId || !keySecret) throw new ServerConfigError('Razorpay keys missing')
 
-    // ── Verify signature ──
-    const body     = `${razorpay_order_id}|${razorpay_payment_id}`
-    const expected = crypto
-      .createHmac('sha256', razorpaySecret)
-      .update(body)
-      .digest('hex')
+    const parsed = Body.safeParse(await req.json().catch(() => null))
+    if (!parsed.success) return NextResponse.json({ success: false, error: 'Invalid request' }, { status: 400 })
+    const { razorpay_order_id: orderId, razorpay_payment_id, razorpay_signature } = parsed.data
+    paymentId = razorpay_payment_id
 
-    if (expected !== razorpay_signature) {
+    // 1. Signature proves Razorpay issued this order/payment pair
+    const expected = crypto.createHmac('sha256', keySecret).update(`${orderId}|${paymentId}`).digest('hex')
+    if (!safeEqual(expected, razorpay_signature)) {
       return NextResponse.json({ success: false, error: 'Invalid signature' }, { status: 400 })
     }
 
-    // ── Save raw payment record ──
-    const record = {
-      razorpay_order_id,
-      razorpay_payment_id,
-      amount_inr:  amount / 100,
-      type:        type || 'general',
-      clerk_id:    userId || null,
-      email:       email || null,
-      name:        name  || null,
-      description: description || null,
-      course_code: courseCode  || null,
-      invoice_id:  invoiceId   || null,
-      status:      'paid',
-      paid_at:     new Date().toISOString(),
-    }
-    const { error: payErr } = await supabaseAdmin.from('razorpay_payments').insert(record)
-    if (payErr) console.error('Supabase razorpay_payments insert error:', payErr)
+    // 2. Read the truth from Razorpay
+    const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret })
+    const [order, payment] = await Promise.all([razorpay.orders.fetch(orderId), razorpay.payments.fetch(paymentId)])
+    const notes = (order.notes ?? {}) as Record<string, string>
 
-    // ── If this is a course purchase, grant enrollment ──
-    if (type === 'course' && userId) {
-      const { error: enrollErr } = await supabaseAdmin.from('course_enrollments').upsert(
-        {
-          clerk_id:    userId,
-          course_slug: courseSlug || 'sales-bizdev-junior',
-          email,
-          name,
-          amount_paid: amount / 100,
-          payment_id:  razorpay_payment_id,
-          status:      'active',
-          enrolled_at: new Date().toISOString(),
-        },
-        { onConflict: 'clerk_id,course_slug' }
-      )
-      if (enrollErr) console.error('Supabase course_enrollments upsert error:', enrollErr)
+    if (payment.order_id !== orderId) return NextResponse.json({ success: false, error: 'Payment does not match order' }, { status: 400 })
+    if (!['captured', 'authorized'].includes(String(payment.status))) {
+      return NextResponse.json({ success: false, error: `Payment not completed (${payment.status})` }, { status: 400 })
     }
+    if (Number(payment.amount) !== Number(order.amount)) return NextResponse.json({ success: false, error: 'Amount mismatch' }, { status: 400 })
+    if (notes.clerk_id !== userId) return NextResponse.json({ success: false, error: 'This payment belongs to a different account' }, { status: 403 })
 
-    // ── If paying a specific invoice, mark it paid ──
-    if (invoiceId) {
-      await supabaseAdmin
-        .from('payments')
-        .update({ status: 'paid', paid_at: new Date().toISOString() })
-        .eq('id', invoiceId)
-    }
+    const course = notes.type === 'course' ? COURSES[notes.course_slug] : undefined
+    if (!course) return NextResponse.json({ success: false, error: 'Unknown product' }, { status: 400 })
 
-    return NextResponse.json({ success: true, paymentId: razorpay_payment_id })
-  } catch (err: any) {
+    const amountInr = Number(order.amount) / 100
+    const email = notes.email || (payment.email as string | undefined) || null
+    const name = notes.name || null
+    const db = getSupabaseAdmin()
+
+    // 3. Record payment (idempotent: unique razorpay_payment_id)
+    const { error: payErr } = await db.from('razorpay_payments').upsert({
+      razorpay_order_id: orderId,
+      razorpay_payment_id: paymentId,
+      amount_inr: amountInr,
+      type: 'course',
+      clerk_id: userId,
+      email, name,
+      description: course.title,
+      course_code: notes.coupon || null,
+      status: 'paid',
+      paid_at: new Date().toISOString(),
+    }, { onConflict: 'razorpay_payment_id' })
+    if (payErr) throw payErr
+
+    // 4. Grant enrollment
+    const { error: enrollErr } = await db.from('course_enrollments').upsert({
+      clerk_id: userId,
+      course_slug: course.slug,
+      email, name,
+      amount_paid: amountInr,
+      payment_id: paymentId,
+      status: 'active',
+      enrolled_at: new Date().toISOString(),
+    }, { onConflict: 'clerk_id,course_slug' })
+    if (enrollErr) throw enrollErr
+
+    return NextResponse.json({ success: true, paymentId })
+  } catch (err) {
     console.error('Verify error:', err)
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 })
+    const msg = paymentId
+      ? `Payment received but we could not activate access automatically. Please email vhoratanvir1610@gmail.com with payment ID ${paymentId}.`
+      : 'Verification failed. Please contact vhoratanvir1610@gmail.com.'
+    return NextResponse.json({ success: false, error: msg }, { status: 500 })
   }
 }

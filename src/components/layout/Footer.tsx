@@ -22,7 +22,8 @@ const footerLinks: Record<string, { label: string; href: string }[]> = {
   Company: [
     { label: 'About',    href: '/about'    },
     { label: 'Services', href: '/services' },
-    { label: 'Career',   href: '/career'   },
+    { label: 'Careers',  href: '/careers'  },
+    { label: 'Academy',  href: '/academy/sales-bizdev' },
     { label: 'Contact',  href: '/contact'  },
   ],
   Services: SERVICES.slice(0, 5).map(s => ({ label: s.title.replace(' Development', ''), href: `/services#${s.slug}` })),

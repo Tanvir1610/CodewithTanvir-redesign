@@ -153,9 +153,4 @@ export type Database = {
   }
 }
 
-// Server-side admin client (uses service role key if set, anon key otherwise)
-export const supabaseAdmin = createClient(
-  supabaseUrl,
-  process.env.SUPABASE_SERVICE_ROLE_KEY ?? supabaseAnonKey,
-  { auth: { persistSession: false } }
-)
+// Server-side code must use getSupabaseAdmin() from '@/lib/server/supabaseAdmin' (service role, never falls back to the anon key).

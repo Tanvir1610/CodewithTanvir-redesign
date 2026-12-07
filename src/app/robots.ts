@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE } from '@/lib/site'
 
-const PRIVATE = ['/dashboard', '/api/', '/sign-in', '/sign-up']
+const PRIVATE = ['/dashboard', '/api/', '/sign-in', '/sign-up', '/application-status']
 
 // AI search / answer-engine crawlers are explicitly welcomed so the studio can be
 // cited in ChatGPT, Claude, Perplexity, Gemini, Copilot and Apple Intelligence answers.

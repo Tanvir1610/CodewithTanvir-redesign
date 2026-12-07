@@ -15,19 +15,18 @@ import {
 import { toast } from 'sonner'
 import { CAREER_FAQS as faqs } from './faqs'
 
-const FULL_PRICE       = 1000   // INR
-const DISCOUNTED_PRICE = 500    // INR
-const VALID_CODE       = 'CWT2024'
+// Display price only — the amount actually charged is calculated on the server (/api/course/quote, /api/razorpay/create-order).
+const FULL_PRICE  = 1000   // INR
+const COURSE_SLUG = 'sales-bizdev-junior'
 
+// Public lesson outline. Video IDs are NOT included here; they are served only to enrolled users by /api/course/content.
 const videos = [
   {
-    id: 'StVqS0jD7Ls', si: 'J1kmjdlkkFYmwTE0',
     title: 'Sales Fundamentals & Client Acquisition',
     desc:  'Learn the core principles of sales, client outreach, and building a pipeline from scratch.',
     duration: '45 min',
   },
   {
-    id: 'xQuKdFNK7tk', si: '82mOJrraY1eKEPzr',
     title: 'Business Development Strategy',
     desc:  'Master how to identify opportunities, pitch services, and close high-value deals.',
     duration: '38 min',
@@ -44,7 +43,7 @@ const includes = [
 ]
 
 
-export default function CareerPage() {
+export default function SalesBizDevCoursePage() {
   const { user, isSignedIn } = useUser()
   const [code, setCode]               = useState('')
   const [applied, setApplied]         = useState(false)
@@ -56,13 +55,29 @@ export default function CareerPage() {
   const [paid, setPaid]               = useState(false)
   const [paymentId, setPaymentId]     = useState('')
 
-  const applyCode = () => {
-    if (code.trim().toUpperCase() === VALID_CODE) {
-      setApplied(true)
-      setPrice(DISCOUNTED_PRICE)
-      toast.success('Code applied! ₹500 OFF unlocked 🎉')
-    } else {
-      toast.error('Invalid code. Follow @CodewithTanvir on Instagram for valid codes.')
+  const [appliedCode, setAppliedCode] = useState('')
+  const [checking, setChecking]       = useState(false)
+
+  // Coupon is validated on the server, so valid codes are never shipped in the page's JavaScript.
+  const applyCode = async () => {
+    if (!code.trim() || checking) return
+    setChecking(true)
+    try {
+      const res = await fetch('/api/course/quote', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: COURSE_SLUG, coupon: code.trim() }),
+      })
+      const q = await res.json()
+      if (res.ok && q.couponApplied) {
+        setApplied(true); setAppliedCode(q.couponApplied); setPrice(q.price)
+        toast.success(`Code applied! ₹${q.discount} OFF unlocked 🎉`)
+      } else {
+        toast.error(q?.error || 'Invalid code. Follow @CodewithTanvir on Instagram for valid codes.')
+      }
+    } catch {
+      toast.error('Could not check the code. Please try again.')
+    } finally {
+      setChecking(false)
     }
   }
 
@@ -127,7 +142,7 @@ export default function CareerPage() {
 
             <div style={{ display:'flex', flexDirection:'column', gap:20 }}>
               {videos.map((v, i) => (
-                <motion.div key={v.id} initial={{ opacity:0, y:16 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:i*0.1 }}>
+                <motion.div key={v.title} initial={{ opacity:0, y:16 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:i*0.1 }}>
                   <div style={{ border:'1px solid var(--border)', background:'var(--bg2)', overflow:'hidden' }}>
                     <div style={{ padding:'20px 24px', display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:16, flexWrap:'wrap' }}>
                       <div style={{ flex:1, minWidth:200 }}>
@@ -146,11 +161,7 @@ export default function CareerPage() {
                     </div>
                     {/* Blurred preview strip */}
                     <div style={{ borderTop:'1px solid var(--border)', position:'relative', height:120, overflow:'hidden' }}>
-                      <img
-                        src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`}
-                        alt={v.title}
-                        style={{ width:'100%', height:'100%', objectFit:'cover', filter:'blur(8px) brightness(0.4)' }}
-                      />
+                      <div aria-hidden style={{ width:'100%', height:'100%', background:'linear-gradient(135deg, rgba(91,132,255,0.25), rgba(162,107,255,0.2))', filter:'blur(2px)' }} />
                       <div style={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:6 }}>
                         <Lock size={18} style={{ color:'rgba(255,255,255,0.7)' }} />
                         <span style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, color:'rgba(255,255,255,0.7)', letterSpacing:'0.15em', textTransform:'uppercase' }}>Enroll to unlock</span>
@@ -202,8 +213,8 @@ export default function CareerPage() {
                     <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 12, color:'var(--fg3)', letterSpacing:'0.1em', marginTop:8 }}>
                       PAYMENT ID: {paymentId}
                     </div>
-                    <a href="mailto:tanvir@codewithtanvir.in" style={{ display:'inline-block', marginTop:14, fontSize:12, color:'var(--accent)', textDecoration:'none' }}>
-                      Questions? tanvir@codewithtanvir.in
+                    <a href="mailto:vhoratanvir1610@gmail.com" style={{ display:'inline-block', marginTop:14, fontSize:12, color:'var(--accent)', textDecoration:'none' }}>
+                      Questions? vhoratanvir1610@gmail.com
                     </a>
                   </motion.div>
                 ) : (
@@ -242,8 +253,8 @@ export default function CareerPage() {
                         </label>
                         <div style={{ display:'flex', gap:0 }}>
                           <input value={code} onChange={e => setCode(e.target.value.toUpperCase())} onKeyDown={e => e.key==='Enter'&&applyCode()}
-                            placeholder="E.g. CWT2024" style={{ ...inp, flex:1, borderRight:'none', fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', fontSize:12, minWidth:0 }} />
-                          <button onClick={applyCode} style={{ padding:'10px 16px', background:'var(--fg)', color:'var(--bg)', border:'none', cursor:'pointer', fontFamily:"'Space Mono',monospace", fontSize: 12, letterSpacing:'0.1em', textTransform:'uppercase', flexShrink:0 }}>Apply</button>
+                            placeholder="Enter code" style={{ ...inp, flex:1, borderRight:'none', fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', fontSize:12, minWidth:0 }} />
+                          <button onClick={applyCode} disabled={checking} style={{ padding:'10px 16px', background:'var(--fg)', color:'var(--bg)', border:'none', cursor:'pointer', fontFamily:"'Space Mono',monospace", fontSize: 12, letterSpacing:'0.1em', textTransform:'uppercase', flexShrink:0 }}>Apply</button>
                         </div>
                         <p style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, color:'var(--fg3)', marginTop:7, letterSpacing:'0.08em' }}>
                           Get codes via Instagram @CodewithTanvir
@@ -255,7 +266,7 @@ export default function CareerPage() {
                       <div style={{ marginBottom:20, padding:'11px 14px', border:'1px solid rgba(0,200,122,0.25)', background:'rgba(0,200,122,0.05)', display:'flex', alignItems:'center', gap:10 }}>
                         <CheckCircle size={13} style={{ color:'#00c87a', flexShrink:0 }} />
                         <div>
-                          <div style={{ color:'#00c87a', fontSize:12, fontWeight:600 }}>Code "{VALID_CODE}" applied — ₹500 saved</div>
+                          <div style={{ color:'#00c87a', fontSize:12, fontWeight:600 }}>Code &ldquo;{appliedCode}&rdquo; applied — ₹{FULL_PRICE - price} saved</div>
                           <div style={{ color:'var(--fg3)', fontSize: 12, fontFamily:"'Space Mono',monospace", marginTop:1 }}>Discount will reflect in Razorpay checkout</div>
                         </div>
                       </div>
@@ -275,14 +286,12 @@ export default function CareerPage() {
 
                     {/* Pay button */}
                     <RazorpayButton
-                      amount={price}
+                      courseSlug={COURSE_SLUG}
+                      coupon={applied ? appliedCode : undefined}
                       label={`Enroll Now — ₹${price}`}
                       description="Sales & Business Development Junior Course — CodewithTanvir"
                       name={buyerName}
                       email={buyerEmail}
-                      type="course"
-                      courseCode={applied ? VALID_CODE : undefined}
-                      courseSlug="sales-bizdev-junior"
                       onSuccess={handlePaymentSuccess}
                       disabled={!buyerName.trim() || !buyerEmail.trim() || !isSignedIn}
                       style={{ width:'100%', padding:'14px 24px', fontSize:11 }}
@@ -384,7 +393,7 @@ export default function CareerPage() {
             </div>
             <p style={{ color:'var(--fg2)', fontSize:15, marginBottom:32, maxWidth:440, margin:'0 auto 32px' }}>Reach out directly. We respond within 24 hours.</p>
             <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap' }}>
-              <a href="mailto:tanvir@codewithtanvir.in" className="btn-solid" style={{ display:'flex', alignItems:'center', gap:8 }}>Email Us</a>
+              <a href="mailto:vhoratanvir1610@gmail.com" className="btn-solid" style={{ display:'flex', alignItems:'center', gap:8 }}>Email Us</a>
               <a href="https://www.instagram.com/CodewithTanvir" target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ display:'flex', alignItems:'center', gap:8 }}>@CodewithTanvir</a>
               <a href="https://www.linkedin.com/in/tanvir-vhora-400086414/" target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ display:'flex', alignItems:'center', gap:8 }}>LinkedIn</a>
             </div>
