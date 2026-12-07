@@ -6,7 +6,6 @@ import { Footer }        from '@/components/layout/Footer'
 import { Chatbot }       from '@/components/shared/Chatbot'
 import { ClientEffects } from '@/components/shared/ClientEffects'
 import { toast }         from 'sonner'
-import { supabase }      from '@/lib/supabase'
 import { SITE, SERVICES } from '@/lib/site'
 import { Mail, Clock, Globe2, Send, CheckCircle2, Loader2 } from 'lucide-react'
 
@@ -18,7 +17,7 @@ const contactInfo = [
   { icon: Globe2, label: 'Where we work', value: 'Remote — clients worldwide' },
 ]
 
-const EMPTY = { name: '', email: '', service: '', budget: '', message: '' }
+const EMPTY = { name: '', email: '', service: '', budget: '', message: '', website: '' }
 
 export default function ContactPage() {
   const [form, setForm]       = useState(EMPTY)
@@ -45,15 +44,20 @@ export default function ContactPage() {
     }
     setLoading(true)
     try {
-      // Table columns: name, email, budget, message — the selected service is prefixed to the message.
-      const message = form.service ? `[Service: ${form.service}]\n${form.message}` : form.message
-      const { error } = await supabase.from('contacts').insert([{ name: form.name, email: form.email, budget: form.budget, message }])
-      if (error) throw error
+      // Sent through a validated, rate-limited server route (no direct database writes from the browser).
+      const res = await fetch('/api/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      if (!res.ok) {
+        const data = await res.json().catch(() => null)
+        throw new Error(data?.error)
+      }
       setSent(true)
       setForm(EMPTY)
       toast.success("Message sent! We'll get back to you within 24 hours.")
-    } catch {
-      toast.error(`Something went wrong. Please email us at ${SITE.email}.`)
+    } catch (err) {
+      toast.error((err as Error)?.message || `Something went wrong. Please email us at ${SITE.email}.`)
     } finally {
       setLoading(false)
     }
@@ -142,6 +146,11 @@ export default function ContactPage() {
                     <h2 style={{ fontSize: 22, color: 'var(--fg)', marginBottom: 6 }}>Tell us about your project</h2>
                     <p style={{ color: 'var(--fg3)', fontSize: 14, marginBottom: 24 }}>Fields marked <span style={{ color: 'var(--accent)' }}>*</span> are required.</p>
                     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                      {/* Honeypot: hidden from people, bots fill it in and get ignored */}
+                      <div aria-hidden style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                        <label htmlFor="cf-website">Website</label>
+                        <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} />
+                      </div>
                       <div className="contact-name-email">
                         <div>
                           <label htmlFor="cf-name" className="field-label">Name <span className="req" aria-hidden>*</span></label>
