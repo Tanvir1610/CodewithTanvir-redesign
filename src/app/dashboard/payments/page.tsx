@@ -10,7 +10,7 @@ import { toast }       from 'sonner'
 import { PAYMENT_STATUS_CONFIG } from '@/types/config'
 
 const inp = { width:'100%', padding:'10px 14px', background:'rgba(255,255,255,0.03)', border:'1px solid var(--border)', color:'var(--fg)', fontSize:13, fontFamily:"'Space Grotesk',sans-serif", outline:'none', boxSizing:'border-box' as const }
-const lbl = { fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em', textTransform:'uppercase' as const, color:'var(--fg3)', display:'block' as const, marginBottom:7 }
+const lbl = { fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase' as const, color:'var(--fg3)', display:'block' as const, marginBottom:7 }
 
 export default function PaymentsPage() {
   const { user } = useUser()
@@ -84,7 +84,7 @@ export default function PaymentsPage() {
           <div key={label} className="dash-stat-card" style={{ padding:'18px 20px', borderRight: i<stats.length-1 ? '1px solid var(--border)' : 'none' }}>
             <Icon size={14} style={{ color, marginBottom:12 }} />
             <div style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:36, color:'var(--fg)', lineHeight:1, marginBottom:4 }}>{value}</div>
-            <div style={{ fontFamily:"'Space Mono',monospace", fontSize:8, letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--fg3)' }}>{label}</div>
+            <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--fg3)' }}>{label}</div>
           </div>
         ))}
       </div>
@@ -92,7 +92,7 @@ export default function PaymentsPage() {
       {/* Tabs */}
       <div style={{ display:'flex', gap:6, marginBottom:20, flexWrap:'wrap' }}>
         {(['all','pending','paid','overdue'] as const).map(t => (
-          <button key={t} onClick={()=>setTab(t)} style={{ padding:'8px 16px', fontSize:10, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', border:'1px solid var(--border)', background:tab===t?'var(--fg)':'transparent', color:tab===t?'var(--bg)':'var(--fg2)', transition:'all 0.2s' }}>
+          <button key={t} onClick={()=>setTab(t)} style={{ padding:'8px 16px', fontSize: 12, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', border:'1px solid var(--border)', background:tab===t?'var(--fg)':'transparent', color:tab===t?'var(--bg)':'var(--fg2)', transition:'all 0.2s' }}>
             {t}
           </button>
         ))}
@@ -103,7 +103,7 @@ export default function PaymentsPage() {
         {/* Table header */}
         <div style={{ display:'grid', gridTemplateColumns:'120px 1fr 100px 100px 110px 100px', borderBottom:'1px solid var(--border)', padding:'10px 16px' }}>
           {['Invoice','Description','Project','Amount','Status','Action'].map(h => (
-            <div key={h} style={{ fontFamily:"'Space Mono',monospace", fontSize:8, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)' }}>{h}</div>
+            <div key={h} style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)' }}>{h}</div>
           ))}
         </div>
 
@@ -123,7 +123,7 @@ export default function PaymentsPage() {
                   style={{ display:'grid', gridTemplateColumns:'120px 1fr 100px 100px 110px 100px', alignItems:'center', padding:'14px 16px', borderBottom:'1px solid var(--border)', transition:'background 0.2s', minWidth:600 }}
                   onMouseEnter={e=>e.currentTarget.style.background='rgba(255,255,255,0.018)'}
                   onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
-                  <div style={{ fontFamily:"'Space Mono',monospace", fontSize:10, color:'var(--fg2)' }}>{pay.invoice_number}</div>
+                  <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 12, color:'var(--fg2)' }}>{pay.invoice_number}</div>
                   <div>
                     <div style={{ color:'var(--fg)', fontSize:13, fontWeight:500 }}>{pay.description || 'No description'}</div>
                     <div style={{ color:'var(--fg3)', fontSize:11, marginTop:2 }}>{pay.due_date ? formatDate(pay.due_date) : '—'}</div>
@@ -131,17 +131,17 @@ export default function PaymentsPage() {
                   <div style={{ fontSize:12, color:'var(--fg2)' }}>{pay.projects?.title || '—'}</div>
                   <div style={{ fontFamily:"'Space Mono',monospace", fontSize:12, color:'var(--fg)', fontWeight:600 }}>{formatCurrency(pay.amount)}</div>
                   <div>
-                    <span style={{ fontSize:9, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color }}>
+                    <span style={{ fontSize: 11, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color }}>
                       {sc.label}
                     </span>
                   </div>
                   <div>
                     {isAdmin && pay.status === 'pending' && (
-                      <button onClick={()=>markPaid(pay.id)} style={{ fontSize:9, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', padding:'4px 10px', border:'1px solid rgba(0,200,122,0.3)', background:'rgba(0,200,122,0.06)', color:'#00c87a', cursor:'pointer', textTransform:'uppercase' }}>
+                      <button onClick={()=>markPaid(pay.id)} style={{ fontSize: 11, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', padding:'4px 10px', border:'1px solid rgba(0,200,122,0.3)', background:'rgba(0,200,122,0.06)', color:'#00c87a', cursor:'pointer', textTransform:'uppercase' }}>
                         Mark Paid
                       </button>
                     )}
-                    {pay.status === 'paid' && <span style={{ fontSize:9, color:'#00c87a', fontFamily:"'Space Mono',monospace" }}>✓ Paid</span>}
+                    {pay.status === 'paid' && <span style={{ fontSize: 11, color:'#00c87a', fontFamily:"'Space Mono',monospace" }}>✓ Paid</span>}
                   </div>
                 </motion.div>
               )

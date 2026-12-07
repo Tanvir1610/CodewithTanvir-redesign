@@ -36,38 +36,18 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       aria-pressed={!isDark}
-      title="Toggle theme"
-      style={{
-        width: 32,
-        height: 32,
-        flexShrink: 0,
-        background: 'transparent',
-        border: '1px solid var(--border)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: 'var(--fg2)',
-        cursor: 'pointer',
-        transition: 'color 0.2s, border-color 0.2s',
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.color = 'var(--fg)'
-        e.currentTarget.style.borderColor = 'var(--ghost-hover)'
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.color = 'var(--fg2)'
-        e.currentTarget.style.borderColor = 'var(--border)'
-      }}
+      title={isDark ? 'Light mode' : 'Dark mode'}
+      className="icon-btn"
     >
       {/* Render a stable icon until mounted to avoid hydration mismatch */}
       {mounted && !isDark ? (
         // moon → currently light, click for dark
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
       ) : (
         // sun → currently dark, click for light
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
           <circle cx="12" cy="12" r="5" />
           <line x1="12" y1="1" x2="12" y2="3" />
           <line x1="12" y1="21" x2="12" y2="23" />

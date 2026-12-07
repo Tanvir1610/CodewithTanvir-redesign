@@ -58,11 +58,11 @@ export default function AdminPage() {
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', flexWrap:'wrap', gap:16, marginBottom:24, borderBottom:'1px solid var(--border)', paddingBottom:20 }}>
         <div>
           <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:8 }}>
-            <span style={{ fontSize:9, fontFamily:"'Space Mono',monospace", letterSpacing:'0.15em', textTransform:'uppercase', padding:'3px 10px', border:'1px solid rgba(79,124,255,0.3)', background:'rgba(79,124,255,0.08)', color:'var(--accent)' }}>ADMIN</span>
+            <span style={{ fontSize: 11, fontFamily:"'Space Mono',monospace", letterSpacing:'0.15em', textTransform:'uppercase', padding:'3px 10px', border:'1px solid rgba(79,124,255,0.3)', background:'rgba(79,124,255,0.08)', color:'var(--accent)' }}>ADMIN</span>
           </div>
           <h1 style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:'clamp(28px,4vw,48px)', color:'var(--fg)', textTransform:'uppercase', lineHeight:0.95 }}>Admin Panel</h1>
         </div>
-        <button onClick={fetchAll} style={{ display:'flex', alignItems:'center', gap:8, padding:'9px 18px', fontSize:10, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', border:'1px solid var(--border)', background:'transparent', color:'var(--fg2)', cursor:'pointer' }}>
+        <button onClick={fetchAll} style={{ display:'flex', alignItems:'center', gap:8, padding:'9px 18px', fontSize: 12, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', border:'1px solid var(--border)', background:'transparent', color:'var(--fg2)', cursor:'pointer' }}>
           <RefreshCw size={12}/> Refresh
         </button>
       </div>
@@ -70,7 +70,7 @@ export default function AdminPage() {
       {/* Tabs */}
       <div style={{ display:'flex', gap:6, marginBottom:24, flexWrap:'wrap' }}>
         {(['overview','users','projects','payments'] as const).map(t => (
-          <button key={t} onClick={()=>setTab(t)} style={{ padding:'8px 16px', fontSize:10, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', border:'1px solid var(--border)', background:tab===t?'var(--fg)':'transparent', color:tab===t?'var(--bg)':'var(--fg2)', transition:'all 0.2s' }}>
+          <button key={t} onClick={()=>setTab(t)} style={{ padding:'8px 16px', fontSize: 12, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', border:'1px solid var(--border)', background:tab===t?'var(--fg)':'transparent', color:tab===t?'var(--bg)':'var(--fg2)', transition:'all 0.2s' }}>
             {t}
           </button>
         ))}
@@ -84,7 +84,7 @@ export default function AdminPage() {
               <div key={label} className="dash-stat-card" style={{ padding:'20px', borderRight: i<overviewStats.length-1 ? '1px solid var(--border)' : 'none' }}>
                 <Icon size={14} style={{ color, marginBottom:12 }} />
                 <div style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:38, color:'var(--fg)', lineHeight:1, marginBottom:4 }}>{value}</div>
-                <div style={{ fontFamily:"'Space Mono',monospace", fontSize:8, letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--fg3)' }}>{label}</div>
+                <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--fg3)' }}>{label}</div>
               </div>
             ))}
           </div>
@@ -101,7 +101,7 @@ export default function AdminPage() {
                       <div style={{ color:'var(--fg)', fontWeight:600, fontSize:14 }}>{p.title}</div>
                       <div style={{ color:'var(--fg3)', fontSize:11, marginTop:2 }}>{formatDate(p.created_at)}</div>
                     </div>
-                    <span style={{ fontSize:9, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color, flexShrink:0 }}>{sc.label}</span>
+                    <span style={{ fontSize: 11, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color, flexShrink:0 }}>{sc.label}</span>
                     <div style={{ fontSize:12, color:'var(--fg2)', fontFamily:"'Space Mono',monospace", flexShrink:0 }}>{p.progress || 0}%</div>
                   </div>
                 )
@@ -118,7 +118,7 @@ export default function AdminPage() {
           {/* Table header */}
           <div style={{ display:'grid', gridTemplateColumns:'1fr 120px 100px 120px', padding:'10px 16px', borderBottom:'1px solid var(--border)' }}>
             {['User','Role','Status','Action'].map(h=>(
-              <div key={h} style={{ fontFamily:"'Space Mono',monospace", fontSize:8, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)' }}>{h}</div>
+              <div key={h} style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)' }}>{h}</div>
             ))}
           </div>
           {loading ? <div style={{ padding:32, textAlign:'center', color:'var(--fg3)', fontFamily:"'Space Mono',monospace", fontSize:11 }}>Loading...</div>
@@ -131,12 +131,12 @@ export default function AdminPage() {
                 <div style={{ color:'var(--fg3)', fontSize:11, marginTop:2 }}>{u.email}</div>
               </div>
               <div>
-                <select value={u.role} onChange={e=>updateRole(u.id, e.target.value)} style={{ padding:'4px 8px', background:'rgba(255,255,255,0.03)', border:'1px solid var(--border)', color:'var(--fg)', fontSize:10, fontFamily:"'Space Mono',monospace", cursor:'pointer', outline:'none', letterSpacing:'0.1em', textTransform:'uppercase' }}>
+                <select value={u.role} onChange={e=>updateRole(u.id, e.target.value)} style={{ padding:'4px 8px', background:'rgba(255,255,255,0.03)', border:'1px solid var(--border)', color:'var(--fg)', fontSize: 12, fontFamily:"'Space Mono',monospace", cursor:'pointer', outline:'none', letterSpacing:'0.1em', textTransform:'uppercase' }}>
                   {['admin','client','intern'].map(r=><option key={r} value={r} style={{ background:'#0f0f0f', textTransform:'uppercase' }}>{r}</option>)}
                 </select>
               </div>
-              <div><div style={{ width:7, height:7, borderRadius:'50%', background:'#00c87a', display:'inline-block', marginRight:6, boxShadow:'0 0 5px rgba(0,200,122,0.5)' }} /><span style={{ fontSize:10, color:'var(--fg3)', fontFamily:"'Space Mono',monospace", letterSpacing:'0.08em' }}>Active</span></div>
-              <div style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:'var(--fg3)', letterSpacing:'0.08em' }}>{formatDate(u.created_at)}</div>
+              <div><div style={{ width:7, height:7, borderRadius:'50%', background:'#00c87a', display:'inline-block', marginRight:6, boxShadow:'0 0 5px rgba(0,200,122,0.5)' }} /><span style={{ fontSize: 12, color:'var(--fg3)', fontFamily:"'Space Mono',monospace", letterSpacing:'0.08em' }}>Active</span></div>
+              <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, color:'var(--fg3)', letterSpacing:'0.08em' }}>{formatDate(u.created_at)}</div>
             </div>
           ))}
           {users.length === 0 && !loading && <div style={{ padding:32, textAlign:'center', color:'var(--fg3)', fontSize:13 }}>No users yet</div>}
@@ -148,7 +148,7 @@ export default function AdminPage() {
         <div style={{ border:'1px solid var(--border)', overflowX:'auto' }}>
           <div style={{ display:'grid', gridTemplateColumns:'1fr 100px 90px 90px 80px', padding:'10px 16px', borderBottom:'1px solid var(--border)', minWidth:500 }}>
             {['Project','Status','Progress','Budget','Action'].map(h=>(
-              <div key={h} style={{ fontFamily:"'Space Mono',monospace", fontSize:8, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)' }}>{h}</div>
+              <div key={h} style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)' }}>{h}</div>
             ))}
           </div>
           {loading ? <div style={{ padding:32, textAlign:'center', color:'var(--fg3)' }}>Loading...</div>
@@ -162,10 +162,10 @@ export default function AdminPage() {
                   <div style={{ color:'var(--fg)', fontWeight:600, fontSize:13 }}>{p.title}</div>
                   <div style={{ color:'var(--fg3)', fontSize:11, marginTop:2 }}>{formatDate(p.created_at)}</div>
                 </div>
-                <span style={{ fontSize:9, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color }}>{sc.label}</span>
+                <span style={{ fontSize: 11, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color }}>{sc.label}</span>
                 <div style={{ fontFamily:"'Space Mono',monospace", fontSize:11, color:'var(--fg2)' }}>{p.progress||0}%</div>
                 <div style={{ fontFamily:"'Space Mono',monospace", fontSize:11, color:'var(--fg2)' }}>{p.budget ? formatCurrency(p.budget) : '—'}</div>
-                <button onClick={()=>deleteProject(p.id)} style={{ display:'flex', alignItems:'center', gap:4, fontSize:9, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', color:'#ff4d4d', border:'1px solid rgba(255,77,77,0.3)', background:'transparent', padding:'4px 10px', cursor:'pointer' }}>
+                <button onClick={()=>deleteProject(p.id)} style={{ display:'flex', alignItems:'center', gap:4, fontSize: 11, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', color:'#ff4d4d', border:'1px solid rgba(255,77,77,0.3)', background:'transparent', padding:'4px 10px', cursor:'pointer' }}>
                   <Trash2 size={10}/> Del
                 </button>
               </div>
@@ -180,7 +180,7 @@ export default function AdminPage() {
         <div style={{ border:'1px solid var(--border)', overflowX:'auto' }}>
           <div style={{ display:'grid', gridTemplateColumns:'120px 1fr 100px 100px 100px', padding:'10px 16px', borderBottom:'1px solid var(--border)', minWidth:500 }}>
             {['Invoice','Description','Amount','Status','Date'].map(h=>(
-              <div key={h} style={{ fontFamily:"'Space Mono',monospace", fontSize:8, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)' }}>{h}</div>
+              <div key={h} style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)' }}>{h}</div>
             ))}
           </div>
           {loading ? <div style={{ padding:32, textAlign:'center', color:'var(--fg3)' }}>Loading...</div>
@@ -190,11 +190,11 @@ export default function AdminPage() {
               <div key={p.id} style={{ display:'grid', gridTemplateColumns:'120px 1fr 100px 100px 100px', alignItems:'center', padding:'13px 16px', borderBottom: i<payments.length-1 ? '1px solid var(--border)' : 'none', minWidth:500, transition:'background 0.2s' }}
                 onMouseEnter={e=>e.currentTarget.style.background='rgba(255,255,255,0.018)'}
                 onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
-                <div style={{ fontFamily:"'Space Mono',monospace", fontSize:10, color:'var(--fg2)' }}>{p.invoice_number}</div>
+                <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 12, color:'var(--fg2)' }}>{p.invoice_number}</div>
                 <div style={{ color:'var(--fg)', fontSize:13 }}>{p.description || '—'}</div>
                 <div style={{ fontFamily:"'Space Mono',monospace", fontSize:12, color:'var(--fg)', fontWeight:600 }}>{formatCurrency(p.amount)}</div>
-                <span style={{ fontSize:9, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color }}>{sc.label}</span>
-                <div style={{ fontFamily:"'Space Mono',monospace", fontSize:10, color:'var(--fg3)' }}>{formatDate(p.created_at)}</div>
+                <span style={{ fontSize: 11, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color }}>{sc.label}</span>
+                <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 12, color:'var(--fg3)' }}>{formatDate(p.created_at)}</div>
               </div>
             )
           })}

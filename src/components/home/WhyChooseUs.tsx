@@ -1,72 +1,50 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
 import { Zap, Code2, BrainCircuit, Shield, MonitorSmartphone, Layers } from 'lucide-react'
 
 const features = [
-  { icon:Zap,              title:'Fast Delivery',        desc:'Agile process, weekly deliverables, on-time launches without quality cuts.',   col:'#f5a623' },
-  { icon:Code2,            title:'Modern Tech Stack',    desc:'Next.js 15, TypeScript, React Native — built for 2025 and beyond.',            col:'#4f7cff' },
-  { icon:BrainCircuit,     title:'AI Integration',       desc:'Seamlessly embed LLMs, automation, and smart features into any product.',       col:'#a259ff' },
-  { icon:Layers,           title:'Scalable Architecture',desc:'Clean code, microservices, cloud-ready — designed to grow with you.',           col:'#00e5ff' },
-  { icon:MonitorSmartphone,title:'Premium UI/UX',        desc:'Cinematic interfaces that captivate users and drive real conversions.',         col:'#ff6b9d' },
-  { icon:Shield,           title:'Secure Backend',       desc:'Enterprise-grade RLS, encryption, and secure API patterns throughout.',         col:'#00c87a' },
+  { icon: Zap,               title: 'Fast, predictable delivery', desc: 'Agile sprints, weekly demos and on-time launches — without quality cuts.', col: '#f5a623' },
+  { icon: Code2,             title: 'Modern tech stack',          desc: 'Next.js, TypeScript and React Native — the same tools top product teams use.', col: '#5b84ff' },
+  { icon: BrainCircuit,      title: 'AI built in',                desc: 'LLMs, automation and smart features that solve real business problems.', col: '#a26bff' },
+  { icon: Layers,            title: 'Scalable architecture',      desc: 'Clean, documented, cloud-ready code designed to grow with you.', col: '#22d3ee' },
+  { icon: MonitorSmartphone, title: 'Conversion-focused UI/UX',   desc: 'Fast, accessible, responsive interfaces that turn visitors into customers.', col: '#ff6b9d' },
+  { icon: Shield,            title: 'Secure by default',          desc: 'Row-level security, encrypted data and hardened APIs throughout.', col: '#22c55e' },
 ]
 
 export function WhyChooseUs() {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') })
-    }, { threshold:0.1 })
-    ref.current?.querySelectorAll('.fade-up').forEach(el => obs.observe(el))
-    return () => obs.disconnect()
-  }, [])
-
   return (
-    <section ref={ref} style={{ borderTop:'1px solid var(--border)' }}>
+    <section className="section" aria-labelledby="why-title">
       <div className="section-inner rpy">
         <div className="why-two-col">
-
-          {/* Left */}
-          <div>
-            <div className="section-label fade-up">Why Choose Us</div>
-            <h2 className="section-heading fade-up delay-1">We Build<br />Products That<br />Actually Work</h2>
-            <p className="fade-up delay-2" style={{ color:'var(--fg2)', fontSize:14, lineHeight:1.8, marginBottom:36 }}>
-              We combine technical excellence with creative vision to deliver digital products that not only look
-              stunning but perform flawlessly. Every line of code crafted with care; every pixel placed with intent.
+          <div style={{ alignSelf: 'start', position: 'sticky', top: 120 }}>
+            <div className="section-label fade-up">Why choose us</div>
+            <h2 id="why-title" className="section-heading fade-up delay-1">Products that<br /><span className="gradient-text">actually work</span></h2>
+            <p className="lead fade-up delay-2" style={{ marginBottom: 32 }}>
+              We combine engineering depth with design craft. You work directly with the people building your
+              product — no hand-offs, no black boxes, and clear communication from kickoff to launch.
             </p>
-            <div className="fade-up delay-3" style={{ display:'flex', gap:28, borderTop:'1px solid var(--border)', paddingTop:28, flexWrap:'wrap' }}>
-              {[['50+','Projects Done'],['3+','Years Active'],['100%','Commitment']].map(([v,l]) => (
-                <div key={l}>
-                  <div style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:40, color:'var(--fg)', lineHeight:1 }}>{v}</div>
-                  <div style={{ fontFamily:"'Space Mono',monospace", fontSize:8, letterSpacing:'0.2em',
-                    color:'var(--fg3)', textTransform:'uppercase', marginTop:4 }}>{l}</div>
-                </div>
+            <ul className="fade-up delay-3" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12 }}>
+              {['Direct access to senior engineers', 'Fixed quotes or milestone pricing', 'You own 100% of the code & IP'].map(t => (
+                <li key={t} style={{ display: 'flex', gap: 12, alignItems: 'center', color: 'var(--fg)', fontSize: 16 }}>
+                  <span aria-hidden style={{ width: 22, height: 22, borderRadius: 6, background: 'var(--grad)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 13, flexShrink: 0 }}>✓</span>
+                  {t}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Right feature grid */}
-          <div className="why-feature-grid">
-            {features.map((f,i) => {
+          <ul className="why-feature-grid" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            {features.map((f, i) => {
               const Icon = f.icon
               return (
-                <div key={f.title} className="fade-up" style={{
-                  padding:'22px 18px',
-                  borderRight: i % 2 === 0 ? '1px solid var(--border)' : 'none',
-                  borderBottom: i < 4 ? '1px solid var(--border)' : 'none',
-                  transition:'background 0.3s',
-                }}
-                  onMouseEnter={e => (e.currentTarget.style.background='rgba(255,255,255,0.02)')}
-                  onMouseLeave={e => (e.currentTarget.style.background='')}
-                >
-                  <Icon size={16} style={{ color:f.col, marginBottom:8, display:'block' }} />
-                  <div style={{ fontWeight:700, fontSize:13, color:'var(--fg)', marginBottom:5 }}>{f.title}</div>
-                  <p style={{ fontSize:11, color:'var(--fg2)', lineHeight:1.65, margin:0 }}>{f.desc}</p>
-                </div>
+                <li key={f.title} className={`card card-hover fade-up delay-${(i % 2) + 1}`} style={{ padding: 24 }}>
+                  <span aria-hidden style={{ width: 40, height: 40, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `${f.col}1f`, marginBottom: 16 }}>
+                    <Icon size={20} style={{ color: f.col }} />
+                  </span>
+                  <h3 style={{ fontSize: 17, color: 'var(--fg)', marginBottom: 8, lineHeight: 1.3 }}>{f.title}</h3>
+                  <p style={{ fontSize: 15, color: 'var(--fg2)', lineHeight: 1.65, margin: 0 }}>{f.desc}</p>
+                </li>
               )
             })}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

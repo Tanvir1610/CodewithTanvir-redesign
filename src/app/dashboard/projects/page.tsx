@@ -85,7 +85,7 @@ export default function ProjectsPage() {
         <div style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
           {[['all',`All (${counts.all})`],['in_progress',`Active (${counts.in_progress})`],['completed',`Done (${counts.completed})`],['pending',`Pending (${counts.pending})`]].map(([key,label]) => (
             <button key={key} onClick={()=>setFilter(key)} style={{
-              padding:'8px 14px', fontSize:10, fontFamily:"'Space Mono',monospace",
+              padding:'8px 14px', fontSize: 12, fontFamily:"'Space Mono',monospace",
               letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer',
               border:'1px solid var(--border)',
               background: filter===key ? 'var(--fg)' : 'transparent',
@@ -122,10 +122,10 @@ export default function ProjectsPage() {
                   <div style={{ position:'absolute', top:0, left:0, right:0, height:1, background:`linear-gradient(90deg, ${sc.color}, transparent)` }} />
                   
                   <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:12 }}>
-                    <div style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.15em', color:pc.color, textTransform:'uppercase' }}>
+                    <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.15em', color:pc.color, textTransform:'uppercase' }}>
                       {pc.label} PRIORITY
                     </div>
-                    <span style={{ fontSize:9, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color }}>
+                    <span style={{ fontSize: 11, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color }}>
                       {sc.label}
                     </span>
                   </div>
@@ -136,8 +136,8 @@ export default function ProjectsPage() {
                   {/* Progress */}
                   <div style={{ marginBottom:14 }}>
                     <div style={{ display:'flex', justifyContent:'space-between', marginBottom:5 }}>
-                      <span style={{ fontSize:10, fontFamily:"'Space Mono',monospace", color:'var(--fg3)' }}>Progress</span>
-                      <span style={{ fontSize:10, fontFamily:"'Space Mono',monospace", color:'var(--fg)' }}>{project.progress || 0}%</span>
+                      <span style={{ fontSize: 12, fontFamily:"'Space Mono',monospace", color:'var(--fg3)' }}>Progress</span>
+                      <span style={{ fontSize: 12, fontFamily:"'Space Mono',monospace", color:'var(--fg)' }}>{project.progress || 0}%</span>
                     </div>
                     <div style={{ height:2, background:'rgba(255,255,255,0.06)', overflow:'hidden' }}>
                       <motion.div style={{ height:'100%', background: `linear-gradient(90deg, ${sc.color}, ${sc.color}88)` }}
@@ -149,9 +149,9 @@ export default function ProjectsPage() {
                   {project.tech_stack?.length > 0 && (
                     <div style={{ display:'flex', flexWrap:'wrap', gap:5, marginBottom:14 }}>
                       {project.tech_stack.slice(0,4).map((t:string) => (
-                        <span key={t} style={{ fontSize:9, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', border:'1px solid var(--border)', padding:'2px 8px', color:'var(--fg3)' }}>{t}</span>
+                        <span key={t} style={{ fontSize: 11, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', border:'1px solid var(--border)', padding:'2px 8px', color:'var(--fg3)' }}>{t}</span>
                       ))}
-                      {project.tech_stack.length > 4 && <span style={{ fontSize:9, color:'var(--fg3)', padding:'2px 8px' }}>+{project.tech_stack.length-4}</span>}
+                      {project.tech_stack.length > 4 && <span style={{ fontSize: 11, color:'var(--fg3)', padding:'2px 8px' }}>+{project.tech_stack.length-4}</span>}
                     </div>
                   )}
 
@@ -188,7 +188,7 @@ export default function ProjectsPage() {
               <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
                 {[['title','Project Title *','e.g. E-commerce Platform','text'],['description','Description','Project description...','text']].map(([key,lbl,ph,type]) => (
                   <div key={key}>
-                    <label style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:7 }}>{lbl}</label>
+                    <label style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:7 }}>{lbl}</label>
                     {key==='description'
                       ? <textarea value={form[key as keyof typeof form]} onChange={e=>setForm({...form,[key]:e.target.value})} rows={3} placeholder={ph} style={{ ...inp, resize:'vertical' }} />
                       : <input type={type} value={form[key as keyof typeof form]} onChange={e=>setForm({...form,[key]:e.target.value})} placeholder={ph} style={inp} />
@@ -196,13 +196,13 @@ export default function ProjectsPage() {
                   </div>
                 ))}
                 <div>
-                  <label style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:7 }}>Priority</label>
+                  <label style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:7 }}>Priority</label>
                   <select value={form.priority} onChange={e=>setForm({...form,priority:e.target.value})} style={{ ...inp, cursor:'pointer' }}>
                     {['low','medium','high','urgent'].map(p=><option key={p} value={p} style={{ background:'#0f0f0f' }}>{p.charAt(0).toUpperCase()+p.slice(1)}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:7 }}>Tech Stack (comma separated)</label>
+                  <label style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:7 }}>Tech Stack (comma separated)</label>
                   <input value={form.tech_stack} onChange={e=>setForm({...form,tech_stack:e.target.value})} placeholder="Next.js, TypeScript, Supabase" style={inp} />
                 </div>
               </div>

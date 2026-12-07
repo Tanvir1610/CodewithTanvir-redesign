@@ -83,7 +83,7 @@ export default function MessagesPage() {
               </div>
               <div style={{ flex:1, minWidth:0 }}>
                 <div style={{ color:'var(--fg)', fontSize:13, fontWeight:600, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{p.title}</div>
-                <div style={{ fontFamily:"'Space Mono',monospace", fontSize:8, letterSpacing:'0.12em', color:'var(--fg3)', marginTop:2, textTransform:'uppercase' }}>{p.status?.replace('_',' ')}</div>
+                <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.12em', color:'var(--fg3)', marginTop:2, textTransform:'uppercase' }}>{p.status?.replace('_',' ')}</div>
               </div>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function MessagesPage() {
             <button className="lg:hidden" onClick={()=>setMobileView('list')} style={{ background:'none', border:'1px solid var(--border)', color:'var(--fg2)', cursor:'pointer', padding:'4px 10px', fontSize:11, fontFamily:"'Space Mono',monospace" }}>← Back</button>
             <div style={{ flex:1 }}>
               <div style={{ fontWeight:700, fontSize:14, color:'var(--fg)' }}>{selectedProject.title}</div>
-              <div style={{ fontFamily:"'Space Mono',monospace", fontSize:8, color:'#00c87a', letterSpacing:'0.15em', marginTop:2 }}>
+              <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, color:'#00c87a', letterSpacing:'0.15em', marginTop:2 }}>
                 <span style={{ display:'inline-block', width:6, height:6, borderRadius:'50%', background:'#00c87a', marginRight:5, boxShadow:'0 0 6px rgba(0,200,122,0.6)' }} />
                 LIVE
               </div>
@@ -125,11 +125,11 @@ export default function MessagesPage() {
               return (
                 <motion.div key={msg.id || i} initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }}
                   style={{ display:'flex', flexDirection: isMe ? 'row-reverse' : 'row', alignItems:'flex-end', gap:8 }}>
-                  <div style={{ width:26, height:26, flexShrink:0, background: isMe ? 'var(--accent)' : 'rgba(255,255,255,0.06)', border:'1px solid var(--border)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, color:'var(--fg)', fontWeight:700 }}>
+                  <div style={{ width:26, height:26, flexShrink:0, background: isMe ? 'var(--accent)' : 'rgba(255,255,255,0.06)', border:'1px solid var(--border)', display:'flex', alignItems:'center', justifyContent:'center', fontSize: 12, color:'var(--fg)', fontWeight:700 }}>
                     {(msg.profiles?.full_name || 'U').charAt(0).toUpperCase()}
                   </div>
                   <div style={{ maxWidth:'72%', padding:'9px 13px', background: isMe ? 'var(--accent)' : 'rgba(255,255,255,0.04)', border:'1px solid var(--border)', fontSize:13, color: isMe ? '#fff' : 'var(--fg2)', lineHeight:1.55 }}>
-                    {!isMe && <div style={{ fontFamily:"'Space Mono',monospace", fontSize:8, color:'var(--fg3)', marginBottom:4, letterSpacing:'0.1em' }}>{msg.profiles?.full_name || 'User'}</div>}
+                    {!isMe && <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, color:'var(--fg3)', marginBottom:4, letterSpacing:'0.1em' }}>{msg.profiles?.full_name || 'User'}</div>}
                     {msg.content}
                   </div>
                 </motion.div>

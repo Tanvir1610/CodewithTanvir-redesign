@@ -1,22 +1,18 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 
-const isPublicRoute = createRouteMatcher([
-  '/',
-  '/about(.*)',
-  '/services(.*)',
-  '/contact(.*)',
-  '/career(.*)',
-  '/privacy(.*)',
-  '/terms(.*)',
-  '/sign-in(.*)',
-  '/sign-up(.*)',
-  '/api/chat(.*)',
-  '/api/webhook(.*)',
-  '/api/razorpay/create-order(.*)',
+/**
+ * Only private areas require sign-in. Everything else (marketing pages, SEO files such as
+ * robots.txt / sitemap.xml / llms.txt / OG images, and unknown URLs) stays public, so
+ * crawlers are never redirected to sign-in and missing pages return a real 404.
+ */
+const isProtectedRoute = createRouteMatcher([
+  '/dashboard(.*)',
+  '/api/razorpay/verify(.*)',
+  '/api/course(.*)',
 ])
 
 export default clerkMiddleware(async (auth, req) => {
-  if (!isPublicRoute(req)) {
+  if (isProtectedRoute(req)) {
     await auth.protect()
   }
 })

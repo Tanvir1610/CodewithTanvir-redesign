@@ -1,163 +1,195 @@
 'use client'
 
-import { useState }      from 'react'
+import { useEffect, useState } from 'react'
 import { Navbar }        from '@/components/layout/Navbar'
 import { Footer }        from '@/components/layout/Footer'
 import { Chatbot }       from '@/components/shared/Chatbot'
 import { ClientEffects } from '@/components/shared/ClientEffects'
 import { toast }         from 'sonner'
 import { supabase }      from '@/lib/supabase'
-import { Mail, MapPin, Clock, Send } from 'lucide-react'
+import { SITE, SERVICES } from '@/lib/site'
+import { Mail, Clock, Globe2, Send, CheckCircle2, Loader2 } from 'lucide-react'
 
-const inp = {
-  width:'100%', padding:'12px 14px',
-  background:'rgba(255,255,255,0.03)', border:'1px solid var(--border)',
-  color:'var(--fg)', fontSize:14, fontFamily:"'Space Grotesk',sans-serif", outline:'none',
-  transition:'border-color 0.2s', boxSizing:'border-box' as const,
-}
-const lbl = {
-  fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em',
-  textTransform:'uppercase' as const, color:'var(--fg3)', display:'block' as const, marginBottom:8,
-}
+const BUDGETS = ['$500–$1,000', '$1,000–$5,000', '$5,000–$15,000', '$15,000–$50,000', '$50,000+', 'Not sure yet']
+
 const contactInfo = [
-  { icon:Mail,   label:'Email',    value:'tanvir@codewithtanvir.in', href:'mailto:tanvir@codewithtanvir.in' },
-  { icon:MapPin, label:'Location', value:'Bangladesh (Remote Worldwide)', href:'#' },
-  { icon:Clock,  label:'Response', value:'Within 24 hours', href:'#' },
+  { icon: Mail,   label: 'Email',         value: SITE.email,                     href: `mailto:${SITE.email}` },
+  { icon: Clock,  label: 'Response time', value: 'Within 24 hours (Mon–Sat)' },
+  { icon: Globe2, label: 'Where we work', value: 'Remote — clients worldwide' },
 ]
 
+const EMPTY = { name: '', email: '', service: '', budget: '', message: '' }
+
 export default function ContactPage() {
-  const [form, setForm]       = useState({ name:'', email:'', budget:'', message:'' })
+  const [form, setForm]       = useState(EMPTY)
   const [loading, setLoading] = useState(false)
+  const [sent, setSent]       = useState(false)
+
+  // Pre-select a service when arriving from /services?service=<slug>
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('service')
+    const match = SERVICES.find(s => s.slug === slug)
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
+    if (match) setForm(f => ({ ...f, service: match.title }))
+  }, [])
+
+  const update = (k: keyof typeof EMPTY) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+      setForm(f => ({ ...f, [k]: e.target.value }))
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!form.name || !form.email || !form.message) { toast.error('Please fill required fields.'); return }
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      toast.error('Please fill in your name, email and message.')
+      return
+    }
     setLoading(true)
     try {
-      const { error } = await supabase.from('contacts').insert([{ ...form }])
+      // Table columns: name, email, budget, message — the selected service is prefixed to the message.
+      const message = form.service ? `[Service: ${form.service}]\n${form.message}` : form.message
+      const { error } = await supabase.from('contacts').insert([{ name: form.name, email: form.email, budget: form.budget, message }])
       if (error) throw error
-      toast.success("Message sent! I'll get back to you within 24 hours.")
-      setForm({ name:'', email:'', budget:'', message:'' })
-    } catch { toast.error('Something went wrong. Please try again.') }
-    finally { setLoading(false) }
+      setSent(true)
+      setForm(EMPTY)
+      toast.success("Message sent! We'll get back to you within 24 hours.")
+    } catch {
+      toast.error(`Something went wrong. Please email us at ${SITE.email}.`)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
-    <div className="min-h-screen" style={{ background:'var(--bg)' }}>
+    <div className="min-h-screen" style={{ background: 'var(--bg)' }}>
       <ClientEffects />
       <Navbar />
-      <main style={{ paddingTop:80 }}>
+      <main id="main">
+        <header className="page-hero dot-grid">
+          <div className="glow-orb" aria-hidden style={{ width: 480, height: 480, background: 'var(--accent)', top: '-20%', right: '-10%' }} />
+          <div className="section-inner" style={{ position: 'relative' }}>
+            <div className="section-label rise">Get in touch</div>
+            <h1 className="page-title rise rise-1">
+              Let&apos;s build<br /><span className="gradient-text">something great</span>
+            </h1>
+            <p className="lead rise rise-2">
+              Share a few details about your project. You&apos;ll get a reply with next steps, a rough timeline and a
+              quote — usually within 24 hours. Consultations are free.
+            </p>
+          </div>
+        </header>
 
-        {/* Hero */}
-        <div className="section-inner rpy">
-          <div className="section-label">Get In Touch</div>
-          <h1 style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:'clamp(44px,8vw,110px)',
-            lineHeight:0.92, textTransform:'uppercase', color:'var(--fg)', marginBottom:20 }}>
-            Let's Build<br />
-            <span style={{ WebkitTextFillColor:'transparent', WebkitTextStroke:'1px rgba(255,255,255,0.2)' }}>
-              Something Great
-            </span>
-          </h1>
-          <p style={{ color:'var(--fg2)', fontSize:16, maxWidth:480, lineHeight:1.8 }}>
-            Available for full-time roles, contract work, and high-impact freelance projects.
-          </p>
-        </div>
-
-        {/* Main */}
-        <div style={{ borderTop:'1px solid var(--border)' }}>
-          <div className="section-inner" style={{ paddingTop:52, paddingBottom:72 }}>
+        <section className="section">
+          <div className="section-inner rpy" style={{ paddingTop: 56 }}>
             <div className="contact-grid">
+              {/* Left — info */}
+              <aside aria-labelledby="contact-info-title">
+                <h2 id="contact-info-title" style={{ fontSize: 22, color: 'var(--fg)', marginBottom: 20 }}>Contact details</h2>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12 }}>
+                  {contactInfo.map(({ icon: Icon, label, value, href }) => {
+                    const body = (
+                      <>
+                        <span aria-hidden style={{ width: 44, height: 44, borderRadius: 11, border: '1px solid var(--border)', background: 'var(--bg3)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                          <Icon size={18} style={{ color: 'var(--fg)' }} />
+                        </span>
+                        <span>
+                          <span style={{ display: 'block', fontSize: 13, color: 'var(--fg3)', marginBottom: 2 }}>{label}</span>
+                          <span style={{ display: 'block', color: 'var(--fg)', fontSize: 16, fontWeight: 500 }}>{value}</span>
+                        </span>
+                      </>
+                    )
+                    const style = { display: 'flex', alignItems: 'center', gap: 14, padding: 16, textDecoration: 'none' } as const
+                    return (
+                      <li key={label}>
+                        {href
+                          ? <a href={href} className="card card-hover" style={style}>{body}</a>
+                          : <div className="card" style={style}>{body}</div>}
+                      </li>
+                    )
+                  })}
+                </ul>
 
-              {/* Left */}
-              <div>
-                <h2 style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:28,
-                  color:'var(--fg)', marginBottom:20 }}>Contact Info</h2>
-                <div style={{ borderTop:'1px solid var(--border)' }}>
-                  {contactInfo.map(({ icon:Icon, label, value, href }) => (
-                    <a key={label} href={href} style={{ display:'flex', alignItems:'center', gap:14,
-                      padding:'16px 0', borderBottom:'1px solid var(--border)', textDecoration:'none' }}>
-                      <div style={{ width:34, height:34, border:'1px solid var(--border)',
-                        display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
-                        <Icon size={13} style={{ color:'var(--fg2)' }} />
-                      </div>
-                      <div>
-                        <div style={{ fontFamily:"'Space Mono',monospace", fontSize:8,
-                          letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', marginBottom:3 }}>{label}</div>
-                        <div style={{ color:'var(--fg2)', fontSize:13 }}>{value}</div>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-
-                {/* Availability */}
-                <div style={{ marginTop:28, padding:'14px 18px',
-                  border:'1px solid rgba(0,200,122,0.2)', background:'rgba(0,200,122,0.05)' }}>
-                  <div style={{ display:'flex', alignItems:'center', gap:10 }}>
-                    <div style={{ width:8, height:8, borderRadius:'50%', background:'#00c87a',
-                      boxShadow:'0 0 8px rgba(0,200,122,0.6)', flexShrink:0 }} />
+                <div className="card" style={{ marginTop: 16, padding: '16px 18px', borderColor: 'color-mix(in srgb, var(--success) 35%, transparent)', background: 'color-mix(in srgb, var(--success) 7%, transparent)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <span className="status-dot" aria-hidden />
                     <div>
-                      <div style={{ color:'#00c87a', fontSize:12, fontWeight:600 }}>Available for new projects</div>
-                      <div style={{ color:'var(--fg3)', fontSize:11, fontFamily:"'Space Mono',monospace", marginTop:2 }}>
-                        Open to full-time &amp; freelance
-                      </div>
+                      <div style={{ color: 'var(--success)', fontSize: 15, fontWeight: 600 }}>Available for new projects</div>
+                      <div style={{ color: 'var(--fg2)', fontSize: 14, marginTop: 2 }}>Freelance, contract & long-term partnerships</div>
                     </div>
                   </div>
                 </div>
-              </div>
+
+                <div style={{ marginTop: 28 }}>
+                  <h3 style={{ fontSize: 16, color: 'var(--fg)', marginBottom: 12 }}>What happens next?</h3>
+                  <ol style={{ margin: 0, paddingLeft: 20, listStyle: 'decimal', color: 'var(--fg2)', fontSize: 15, lineHeight: 1.9 }}>
+                    <li>We read your message and reply within 24 hours.</li>
+                    <li>A free 30-minute discovery call to understand your goals.</li>
+                    <li>You receive a written proposal with scope, timeline and price.</li>
+                  </ol>
+                </div>
+              </aside>
 
               {/* Right — form */}
-              <div>
-                <h2 style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:28,
-                  color:'var(--fg)', marginBottom:28 }}>Send a Message</h2>
-                <form onSubmit={handleSubmit} style={{ display:'flex', flexDirection:'column', gap:14 }}>
-                  <div className="contact-name-email">
-                    <div>
-                      <label style={lbl}>Name *</label>
-                      <input type="text" placeholder="Your full name" required value={form.name}
-                        onChange={e => setForm({...form,name:e.target.value})} style={inp}
-                        onFocus={e => e.target.style.borderColor='rgba(255,255,255,0.2)'}
-                        onBlur={e  => e.target.style.borderColor='var(--border)'} />
-                    </div>
-                    <div>
-                      <label style={lbl}>Email *</label>
-                      <input type="email" placeholder="your@email.com" required value={form.email}
-                        onChange={e => setForm({...form,email:e.target.value})} style={inp}
-                        onFocus={e => e.target.style.borderColor='rgba(255,255,255,0.2)'}
-                        onBlur={e  => e.target.style.borderColor='var(--border)'} />
-                    </div>
+              <div className="card" style={{ padding: 'clamp(20px, 4vw, 36px)', borderRadius: 'var(--r-lg)' }}>
+                {sent ? (
+                  <div role="status" style={{ textAlign: 'center', padding: '48px 8px' }}>
+                    <CheckCircle2 size={48} style={{ color: 'var(--success)', margin: '0 auto 16px' }} aria-hidden />
+                    <h2 style={{ fontSize: 26, color: 'var(--fg)', marginBottom: 10 }}>Thanks — message received!</h2>
+                    <p style={{ color: 'var(--fg2)', fontSize: 16, marginBottom: 24 }}>We&apos;ll reply to you within 24 hours.</p>
+                    <button type="button" className="btn-ghost" onClick={() => setSent(false)}>Send another message</button>
                   </div>
-                  <div>
-                    <label style={lbl}>Budget Range</label>
-                    <select value={form.budget} onChange={e => setForm({...form,budget:e.target.value})}
-                      style={{ ...inp, cursor:'pointer' }}
-                      onFocus={e => e.target.style.borderColor='rgba(255,255,255,0.2)'}
-                      onBlur={e  => e.target.style.borderColor='var(--border)'}>
-                      <option value="" style={{ background:'#0f0f0f' }}>Select budget range</option>
-                      {['$500–$1,000','$1,000–$5,000','$5,000–$15,000','$15,000–$50,000','$50,000+'].map(b => (
-                        <option key={b} value={b} style={{ background:'#0f0f0f' }}>{b}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label style={lbl}>Message *</label>
-                    <textarea placeholder="Tell me about your project..." required rows={5}
-                      value={form.message} onChange={e => setForm({...form,message:e.target.value})}
-                      style={{ ...inp, resize:'vertical', minHeight:120 }}
-                      onFocus={e => e.target.style.borderColor='rgba(255,255,255,0.2)'}
-                      onBlur={e  => e.target.style.borderColor='var(--border)'} />
-                  </div>
-                  <button type="submit" disabled={loading} className="btn-solid"
-                    style={{ alignSelf:'flex-start', opacity:loading?0.6:1,
-                      cursor:loading?'not-allowed':'pointer',
-                      display:'flex', alignItems:'center', gap:8, padding:'13px 24px' }}>
-                    <Send size={13} />
-                    {loading ? 'Sending...' : 'Send Message'}
-                  </button>
-                </form>
+                ) : (
+                  <>
+                    <h2 style={{ fontSize: 22, color: 'var(--fg)', marginBottom: 6 }}>Tell us about your project</h2>
+                    <p style={{ color: 'var(--fg3)', fontSize: 14, marginBottom: 24 }}>Fields marked <span style={{ color: 'var(--accent)' }}>*</span> are required.</p>
+                    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                      <div className="contact-name-email">
+                        <div>
+                          <label htmlFor="cf-name" className="field-label">Name <span className="req" aria-hidden>*</span></label>
+                          <input id="cf-name" name="name" type="text" autoComplete="name" placeholder="Your full name" required
+                            value={form.name} onChange={update('name')} className="field" />
+                        </div>
+                        <div>
+                          <label htmlFor="cf-email" className="field-label">Email <span className="req" aria-hidden>*</span></label>
+                          <input id="cf-email" name="email" type="email" autoComplete="email" inputMode="email" placeholder="you@company.com" required
+                            value={form.email} onChange={update('email')} className="field" />
+                        </div>
+                      </div>
+                      <div className="contact-name-email">
+                        <div>
+                          <label htmlFor="cf-service" className="field-label">Service</label>
+                          <select id="cf-service" name="service" value={form.service} onChange={update('service')} className="field">
+                            <option value="">Select a service</option>
+                            {SERVICES.map(s => <option key={s.slug} value={s.title}>{s.title}</option>)}
+                            <option value="Other">Something else</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label htmlFor="cf-budget" className="field-label">Budget range</label>
+                          <select id="cf-budget" name="budget" value={form.budget} onChange={update('budget')} className="field">
+                            <option value="">Select a budget</option>
+                            {BUDGETS.map(b => <option key={b} value={b}>{b}</option>)}
+                          </select>
+                        </div>
+                      </div>
+                      <div>
+                        <label htmlFor="cf-message" className="field-label">Project details <span className="req" aria-hidden>*</span></label>
+                        <textarea id="cf-message" name="message" required rows={6} placeholder="What are you building, who is it for, and when do you need it?"
+                          value={form.message} onChange={update('message')} className="field" />
+                      </div>
+                      <button type="submit" disabled={loading} className="btn-solid" style={{ alignSelf: 'stretch' }} aria-busy={loading}>
+                        {loading ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Send size={18} aria-hidden />}
+                        {loading ? 'Sending…' : 'Send message'}
+                      </button>
+                      <p style={{ color: 'var(--fg3)', fontSize: 13, margin: 0, textAlign: 'center' }}>
+                        We never share your details. See our <a href="/privacy" className="link-underline" style={{ color: 'var(--fg2)' }}>privacy policy</a>.
+                      </p>
+                    </form>
+                  </>
+                )}
               </div>
             </div>
           </div>
-        </div>
+        </section>
       </main>
       <Footer />
       <Chatbot />

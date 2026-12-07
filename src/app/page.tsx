@@ -1,46 +1,54 @@
-import { Navbar }         from '@/components/layout/Navbar'
-import { Footer }         from '@/components/layout/Footer'
-import { HeroSection }    from '@/components/home/HeroSection'
-import { ServicesSection }from '@/components/home/ServicesSection'
-import { WhyChooseUs }    from '@/components/home/WhyChooseUs'
-import { Testimonials }   from '@/components/home/Testimonials'
-import { CTASection }     from '@/components/home/CTASection'
-import { Chatbot }        from '@/components/shared/Chatbot'
-import { ClientEffects }  from '@/components/shared/ClientEffects'
-import type { Metadata }  from 'next'
+import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import { Navbar }          from '@/components/layout/Navbar'
+import { Footer }          from '@/components/layout/Footer'
+import { HeroSection }     from '@/components/home/HeroSection'
+import { ServicesSection } from '@/components/home/ServicesSection'
+import { ProcessSection }  from '@/components/home/ProcessSection'
+import { WhyChooseUs }     from '@/components/home/WhyChooseUs'
+import { Testimonials }    from '@/components/home/Testimonials'
+import { CTASection }      from '@/components/home/CTASection'
+import { FaqSection }      from '@/components/shared/FaqSection'
+import { Chatbot }         from '@/components/shared/Chatbot'
+import { ClientEffects }   from '@/components/shared/ClientEffects'
+import { JsonLd, webPageLd } from '@/components/seo/JsonLd'
+import { HOME_FAQS, SITE } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'CodewithTanvir — We Code. We Design. We Build Solutions.',
-  description: 'Premium Full-Stack, Mobile App, and UI/UX design studio. We build future-ready digital products.',
-}
+const TITLE = `${SITE.name} — Web, App & AI Development Studio`
+const DESCRIPTION =
+  'Full-stack studio building fast, scalable web apps, iOS & Android apps, SaaS products and AI integrations with Next.js, React Native and Supabase. Get a free quote in 24 hours.'
 
-/* ── Marquee data ── */
-const MARQUEE_ITEMS = [
-  'Next.js','React Native','TypeScript','Figma',
-  'Supabase','Node.js','Python','AI Integration',
-]
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/', absoluteTitle: true })
+
+const MARQUEE_ITEMS = ['Next.js', 'React Native', 'TypeScript', 'Figma', 'Supabase', 'Node.js', 'Python', 'AI Integration', 'PostgreSQL', 'Tailwind CSS']
 
 export default function HomePage() {
   return (
     <div className="min-h-screen" style={{ background: 'var(--bg)' }}>
+      <JsonLd data={webPageLd({ path: '/', name: TITLE, description: DESCRIPTION })} />
       <ClientEffects />
       <Navbar />
 
-      <main>
+      <main id="main">
         <HeroSection />
 
-        {/* Marquee */}
-        <div className="marquee-wrap">
-          <div className="marquee-track">
+        <div className="marquee-wrap" role="region" aria-label="Technologies we use">
+          <ul className="marquee-track" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-              <div key={i} className="marquee-item">{item}</div>
+              <li key={i} className="marquee-item" aria-hidden={i >= MARQUEE_ITEMS.length || undefined}>{item}</li>
             ))}
-          </div>
+          </ul>
         </div>
 
         <ServicesSection />
+        <ProcessSection />
         <WhyChooseUs />
         <Testimonials />
+        <FaqSection
+          faqs={HOME_FAQS}
+          title="Questions, answered"
+          intro="Quick answers about working with CodewithTanvir. Can't find yours? Ask the chat assistant or send us a message."
+        />
         <CTASection />
       </main>
 
