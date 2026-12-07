@@ -8,7 +8,7 @@ Key facts:
 - Process: Discovery → Design → Build (weekly demos) → Launch & ongoing support.
 - Typical timelines: marketing website 2–4 weeks; MVP app 6–12 weeks; full SaaS 3–6 months.
 - Pricing: small websites from around $500; larger projects quoted per scope after a free discovery call.
-- Contact: tanvir@codewithtanvir.in — replies within 24 hours.
+- Contact: vhoratanvir1610@gmail.com — replies within 24 hours.
 
 ## Pages
 
@@ -16,7 +16,8 @@ Key facts:
 - [Services](https://codewithtanvir.in/services): Detailed description of each service, features and tech stack
 - [About](https://codewithtanvir.in/about): Studio story, mission, timeline and technologies
 - [Contact](https://codewithtanvir.in/contact): Project enquiry form and contact details
-- [Career](https://codewithtanvir.in/career): Junior Sales & Business Development course and role
+- [Careers](https://codewithtanvir.in/careers): Open internships and jobs, including the remote Android Application Tester Intern role
+- [Academy: Sales & BizDev course](https://codewithtanvir.in/academy/sales-bizdev): Paid beginner course in sales and business development
 
 ## Optional
 

@@ -43,7 +43,7 @@ const includes = [
 ]
 
 
-export default function CareerPage() {
+export default function SalesBizDevCoursePage() {
   const { user, isSignedIn } = useUser()
   const [code, setCode]               = useState('')
   const [applied, setApplied]         = useState(false)
@@ -213,8 +213,8 @@ export default function CareerPage() {
                     <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 12, color:'var(--fg3)', letterSpacing:'0.1em', marginTop:8 }}>
                       PAYMENT ID: {paymentId}
                     </div>
-                    <a href="mailto:tanvir@codewithtanvir.in" style={{ display:'inline-block', marginTop:14, fontSize:12, color:'var(--accent)', textDecoration:'none' }}>
-                      Questions? tanvir@codewithtanvir.in
+                    <a href="mailto:vhoratanvir1610@gmail.com" style={{ display:'inline-block', marginTop:14, fontSize:12, color:'var(--accent)', textDecoration:'none' }}>
+                      Questions? vhoratanvir1610@gmail.com
                     </a>
                   </motion.div>
                 ) : (
@@ -393,7 +393,7 @@ export default function CareerPage() {
             </div>
             <p style={{ color:'var(--fg2)', fontSize:15, marginBottom:32, maxWidth:440, margin:'0 auto 32px' }}>Reach out directly. We respond within 24 hours.</p>
             <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap' }}>
-              <a href="mailto:tanvir@codewithtanvir.in" className="btn-solid" style={{ display:'flex', alignItems:'center', gap:8 }}>Email Us</a>
+              <a href="mailto:vhoratanvir1610@gmail.com" className="btn-solid" style={{ display:'flex', alignItems:'center', gap:8 }}>Email Us</a>
               <a href="https://www.instagram.com/CodewithTanvir" target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ display:'flex', alignItems:'center', gap:8 }}>@CodewithTanvir</a>
               <a href="https://www.linkedin.com/in/tanvir-vhora-400086414/" target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ display:'flex', alignItems:'center', gap:8 }}>LinkedIn</a>
             </div>

@@ -76,7 +76,7 @@ export default function CoursePage() {
           You haven't enrolled in the <strong style={{ color: 'var(--fg)' }}>Sales & Business Development Junior</strong> course yet.
           Complete your enrollment to unlock all video lessons and resources.
         </p>
-        <Link href="/career" className="btn-solid" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+        <Link href="/academy/sales-bizdev" className="btn-solid" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
           View Course & Enroll <ArrowLeft size={13} style={{ transform: 'rotate(180deg)' }} />
         </Link>
       </div>
@@ -217,7 +217,7 @@ export default function CoursePage() {
             <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--fg)', marginBottom: 4 }}>Course Completed! 🎉</div>
             <p style={{ color: 'var(--fg2)', fontSize: 13 }}>You've finished all lessons. Email us for your certificate and next steps for the Junior role.</p>
           </div>
-          <a href="mailto:tanvir@codewithtanvir.in?subject=Course%20Completed%20-%20Request%20Certificate" className="btn-solid" style={{ flexShrink: 0 }}>
+          <a href="mailto:vhoratanvir1610@gmail.com?subject=Course%20Completed%20-%20Request%20Certificate" className="btn-solid" style={{ flexShrink: 0 }}>
             Request Certificate
           </a>
         </motion.div>

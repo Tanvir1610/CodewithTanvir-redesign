@@ -32,7 +32,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/home', destination: '/', permanent: true },
       { source: '/service', destination: '/services', permanent: true },
-      { source: '/careers', destination: '/career', permanent: true },
+      { source: '/career', destination: '/academy/sales-bizdev', permanent: true },
+      { source: '/academy', destination: '/academy/sales-bizdev', permanent: false },
     ]
   },
 }
