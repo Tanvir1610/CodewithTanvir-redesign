@@ -13,6 +13,7 @@ import {
   ArrowRight, Star, Users, Clock, BookOpen, BadgeCheck, Lock
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { CAREER_FAQS as faqs } from './faqs'
 
 const FULL_PRICE       = 1000   // INR
 const DISCOUNTED_PRICE = 500    // INR
@@ -42,13 +43,6 @@ const includes = [
   'Lifetime access to updates',
 ]
 
-const faqs = [
-  { q: 'Who is this course for?', a: 'Junior professionals wanting to break into sales and business development in tech/digital services. No prior experience needed.' },
-  { q: 'How do I get an invitation code?', a: 'Invitation codes are shared via our Instagram @CodewithTanvir and LinkedIn. Follow us to get the latest codes before they expire.' },
-  { q: 'How do I access after purchase?', a: 'After successful payment via Razorpay, you will receive a confirmation email with access details within 24 hours.' },
-  { q: 'Is there a refund policy?', a: 'All course purchases are final due to digital content nature. Please review the curriculum carefully before purchasing.' },
-  { q: 'Is the payment secure?', a: 'Yes. Payments are processed by Razorpay — a PCI-DSS compliant payment gateway used by thousands of Indian businesses. We never store your card details.' },
-]
 
 export default function CareerPage() {
   const { user, isSignedIn } = useUser()
@@ -91,18 +85,18 @@ export default function CareerPage() {
     <div className="min-h-screen" style={{ background: 'var(--bg)' }}>
       <ClientEffects />
       <Navbar />
-      <main style={{ paddingTop: 80 }}>
+      <main id="main" style={{ paddingTop: 80 }}>
 
         {/* ── HERO ── */}
         <div className="section-inner rpy" style={{ paddingBottom: 0 }}>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
-            <span style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em', textTransform:'uppercase', padding:'4px 12px', border:'1px solid rgba(79,124,255,0.35)', background:'rgba(79,124,255,0.08)', color:'var(--accent)' }}>NOW HIRING — JUNIOR ROLES</span>
-            <span style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em', textTransform:'uppercase', padding:'4px 12px', border:'1px solid rgba(0,200,122,0.3)', background:'rgba(0,200,122,0.06)', color:'#00c87a' }}>AI-POWERED COURSE</span>
+            <span style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', padding:'4px 12px', border:'1px solid rgba(79,124,255,0.35)', background:'rgba(79,124,255,0.08)', color:'var(--accent)' }}>NOW HIRING — JUNIOR ROLES</span>
+            <span style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', padding:'4px 12px', border:'1px solid rgba(0,200,122,0.3)', background:'rgba(0,200,122,0.06)', color:'#00c87a' }}>AI-POWERED COURSE</span>
           </div>
 
           <h1 style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:'clamp(44px,8vw,110px)', lineHeight:0.92, textTransform:'uppercase', color:'var(--fg)', marginBottom:24 }}>
             Sales &<br />
-            <span style={{ WebkitTextFillColor:'transparent', WebkitTextStroke:'1px rgba(255,255,255,0.22)' }}>Business Dev</span><br />
+            <span style={{ WebkitTextFillColor:'transparent', WebkitTextStroke:'1.5px var(--stroke)' }}>Business Dev</span><br />
             Junior Role
           </h1>
 
@@ -119,7 +113,7 @@ export default function CareerPage() {
             ].map(({ icon:Icon, label, color }) => (
               <div key={label} style={{ display:'flex', alignItems:'center', gap:8 }}>
                 <Icon size={14} style={{ color }} />
-                <span style={{ fontFamily:"'Space Mono',monospace", fontSize:10, letterSpacing:'0.12em', color:'var(--fg2)', textTransform:'uppercase' }}>{label}</span>
+                <span style={{ fontFamily:"'Space Mono',monospace", fontSize: 12, letterSpacing:'0.12em', color:'var(--fg2)', textTransform:'uppercase' }}>{label}</span>
               </div>
             ))}
           </div>
@@ -141,12 +135,12 @@ export default function CareerPage() {
                           <div style={{ width:28, height:28, background:'rgba(79,124,255,0.1)', border:'1px solid rgba(79,124,255,0.2)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                             <span style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:14, color:'var(--accent)' }}>0{i+1}</span>
                           </div>
-                          <span style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:'var(--fg3)', letterSpacing:'0.15em', textTransform:'uppercase' }}>Lesson {i+1} · {v.duration}</span>
+                          <span style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, color:'var(--fg3)', letterSpacing:'0.15em', textTransform:'uppercase' }}>Lesson {i+1} · {v.duration}</span>
                         </div>
                         <h3 style={{ fontWeight:700, fontSize:17, color:'var(--fg)', marginBottom:6, lineHeight:1.3 }}>{v.title}</h3>
                         <p style={{ color:'var(--fg2)', fontSize:13, lineHeight:1.65 }}>{v.desc}</p>
                       </div>
-                      <div style={{ display:'flex', alignItems:'center', gap:8, padding:'10px 18px', border:'1px solid var(--border)', color:'var(--fg3)', fontFamily:"'Space Mono',monospace", fontSize:10, letterSpacing:'0.12em', textTransform:'uppercase', flexShrink:0 }}>
+                      <div style={{ display:'flex', alignItems:'center', gap:8, padding:'10px 18px', border:'1px solid var(--border)', color:'var(--fg3)', fontFamily:"'Space Mono',monospace", fontSize: 12, letterSpacing:'0.12em', textTransform:'uppercase', flexShrink:0 }}>
                         <Lock size={12} /> Locked
                       </div>
                     </div>
@@ -159,7 +153,7 @@ export default function CareerPage() {
                       />
                       <div style={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:6 }}>
                         <Lock size={18} style={{ color:'rgba(255,255,255,0.7)' }} />
-                        <span style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:'rgba(255,255,255,0.7)', letterSpacing:'0.15em', textTransform:'uppercase' }}>Enroll to unlock</span>
+                        <span style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, color:'rgba(255,255,255,0.7)', letterSpacing:'0.15em', textTransform:'uppercase' }}>Enroll to unlock</span>
                       </div>
                     </div>
                   </div>
@@ -205,7 +199,7 @@ export default function CareerPage() {
                     <Link href="/dashboard/course" className="btn-solid" style={{ display:'inline-flex', alignItems:'center', gap:8, marginBottom:16 }}>
                       <Play size={13} /> Start Learning Now
                     </Link>
-                    <div style={{ fontFamily:"'Space Mono',monospace", fontSize:10, color:'var(--fg3)', letterSpacing:'0.1em', marginTop:8 }}>
+                    <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 12, color:'var(--fg3)', letterSpacing:'0.1em', marginTop:8 }}>
                       PAYMENT ID: {paymentId}
                     </div>
                     <a href="mailto:tanvir@codewithtanvir.in" style={{ display:'inline-block', marginTop:14, fontSize:12, color:'var(--accent)', textDecoration:'none' }}>
@@ -217,7 +211,7 @@ export default function CareerPage() {
                     <span style={{ position:'absolute', top:-6, left:-4, fontFamily:"'Space Mono',monospace", fontSize:11, color:'var(--fg3)' }}>+</span>
                     <span style={{ position:'absolute', bottom:-6, right:-4, fontFamily:"'Space Mono',monospace", fontSize:11, color:'var(--fg3)' }}>+</span>
 
-                    <div style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.25em', textTransform:'uppercase', color:'var(--fg3)', marginBottom:20 }}>
+                    <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.25em', textTransform:'uppercase', color:'var(--fg3)', marginBottom:20 }}>
                       Sales & BizDev Junior Course
                     </div>
 
@@ -230,11 +224,11 @@ export default function CareerPage() {
                         {applied && (
                           <div style={{ marginBottom:12 }}>
                             <div style={{ fontFamily:"'Space Mono',monospace", fontSize:11, textDecoration:'line-through', color:'var(--fg3)' }}>₹{FULL_PRICE}</div>
-                            <div style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:'#00c87a', letterSpacing:'0.15em' }}>50% OFF APPLIED ✓</div>
+                            <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, color:'#00c87a', letterSpacing:'0.15em' }}>50% OFF APPLIED ✓</div>
                           </div>
                         )}
                       </div>
-                      <div style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:'var(--fg3)', letterSpacing:'0.15em', marginTop:6 }}>
+                      <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, color:'var(--fg3)', letterSpacing:'0.15em', marginTop:6 }}>
                         ONE-TIME · LIFETIME ACCESS · SECURE VIA RAZORPAY
                       </div>
                     </div>
@@ -242,16 +236,16 @@ export default function CareerPage() {
                     {/* Invitation code */}
                     {!applied && (
                       <div style={{ marginBottom:20 }}>
-                        <label style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:8 }}>
+                        <label style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:8 }}>
                           <Tag size={10} style={{ display:'inline', marginRight:5 }} />
                           Invitation Code (save ₹500)
                         </label>
                         <div style={{ display:'flex', gap:0 }}>
                           <input value={code} onChange={e => setCode(e.target.value.toUpperCase())} onKeyDown={e => e.key==='Enter'&&applyCode()}
                             placeholder="E.g. CWT2024" style={{ ...inp, flex:1, borderRight:'none', fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', fontSize:12, minWidth:0 }} />
-                          <button onClick={applyCode} style={{ padding:'10px 16px', background:'var(--fg)', color:'var(--bg)', border:'none', cursor:'pointer', fontFamily:"'Space Mono',monospace", fontSize:10, letterSpacing:'0.1em', textTransform:'uppercase', flexShrink:0 }}>Apply</button>
+                          <button onClick={applyCode} style={{ padding:'10px 16px', background:'var(--fg)', color:'var(--bg)', border:'none', cursor:'pointer', fontFamily:"'Space Mono',monospace", fontSize: 12, letterSpacing:'0.1em', textTransform:'uppercase', flexShrink:0 }}>Apply</button>
                         </div>
-                        <p style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:'var(--fg3)', marginTop:7, letterSpacing:'0.08em' }}>
+                        <p style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, color:'var(--fg3)', marginTop:7, letterSpacing:'0.08em' }}>
                           Get codes via Instagram @CodewithTanvir
                         </p>
                       </div>
@@ -262,7 +256,7 @@ export default function CareerPage() {
                         <CheckCircle size={13} style={{ color:'#00c87a', flexShrink:0 }} />
                         <div>
                           <div style={{ color:'#00c87a', fontSize:12, fontWeight:600 }}>Code "{VALID_CODE}" applied — ₹500 saved</div>
-                          <div style={{ color:'var(--fg3)', fontSize:10, fontFamily:"'Space Mono',monospace", marginTop:1 }}>Discount will reflect in Razorpay checkout</div>
+                          <div style={{ color:'var(--fg3)', fontSize: 12, fontFamily:"'Space Mono',monospace", marginTop:1 }}>Discount will reflect in Razorpay checkout</div>
                         </div>
                       </div>
                     )}
@@ -270,11 +264,11 @@ export default function CareerPage() {
                     {/* Buyer info */}
                     <div style={{ display:'flex', flexDirection:'column', gap:10, marginBottom:20 }}>
                       <div>
-                        <label style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:7 }}>Your Name *</label>
+                        <label style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:7 }}>Your Name *</label>
                         <input value={buyerName} onChange={e => setBuyerName(e.target.value)} placeholder="Full name" style={inp} />
                       </div>
                       <div>
-                        <label style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:7 }}>Email Address *</label>
+                        <label style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--fg3)', display:'block', marginBottom:7 }}>Email Address *</label>
                         <input type="email" value={buyerEmail} onChange={e => setBuyerEmail(e.target.value)} placeholder="you@example.com" style={inp} />
                       </div>
                     </div>
@@ -297,27 +291,27 @@ export default function CareerPage() {
                     {!isSignedIn && (
                       <div style={{ marginTop:14, padding:'12px 16px', border:'1px solid rgba(79,124,255,0.25)', background:'rgba(79,124,255,0.05)', textAlign:'center' }}>
                         <p style={{ color:'var(--fg2)', fontSize:12, marginBottom:10 }}>Sign in to enroll — course access is tied to your account</p>
-                        <Link href="/sign-in" className="btn-ghost" style={{ fontSize:10, padding:'8px 18px', display:'inline-flex' }}>Sign In to Continue</Link>
+                        <Link href="/sign-in" className="btn-ghost" style={{ fontSize: 12, padding:'8px 18px', display:'inline-flex' }}>Sign In to Continue</Link>
                       </div>
                     )}
 
                     {isSignedIn && (!buyerName.trim() || !buyerEmail.trim()) && (
-                      <p style={{ textAlign:'center', fontFamily:"'Space Mono',monospace", fontSize:9, color:'var(--fg3)', marginTop:10, letterSpacing:'0.08em' }}>
+                      <p style={{ textAlign:'center', fontFamily:"'Space Mono',monospace", fontSize: 11, color:'var(--fg3)', marginTop:10, letterSpacing:'0.08em' }}>
                         Enter your name and email above to enable payment
                       </p>
                     )}
 
                     {/* Trust badges */}
                     <div style={{ marginTop:18, paddingTop:16, borderTop:'1px solid var(--border)', display:'flex', justifyContent:'center', alignItems:'center', gap:16, flexWrap:'wrap' }}>
-                      <div style={{ display:'flex', alignItems:'center', gap:5, fontFamily:"'Space Mono',monospace", fontSize:8, color:'var(--fg3)', letterSpacing:'0.1em' }}>
+                      <div style={{ display:'flex', alignItems:'center', gap:5, fontFamily:"'Space Mono',monospace", fontSize: 11, color:'var(--fg3)', letterSpacing:'0.1em' }}>
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                         SSL SECURED
                       </div>
-                      <div style={{ display:'flex', alignItems:'center', gap:5, fontFamily:"'Space Mono',monospace", fontSize:8, color:'var(--fg3)', letterSpacing:'0.1em' }}>
+                      <div style={{ display:'flex', alignItems:'center', gap:5, fontFamily:"'Space Mono',monospace", fontSize: 11, color:'var(--fg3)', letterSpacing:'0.1em' }}>
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                         UPI · CARDS · NETBANKING
                       </div>
-                      <div style={{ display:'flex', alignItems:'center', gap:5, fontFamily:"'Space Mono',monospace", fontSize:8, color:'var(--fg3)', letterSpacing:'0.1em' }}>
+                      <div style={{ display:'flex', alignItems:'center', gap:5, fontFamily:"'Space Mono',monospace", fontSize: 11, color:'var(--fg3)', letterSpacing:'0.1em' }}>
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
                         PCI-DSS COMPLIANT
                       </div>
@@ -386,7 +380,7 @@ export default function CareerPage() {
           <div className="section-inner" style={{ paddingTop:52, paddingBottom:64, textAlign:'center' }}>
             <div style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:'clamp(36px,6vw,80px)', color:'var(--fg)', lineHeight:0.95, textTransform:'uppercase', marginBottom:24 }}>
               Still Have<br />
-              <span style={{ WebkitTextFillColor:'transparent', WebkitTextStroke:'1px rgba(255,255,255,0.2)' }}>Questions?</span>
+              <span style={{ WebkitTextFillColor:'transparent', WebkitTextStroke:'1.5px var(--stroke)' }}>Questions?</span>
             </div>
             <p style={{ color:'var(--fg2)', fontSize:15, marginBottom:32, maxWidth:440, margin:'0 auto 32px' }}>Reach out directly. We respond within 24 hours.</p>
             <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap' }}>

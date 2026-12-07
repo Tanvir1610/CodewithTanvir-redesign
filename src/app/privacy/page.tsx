@@ -2,13 +2,13 @@ import { Navbar }        from '@/components/layout/Navbar'
 import { Footer }        from '@/components/layout/Footer'
 import { ClientEffects } from '@/components/shared/ClientEffects'
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | CodewithTanvir',
+export const metadata: Metadata = pageMetadata({
+  title: 'Privacy Policy',
   description: 'Privacy Policy for CodewithTanvir — how we collect, use, and protect your personal information.',
-  alternates: { canonical: 'https://codewithtanvir.in/privacy' },
-  robots: { index: true, follow: true },
-}
+  path: '/privacy',
+})
 
 const sections = [
   {
@@ -16,7 +16,7 @@ const sections = [
     content: `We collect information you provide directly to us, such as when you fill out a contact form, create an account, or communicate with us. This may include:
 • Name and email address
 • Company name and project details
-• Payment information (processed securely via Stripe)
+• Payment information (processed securely by Razorpay — we never store card details)
 • Messages and files you share with us
 • Usage data and analytics (via privacy-safe tools)`,
   },
@@ -47,7 +47,7 @@ We never sell your personal data to third parties.`,
     content: `We use the following trusted third-party services:
 • Clerk — Authentication & user management
 • Supabase — Database & real-time features
-• Stripe — Payment processing
+• Razorpay — Payment processing
 • Vercel — Hosting & deployment
 • Anthropic — AI chatbot assistant
 Each service has its own privacy policy and handles your data according to their terms.`,
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen" style={{ background: 'var(--bg)' }}>
       <ClientEffects />
       <Navbar />
-      <main style={{ paddingTop: 80 }}>
+      <main id="main" style={{ paddingTop: 80 }}>
         {/* Hero */}
         <div className="section-inner rpy" style={{ paddingBottom: 40 }}>
           <div className="section-label">Legal</div>
@@ -95,15 +95,15 @@ export default function PrivacyPage() {
             lineHeight: 0.92, textTransform: 'uppercase',
             color: 'var(--fg)', marginBottom: 20,
           }}>Privacy<br />
-            <span style={{ WebkitTextFillColor: 'transparent', WebkitTextStroke: '1px rgba(255,255,255,0.2)' }}>
+            <span style={{ WebkitTextFillColor: 'transparent', WebkitTextStroke:'1.5px var(--stroke)' }}>
               Policy
             </span>
           </h1>
           <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 10, color: 'var(--fg3)', letterSpacing: '0.15em' }}>
+            <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 12, color: 'var(--fg3)', letterSpacing: '0.15em' }}>
               EFFECTIVE DATE: JANUARY 1, 2024
             </span>
-            <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 10, color: 'var(--fg3)', letterSpacing: '0.15em' }}>
+            <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 12, color: 'var(--fg3)', letterSpacing: '0.15em' }}>
               LAST MODIFIED: JUNE 2025
             </span>
           </div>

@@ -48,17 +48,20 @@ export function Chatbot() {
     <>
       {/* Trigger */}
       <button
+        type="button"
         onClick={() => setOpen(!open)}
-        style={{
+        aria-expanded={open}
+        aria-controls="chatbot-panel"
+        style={{ borderRadius: 16,
           position: 'fixed', bottom: 28, right: 28, zIndex: 1000,
-          width: 50, height: 50,
+          width: 56, height: 56,
           background: open ? 'var(--fg)' : 'var(--bg2)',
           border: '1px solid var(--border)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           cursor: 'pointer', transition: 'all 0.3s',
           boxShadow: '0 4px 24px rgba(0,0,0,0.4)'
         }}
-        aria-label="Toggle chatbot"
+        aria-label={open ? 'Close chat assistant' : 'Open chat assistant'}
         id="chatbot-trigger"
       >
         <AnimatePresence mode="wait">
@@ -82,9 +85,11 @@ export function Chatbot() {
             exit={{ opacity: 0, y: 20, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             id="chatbot-panel"
+            role="dialog"
+            aria-label="Chat assistant"
             style={{
-              position: 'fixed', bottom: 92, right: 28, zIndex: 999,
-              width: 340, maxHeight: 500,
+              position: 'fixed', bottom: 96, right: 28, zIndex: 999,
+              width: 360, maxHeight: 'min(540px, calc(100vh - 140px))', borderRadius: 16, overflow: 'hidden',
               background: 'var(--bg2)', border: '1px solid var(--border)',
               display: 'flex', flexDirection: 'column',
               boxShadow: '0 24px 48px rgba(0,0,0,0.5)'
@@ -105,7 +110,7 @@ export function Chatbot() {
                 <div style={{ fontWeight: 700, fontSize: 13, color: 'var(--fg)' }}>Tanvir's Assistant</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: 1 }}>
                   <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#00c87a' }} />
-                  <span style={{ fontFamily:"'Space Mono',monospace", fontSize: 8,
+                  <span style={{ fontFamily:"'Space Mono',monospace", fontSize: 11,
                     letterSpacing: '0.15em', color: '#00c87a' }}>ONLINE</span>
                 </div>
               </div>
@@ -168,25 +173,28 @@ export function Chatbot() {
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && !e.shiftKey && send()}
                 placeholder="Ask me anything..."
+                aria-label="Message the assistant"
                 style={{
-                  flex: 1, padding: '9px 12px', fontSize: 12,
+                  flex: 1, padding: '10px 12px', fontSize: 16, borderRadius: 10, minHeight: 44,
                   background: 'rgba(255,255,255,0.03)',
                   border: '1px solid var(--border)', color: 'var(--fg)',
                   outline: 'none', fontFamily: "'Space Grotesk', sans-serif"
                 }}
               />
               <button
+                type="button"
                 onClick={send}
+                aria-label="Send message"
                 disabled={loading || !input.trim()}
                 style={{
-                  width: 36, height: 36, background: 'var(--fg)',
+                  width: 44, height: 44, borderRadius: 10, background: 'var(--fg)',
                   border: 'none', cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   opacity: loading || !input.trim() ? 0.5 : 1,
                   transition: 'opacity 0.2s'
                 }}
               >
-                <Send size={13} style={{ color: 'var(--bg)' }} />
+                <Send size={16} style={{ color: 'var(--bg)' }} />
               </button>
             </div>
           </motion.div>

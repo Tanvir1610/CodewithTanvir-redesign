@@ -9,7 +9,7 @@ import { toast }     from 'sonner'
 import { MEETING_STATUS_CONFIG } from '@/types/config'
 
 const inp = { width:'100%', padding:'10px 14px', background:'rgba(255,255,255,0.03)', border:'1px solid var(--border)', color:'var(--fg)', fontSize:13, fontFamily:"'Space Grotesk',sans-serif", outline:'none', boxSizing:'border-box' as const }
-const lbl = { fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em', textTransform:'uppercase' as const, color:'var(--fg3)', display:'block' as const, marginBottom:7 }
+const lbl = { fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase' as const, color:'var(--fg3)', display:'block' as const, marginBottom:7 }
 const platforms = ['google_meet','zoom','teams','phone','in_person','other']
 
 export default function MeetingsPage() {
@@ -84,7 +84,7 @@ export default function MeetingsPage() {
         ].map(({ label, value, color }, i) => (
           <div key={label} style={{ padding:'18px 20px', borderRight: i<3 ? '1px solid var(--border)' : 'none' }}>
             <div style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:36, color, lineHeight:1, marginBottom:4 }}>{value}</div>
-            <div style={{ fontFamily:"'Space Mono',monospace", fontSize:8, letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--fg3)' }}>{label}</div>
+            <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--fg3)' }}>{label}</div>
           </div>
         ))}
       </div>
@@ -92,7 +92,7 @@ export default function MeetingsPage() {
       {/* Filter tabs */}
       <div style={{ display:'flex', gap:6, marginBottom:20, flexWrap:'wrap' }}>
         {(['all','scheduled','completed','cancelled'] as const).map(t => (
-          <button key={t} onClick={()=>setFilter(t)} style={{ padding:'8px 14px', fontSize:10, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', border:'1px solid var(--border)', background:filter===t?'var(--fg)':'transparent', color:filter===t?'var(--bg)':'var(--fg2)', transition:'all 0.2s' }}>
+          <button key={t} onClick={()=>setFilter(t)} style={{ padding:'8px 14px', fontSize: 12, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', border:'1px solid var(--border)', background:filter===t?'var(--fg)':'transparent', color:filter===t?'var(--bg)':'var(--fg2)', transition:'all 0.2s' }}>
             {t}
           </button>
         ))}
@@ -125,15 +125,15 @@ export default function MeetingsPage() {
                   <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:12 }}>
                     <div style={{ display:'flex', gap:10, alignItems:'center' }}>
                       <div style={{ width:36, height:36, background:sc.bg, border:`1px solid ${sc.border}`, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', flexShrink:0, textAlign:'center' }}>
-                        <div style={{ fontSize:8, color:sc.color, lineHeight:1, textTransform:'uppercase', fontFamily:"'Space Mono',monospace" }}>{start.toLocaleString('en',{month:'short'})}</div>
+                        <div style={{ fontSize: 11, color:sc.color, lineHeight:1, textTransform:'uppercase', fontFamily:"'Space Mono',monospace" }}>{start.toLocaleString('en',{month:'short'})}</div>
                         <div style={{ fontSize:16, color:'var(--fg)', fontFamily:"'Bebas Neue',sans-serif", lineHeight:1.1 }}>{start.getDate()}</div>
                       </div>
                       <div>
                         <div style={{ fontWeight:700, fontSize:14, color:'var(--fg)', lineHeight:1.3 }}>{m.title}</div>
-                        <div style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:'var(--fg3)', marginTop:2, letterSpacing:'0.1em', textTransform:'uppercase' }}>{m.platform?.replace('_',' ')}</div>
+                        <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, color:'var(--fg3)', marginTop:2, letterSpacing:'0.1em', textTransform:'uppercase' }}>{m.platform?.replace('_',' ')}</div>
                       </div>
                     </div>
-                    <span style={{ fontSize:9, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color, flexShrink:0 }}>{sc.label}</span>
+                    <span style={{ fontSize: 11, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', padding:'3px 8px', border:`1px solid ${sc.border}`, background:sc.bg, color:sc.color, flexShrink:0 }}>{sc.label}</span>
                   </div>
 
                   <div style={{ display:'flex', flexWrap:'wrap', gap:12, fontSize:11, color:'var(--fg3)', marginBottom:12 }}>
@@ -148,16 +148,16 @@ export default function MeetingsPage() {
 
                   <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
                     {m.meeting_url && (
-                      <a href={m.meeting_url} target="_blank" rel="noopener noreferrer" style={{ display:'flex', alignItems:'center', gap:5, fontSize:10, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', color:'var(--accent)', textDecoration:'none', border:'1px solid rgba(79,124,255,0.3)', padding:'4px 10px' }}>
+                      <a href={m.meeting_url} target="_blank" rel="noopener noreferrer" style={{ display:'flex', alignItems:'center', gap:5, fontSize: 12, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', color:'var(--accent)', textDecoration:'none', border:'1px solid rgba(79,124,255,0.3)', padding:'4px 10px' }}>
                         <ExternalLink size={10}/> Join
                       </a>
                     )}
                     {isAdmin && m.status === 'scheduled' && (
                       <>
-                        <button onClick={()=>complete(m.id)} style={{ display:'flex', alignItems:'center', gap:5, fontSize:10, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', color:'#00c87a', border:'1px solid rgba(0,200,122,0.3)', background:'transparent', padding:'4px 10px', cursor:'pointer' }}>
+                        <button onClick={()=>complete(m.id)} style={{ display:'flex', alignItems:'center', gap:5, fontSize: 12, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', color:'#00c87a', border:'1px solid rgba(0,200,122,0.3)', background:'transparent', padding:'4px 10px', cursor:'pointer' }}>
                           <CheckCircle2 size={10}/> Done
                         </button>
-                        <button onClick={()=>cancel(m.id)} style={{ display:'flex', alignItems:'center', gap:5, fontSize:10, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', color:'#ff4d4d', border:'1px solid rgba(255,77,77,0.3)', background:'transparent', padding:'4px 10px', cursor:'pointer' }}>
+                        <button onClick={()=>cancel(m.id)} style={{ display:'flex', alignItems:'center', gap:5, fontSize: 12, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', color:'#ff4d4d', border:'1px solid rgba(255,77,77,0.3)', background:'transparent', padding:'4px 10px', cursor:'pointer' }}>
                           <XCircle size={10}/> Cancel
                         </button>
                       </>

@@ -57,7 +57,7 @@ export function DashboardClient({ contactCount, projectCount, userName }: Props)
             Welcome Back,<br />
             <span style={{
               WebkitTextFillColor: 'transparent',
-              WebkitTextStroke: '1px rgba(255,255,255,0.25)'
+              WebkitTextStroke:'1.5px var(--stroke)'
             }}>
               {userName}
             </span>
@@ -73,7 +73,7 @@ export function DashboardClient({ contactCount, projectCount, userName }: Props)
           }} />
           <span style={{
             fontFamily: "'Space Mono',monospace",
-            fontSize: 9, letterSpacing: '0.12em', color: 'var(--fg2)'
+            fontSize: 11, letterSpacing: '0.12em', color: 'var(--fg2)'
           }}>SYSTEM ONLINE</span>
         </div>
       </div>
@@ -89,7 +89,7 @@ export function DashboardClient({ contactCount, projectCount, userName }: Props)
               <Icon size={15} style={{ color }} />
               <span style={{
                 fontFamily: "'Space Mono',monospace",
-                fontSize: 9, color: '#00c87a', letterSpacing: '0.1em'
+                fontSize: 11, color: '#00c87a', letterSpacing: '0.1em'
               }}>{change}</span>
             </div>
             <div style={{
@@ -97,7 +97,7 @@ export function DashboardClient({ contactCount, projectCount, userName }: Props)
               fontSize: 40, color: 'var(--fg)', lineHeight: 1, marginBottom: 5
             }}>{value}</div>
             <div style={{
-              fontFamily: "'Space Mono',monospace", fontSize: 8,
+              fontFamily: "'Space Mono',monospace", fontSize: 11,
               letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--fg3)'
             }}>{label}</div>
           </div>
@@ -179,7 +179,7 @@ export function DashboardClient({ contactCount, projectCount, userName }: Props)
                 </div>
                 <span style={{
                   fontFamily: "'Space Mono',monospace",
-                  fontSize: 9, color: 'var(--fg3)',
+                  fontSize: 11, color: 'var(--fg3)',
                   whiteSpace: 'nowrap', flexShrink: 0
                 }}>{time}</span>
               </div>

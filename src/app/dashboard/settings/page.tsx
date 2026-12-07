@@ -7,7 +7,7 @@ import { supabase }  from '@/lib/supabase'
 import { toast }     from 'sonner'
 
 const inp = { width:'100%', padding:'10px 14px', background:'rgba(255,255,255,0.03)', border:'1px solid var(--border)', color:'var(--fg)', fontSize:13, fontFamily:"'Space Grotesk',sans-serif", outline:'none', boxSizing:'border-box' as const }
-const lbl = { fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.2em', textTransform:'uppercase' as const, color:'var(--fg3)', display:'block' as const, marginBottom:8 }
+const lbl = { fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.2em', textTransform:'uppercase' as const, color:'var(--fg3)', display:'block' as const, marginBottom:8 }
 
 const tabs = [
   { id:'profile',       label:'Profile',       icon:User    },
@@ -56,7 +56,7 @@ export default function SettingsPage() {
             const Icon = t.icon
             const active = tab === t.id
             return (
-              <button key={t.id} onClick={()=>setTab(t.id)} style={{ width:'100%', display:'flex', alignItems:'center', gap:10, padding:'14px 16px', borderBottom:'1px solid var(--border)', borderLeft: active ? '2px solid var(--accent)' : '2px solid transparent', background: active ? 'rgba(79,124,255,0.06)' : 'transparent', color: active ? 'var(--fg)' : 'var(--fg2)', fontSize:10, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', transition:'all 0.2s', textAlign:'left' }}>
+              <button key={t.id} onClick={()=>setTab(t.id)} style={{ width:'100%', display:'flex', alignItems:'center', gap:10, padding:'14px 16px', borderBottom:'1px solid var(--border)', borderLeft: active ? '2px solid var(--accent)' : '2px solid transparent', background: active ? 'rgba(79,124,255,0.06)' : 'transparent', color: active ? 'var(--fg)' : 'var(--fg2)', fontSize: 12, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', transition:'all 0.2s', textAlign:'left' }}>
                 <Icon size={13} style={{ color: active ? 'var(--accent)' : 'var(--fg3)', flexShrink:0 }} />
                 {t.label}
               </button>
@@ -77,12 +77,12 @@ export default function SettingsPage() {
               <div style={{ marginBottom:20 }}><label style={lbl}>Bio</label><textarea value={form.bio} onChange={e=>setForm({...form,bio:e.target.value})} rows={4} placeholder="Tell us about yourself..." style={{ ...inp, resize:'vertical' }} /></div>
               <div style={{ borderTop:'1px solid var(--border)', paddingTop:16 }}>
                 <div style={{ marginBottom:12 }}>
-                  <div style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.15em', textTransform:'uppercase', color:'var(--fg3)', marginBottom:6 }}>Email</div>
+                  <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.15em', textTransform:'uppercase', color:'var(--fg3)', marginBottom:6 }}>Email</div>
                   <div style={{ color:'var(--fg2)', fontSize:14 }}>{user?.emailAddresses?.[0]?.emailAddress}</div>
                 </div>
                 <div>
-                  <div style={{ fontFamily:"'Space Mono',monospace", fontSize:9, letterSpacing:'0.15em', textTransform:'uppercase', color:'var(--fg3)', marginBottom:6 }}>Role</div>
-                  <span style={{ fontSize:9, fontFamily:"'Space Mono',monospace", letterSpacing:'0.12em', padding:'3px 10px', border:'1px solid rgba(79,124,255,0.3)', background:'rgba(79,124,255,0.08)', color:'var(--accent)', textTransform:'uppercase' }}>
+                  <div style={{ fontFamily:"'Space Mono',monospace", fontSize: 11, letterSpacing:'0.15em', textTransform:'uppercase', color:'var(--fg3)', marginBottom:6 }}>Role</div>
+                  <span style={{ fontSize: 11, fontFamily:"'Space Mono',monospace", letterSpacing:'0.12em', padding:'3px 10px', border:'1px solid rgba(79,124,255,0.3)', background:'rgba(79,124,255,0.08)', color:'var(--accent)', textTransform:'uppercase' }}>
                     {profile?.role || 'client'}
                   </span>
                 </div>
@@ -125,7 +125,7 @@ export default function SettingsPage() {
                 <div style={lbl}>Theme</div>
                 <div style={{ display:'flex', gap:10, flexWrap:'wrap' }}>
                   {[['dark','Dark'],['light','Light'],['system','System']].map(([val,label]) => (
-                    <button key={val} onClick={()=>setTheme(val)} style={{ padding:'10px 24px', fontSize:10, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', border:'1px solid var(--border)', background: theme===val ? 'var(--fg)' : 'transparent', color: theme===val ? 'var(--bg)' : 'var(--fg2)', transition:'all 0.2s' }}>
+                    <button key={val} onClick={()=>setTheme(val)} style={{ padding:'10px 24px', fontSize: 12, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', border:'1px solid var(--border)', background: theme===val ? 'var(--fg)' : 'transparent', color: theme===val ? 'var(--bg)' : 'var(--fg2)', transition:'all 0.2s' }}>
                       {label}
                     </button>
                   ))}
@@ -151,7 +151,7 @@ export default function SettingsPage() {
                       <div style={{ color:'var(--fg)', fontSize:14, fontWeight:500 }}>{label}</div>
                       <div style={{ color:'var(--fg3)', fontSize:12, marginTop:2, maxWidth:360 }}>{desc}</div>
                     </div>
-                    <button className="btn-ghost" style={{ padding:'8px 18px', fontSize:10, color, borderColor:`${color}40`, whiteSpace:'nowrap' as const }}>{action}</button>
+                    <button className="btn-ghost" style={{ padding:'8px 18px', fontSize: 12, color, borderColor:`${color}40`, whiteSpace:'nowrap' as const }}>{action}</button>
                   </div>
                 ))}
               </div>

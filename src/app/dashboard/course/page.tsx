@@ -103,7 +103,7 @@ export default function CoursePage() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
             <span style={{
-              fontSize: 9, fontFamily: "'Space Mono',monospace", letterSpacing: '0.15em',
+              fontSize: 11, fontFamily: "'Space Mono',monospace", letterSpacing: '0.15em',
               textTransform: 'uppercase', padding: '3px 10px',
               border: '1px solid rgba(0,200,122,0.3)', background: 'rgba(0,200,122,0.06)', color: '#00c87a'
             }}>
@@ -120,7 +120,7 @@ export default function CoursePage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 28, color: 'var(--fg)', lineHeight: 1 }}>{progress}%</div>
-            <div style={{ fontFamily: "'Space Mono',monospace", fontSize: 8, color: 'var(--fg3)', letterSpacing: '0.15em', marginTop: 2 }}>COMPLETE</div>
+            <div style={{ fontFamily: "'Space Mono',monospace", fontSize: 11, color: 'var(--fg3)', letterSpacing: '0.15em', marginTop: 2 }}>COMPLETE</div>
           </div>
           <div style={{ width: 44, height: 44, position: 'relative' }}>
             <svg width="44" height="44" viewBox="0 0 44 44" style={{ transform: 'rotate(-90deg)' }}>
@@ -151,7 +151,7 @@ export default function CoursePage() {
                       ? <CheckCircle size={12} style={{ color: '#00c87a' }} />
                       : <span style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 13, color: 'var(--accent)' }}>0{i + 1}</span>}
                   </div>
-                  <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 9, color: 'var(--fg3)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+                  <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 11, color: 'var(--fg3)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
                     Lesson {i + 1} · {v.duration}
                   </span>
                 </div>
@@ -164,7 +164,7 @@ export default function CoursePage() {
                   display: 'flex', alignItems: 'center', gap: 8, padding: '9px 16px',
                   background: activeVideo === i ? 'var(--fg)' : 'transparent',
                   border: '1px solid var(--border)', color: activeVideo === i ? 'var(--bg)' : 'var(--fg2)',
-                  cursor: 'pointer', fontFamily: "'Space Mono',monospace", fontSize: 10,
+                  cursor: 'pointer', fontFamily: "'Space Mono',monospace", fontSize: 12,
                   letterSpacing: '0.1em', textTransform: 'uppercase', transition: 'all 0.2s', flexShrink: 0
                 }}
               >
@@ -208,9 +208,9 @@ export default function CoursePage() {
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ color: 'var(--fg)', fontSize: 13, fontWeight: 500 }}>{r.label}</div>
-                <div style={{ fontFamily: "'Space Mono',monospace", fontSize: 9, color: 'var(--fg3)', marginTop: 2 }}>{r.type}</div>
+                <div style={{ fontFamily: "'Space Mono',monospace", fontSize: 11, color: 'var(--fg3)', marginTop: 2 }}>{r.type}</div>
               </div>
-              <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 9, color: 'var(--fg3)', letterSpacing: '0.1em' }}>COMING SOON</span>
+              <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 11, color: 'var(--fg3)', letterSpacing: '0.1em' }}>COMING SOON</span>
             </div>
           ))}
         </div>

@@ -1,0 +1,24 @@
+# CodewithTanvir
+
+> CodewithTanvir is a full-stack product studio founded by Tanvir Vhora in 2021. It designs and builds web applications, cross-platform mobile apps, SaaS products, backend APIs and AI integrations for startups and businesses worldwide, working remotely.
+
+Key facts:
+- Services: full-stack web development, mobile app development (iOS & Android with React Native), UI/UX design, backend & API development, AI integration (LLMs, chatbots, RAG), SaaS product development.
+- Core stack: Next.js, React, TypeScript, React Native (Expo), Node.js, Python, PostgreSQL, Supabase, Figma, OpenAI, Claude API, LangChain.
+- Process: Discovery → Design → Build (weekly demos) → Launch & ongoing support.
+- Typical timelines: marketing website 2–4 weeks; MVP app 6–12 weeks; full SaaS 3–6 months.
+- Pricing: small websites from around $500; larger projects quoted per scope after a free discovery call.
+- Contact: tanvir@codewithtanvir.in — replies within 24 hours.
+
+## Pages
+
+- [Home](https://codewithtanvir.in/): Overview, services, process and FAQs
+- [Services](https://codewithtanvir.in/services): Detailed description of each service, features and tech stack
+- [About](https://codewithtanvir.in/about): Studio story, mission, timeline and technologies
+- [Contact](https://codewithtanvir.in/contact): Project enquiry form and contact details
+- [Career](https://codewithtanvir.in/career): Junior Sales & Business Development course and role
+
+## Optional
+
+- [Privacy Policy](https://codewithtanvir.in/privacy)
+- [Terms of Service](https://codewithtanvir.in/terms)

@@ -1,119 +1,70 @@
-'use client'
-
-import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { STATS } from '@/lib/site'
 
-function seed(s: number) { const x = Math.sin(s + 1) * 10000; return x - Math.floor(x) }
-const codeSnippets = ['</>','{}','()','[]','=>','&&','const','async','fn','API','tsx','npm']
-const PARTICLES = Array.from({ length: 22 }, (_, i) => ({
-  id: i,
-  snippet: codeSnippets[Math.floor(seed(i * 7) * codeSnippets.length)],
-  x: Math.round(seed(i * 13) * 10000) / 100,
-  y: Math.round(seed(i * 17) * 10000) / 100,
-  size: Math.round((10 + seed(i * 19) * 14) * 10) / 10,
-  delay: Math.round(seed(i * 23) * 50) / 10,
-  dur: Math.round((4 + seed(i * 29) * 5) * 10) / 10,
-}))
-
+/**
+ * Server component: the hero (and its <h1>, the LCP element) is in the initial HTML
+ * and visible immediately — animations are CSS-only.
+ */
 export function HeroSection() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-    const els = containerRef.current?.querySelectorAll('.fade-up')
-    if (!els) return
-    els.forEach((el, i) => setTimeout(() => el.classList.add('visible'), 200 + i * 130))
-  }, [])
-
   return (
     <section
       id="hero-section"
-      ref={containerRef}
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden dot-grid"
-      style={{ textAlign: 'center' }}
+      className="relative flex flex-col items-center justify-center overflow-hidden dot-grid"
+      style={{ textAlign: 'center', minHeight: '100svh' }}
+      aria-labelledby="hero-title"
     >
-      {/* Ambient orbs */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div style={{ position:'absolute', width:480, height:480, borderRadius:'50%',
-          background:'#4f7cff', filter:'blur(90px)', opacity:0.055, top:'10%', left:'15%' }} />
-        <div style={{ position:'absolute', width:380, height:380, borderRadius:'50%',
-          background:'#a259ff', filter:'blur(90px)', opacity:0.055, top:'30%', right:'10%' }} />
-      </div>
-
-      {/* Floating code particles */}
-      {mounted && (
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-          {PARTICLES.map(p => (
-            <motion.span key={p.id} className="font-mono absolute select-none"
-              style={{ left:`${p.x}%`, top:`${p.y}%`, fontSize:p.size,
-                color:'rgba(79,124,255,0.12)', fontFamily:"'Space Mono', monospace" }}
-              animate={{ opacity:[0,0.7,0.7,0], y:[20,-80] }}
-              transition={{ duration:p.dur, delay:p.delay, repeat:Infinity, repeatDelay:2 }}>
-              {p.snippet}
-            </motion.span>
-          ))}
-        </div>
-      )}
+      {/* Ambient light */}
+      <div className="glow-orb" aria-hidden style={{ width: 520, height: 520, background: 'var(--accent)', top: '-8%', left: '-6%' }} />
+      <div className="glow-orb" aria-hidden style={{ width: 460, height: 460, background: 'var(--accent2)', top: '22%', right: '-10%' }} />
+      <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, transparent 0%, var(--bg) 75%)', pointerEvents: 'none' }} />
 
       {/* Rotating badge */}
-      <div className="absolute hidden lg:block" style={{ top:140, right:80, width:92, height:92,
-        animation:'spin-slow 14s linear infinite', opacity:0.4 }}>
-        <svg viewBox="0 0 100 100" width="92" height="92">
-          <defs><path id="circ" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1,-70,0"/></defs>
-          <text fill="#3a3a3a" fontFamily="'Space Mono', monospace" fontSize="10.5" letterSpacing="4.8">
+      <div className="absolute hidden xl:block" aria-hidden style={{ top: 150, right: 90, width: 104, height: 104, animation: 'spin-slow 18s linear infinite', opacity: 0.6 }}>
+        <svg viewBox="0 0 100 100" width="104" height="104">
+          <defs><path id="circ" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1,-72,0" /></defs>
+          <text fill="var(--fg3)" fontFamily="'Space Mono', monospace" fontSize="10" letterSpacing="4.6">
             <textPath href="#circ">WE CODE · WE DESIGN · WE BUILD ·</textPath>
           </text>
         </svg>
       </div>
 
-      {/* Tags */}
-      <div className="fade-up" style={{ fontFamily:"'Space Mono',monospace", fontSize:9,
-        letterSpacing:'0.28em', color:'var(--fg3)', textTransform:'uppercase',
-        display:'flex', gap:8, flexWrap:'wrap', justifyContent:'center', marginBottom:24,
-        padding:'0 16px' }}>
-        {['Full Stack Dev','App Development','UI/UX Design','AI Integration'].map((t,i,a) => (
-          <span key={t} style={{ display:'flex', gap:8, alignItems:'center' }}>
-            <span style={{ color:'var(--fg2)' }}>{t}</span>
-            {i < a.length-1 && <span>/</span>}
-          </span>
-        ))}
-      </div>
+      <div className="relative" style={{ zIndex: 2, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div className="status-pill rise" style={{ marginBottom: 28 }}>
+          <span className="status-dot" aria-hidden />
+          Now booking new projects
+        </div>
 
-      {/* Headline */}
-      <h1 className="hero-headline fade-up delay-1" style={{ position:'relative', zIndex:1, marginBottom:28, padding:'0 16px' }}>
-        <span style={{ display:'block', color:'var(--fg)' }}>We Build</span>
-        <span className="text-stroke" style={{ display:'block' }}>Future-Ready</span>
-        <span style={{ display:'block', color:'var(--fg)' }}>Digital Products</span>
-      </h1>
+        <h1 id="hero-title" className="hero-headline rise rise-1" style={{ marginBottom: 28 }}>
+          <span style={{ display: 'block', color: 'var(--fg)' }}>We Build</span>
+          <span className="gradient-text" style={{ display: 'block', paddingBottom: '0.04em' }}>Future-Ready</span>
+          <span style={{ display: 'block', color: 'var(--fg)' }}>Digital Products</span>
+        </h1>
 
-      {/* Subtitle */}
-      <p className="fade-up delay-2" style={{ maxWidth:540, color:'var(--fg2)', fontSize:15,
-        lineHeight:1.75, margin:'0 auto 36px', padding:'0 20px' }}>
-        I'm <strong style={{ color:'var(--fg)' }}>Tanvir</strong> — crafting exceptional web apps,
-        mobile experiences, and design systems for startups and businesses.
-      </p>
+        {/* Answer-first summary: what we are, what we do, for whom (helps AI answer engines + users) */}
+        <p className="lead rise rise-2" style={{ margin: '0 auto 36px', maxWidth: 640 }}>
+          CodewithTanvir is a full-stack product studio. We design and build{' '}
+          <strong style={{ color: 'var(--fg)', fontWeight: 600 }}>web apps, mobile apps, SaaS platforms and AI features</strong>{' '}
+          for startups and growing businesses — from idea to launch.
+        </p>
 
-      {/* CTAs */}
-      <div className="fade-up delay-3" style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap', padding:'0 20px' }}>
-        <Link href="/services" className="btn-solid">View Services</Link>
-        <Link href="/contact"  className="btn-ghost">Start a Project</Link>
-      </div>
+        <div className="cta-row rise rise-3" style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 64 }}>
+          <Link href="/contact" className="btn-solid">
+            Start your project <ArrowRight size={18} className="btn-arrow" aria-hidden />
+          </Link>
+          <Link href="/services" className="btn-ghost">
+            Explore services <ArrowUpRight size={18} className="btn-arrow" aria-hidden />
+          </Link>
+        </div>
 
-      {/* Stats */}
-      <div className="hero-stats-row fade-up delay-4" style={{ marginTop:56 }}>
-        {[
-          { val:'50+', lbl:'Projects Delivered' },
-          { val:'30+', lbl:'Happy Clients'       },
-          { val:'3+',  lbl:'Years Experience'    },
-          { val:'99%', lbl:'Satisfaction Rate'   },
-        ].map(s => (
-          <div key={s.lbl} className="hero-stat-cell">
-            <div className="hero-stat-val">{s.val}</div>
-            <div className="hero-stat-lbl">{s.lbl}</div>
-          </div>
-        ))}
+        <dl className="hero-stats-row rise rise-4" style={{ margin: 0 }}>
+          {STATS.map(s => (
+            <div key={s.lbl} className="hero-stat-cell" style={{ display: 'flex', flexDirection: 'column-reverse' }}>
+              <dt className="hero-stat-lbl">{s.lbl}</dt>
+              <dd className="hero-stat-val" style={{ margin: 0 }}>{s.val}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

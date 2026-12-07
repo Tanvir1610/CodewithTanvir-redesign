@@ -59,7 +59,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <Code2 size={11} style={{ color: 'var(--fg3)' }} />
           </div>
           <span style={{
-            fontFamily: "'Space Mono',monospace", fontSize: 10,
+            fontFamily: "'Space Mono',monospace", fontSize: 12,
             letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg)'
           }}>CWT</span>
         </Link>
@@ -101,7 +101,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             >
               <Icon size={14} style={{ color: active ? 'var(--accent)' : 'var(--fg3)', flexShrink: 0 }} />
               <span style={{
-                fontFamily: "'Space Mono',monospace", fontSize: 10,
+                fontFamily: "'Space Mono',monospace", fontSize: 12,
                 letterSpacing: '0.1em', textTransform: 'uppercase',
                 color: active ? 'var(--fg)' : 'var(--fg2)'
               }}>
@@ -127,7 +127,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             {user?.firstName || 'User'}
           </div>
           <div style={{
-            fontFamily: "'Space Mono',monospace", fontSize: 8, marginTop: 2,
+            fontFamily: "'Space Mono',monospace", fontSize: 11, marginTop: 2,
             letterSpacing: '0.1em', color: isAdmin ? 'var(--accent)' : 'var(--fg3)'
           }}>
             {isAdmin ? 'ADMIN' : 'CLIENT'}
@@ -214,7 +214,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {/* Page title */}
           <div className="hidden lg:block">
             <span style={{
-              fontFamily: "'Space Mono',monospace", fontSize: 9,
+              fontFamily: "'Space Mono',monospace", fontSize: 11,
               letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--fg3)'
             }}>
               {nav.find(n => isActive(n.href, n.exact))?.label || 'Dashboard'}
@@ -224,7 +224,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {/* Mobile: show current page label */}
           <div className="lg:hidden" style={{ flex: 1, textAlign: 'center' }}>
             <span style={{
-              fontFamily: "'Space Mono',monospace", fontSize: 9,
+              fontFamily: "'Space Mono',monospace", fontSize: 11,
               letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--fg2)'
             }}>
               {nav.find(n => isActive(n.href, n.exact))?.label || 'Dashboard'}
@@ -244,7 +244,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 boxShadow: '0 0 6px rgba(0,200,122,0.6)'
               }} />
               <span style={{
-                fontFamily: "'Space Mono',monospace", fontSize: 8,
+                fontFamily: "'Space Mono',monospace", fontSize: 11,
                 letterSpacing: '0.15em', color: 'var(--fg3)'
               }}>LIVE</span>
             </div>
