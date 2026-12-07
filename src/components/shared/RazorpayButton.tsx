@@ -5,15 +5,12 @@ import { toast }    from 'sonner'
 import Script       from 'next/script'
 
 interface RazorpayButtonProps {
-  amount:       number          // INR (full rupees)
+  courseSlug:   string          // what is being bought — the SERVER decides the price
+  coupon?:      string          // optional coupon, validated server-side
   label?:       string
   description?: string
   name?:        string
   email?:       string
-  type?:        string          // 'course' | 'invoice' | 'project'
-  courseCode?:  string
-  courseSlug?:  string
-  invoiceId?:   string
   onSuccess?:   (paymentId: string) => void
   style?:       React.CSSProperties
   className?:   string
@@ -40,9 +37,8 @@ async function safeJson(res: Response): Promise<any | null> {
 }
 
 export function RazorpayButton({
-  amount, label = 'Pay Now', description = 'CodewithTanvir Payment',
-  name = '', email = '', type = 'general',
-  courseCode, courseSlug, invoiceId, onSuccess, style, className, disabled,
+  courseSlug, coupon, label = 'Pay Now', description = 'CodewithTanvir Payment',
+  name = '', email = '', onSuccess, style, className, disabled,
 }: RazorpayButtonProps) {
   const [loading, setLoading] = useState(false)
 
@@ -55,19 +51,15 @@ export function RazorpayButton({
       const res = await fetch('/api/razorpay/create-order', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({
-          amount,
-          receipt:     `rcpt_${type}_${Date.now()}`,
-          notes:       { type, email, name, courseCode: courseCode || '', invoiceId: invoiceId || '' },
-        }),
+        body:    JSON.stringify({ slug: courseSlug, coupon: coupon || undefined, name: name || undefined, email: email || undefined }),
       })
 
       const order = await safeJson(res)
       if (!res.ok || order?.error) {
-        throw new Error(order?.error || `Could not start checkout (status ${res.status}). Please try again or contact tanvir@codewithtanvir.in`)
+        throw new Error(order?.error || `Could not start checkout (status ${res.status}). Please try again or contact vhoratanvir1610@gmail.com`)
       }
       if (!order?.orderId) {
-        throw new Error('Payment gateway did not return a valid order. Please contact tanvir@codewithtanvir.in')
+        throw new Error('Payment gateway did not return a valid order. Please contact vhoratanvir1610@gmail.com')
       }
 
       // Confirm checkout.js actually loaded before trying to use it
@@ -81,7 +73,7 @@ export function RazorpayButton({
         amount:      order.amount,
         currency:    order.currency,
         name:        'CodewithTanvir',
-        description: description,
+        description: order.description || description,
         order_id:    order.orderId,
         prefill:     { name, email },
         theme:       { color: '#4f7cff' },
@@ -97,8 +89,6 @@ export function RazorpayButton({
                 razorpay_order_id:   response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature:  response.razorpay_signature,
-                type, amount: order.amount, email, name,
-                description, courseCode, courseSlug, invoiceId,
               }),
             })
             const result = await safeJson(verifyRes)
@@ -109,7 +99,7 @@ export function RazorpayButton({
             } else {
               toast.error(
                 result?.error ||
-                'Payment received, but verification failed. Save this ID and contact tanvir@codewithtanvir.in: ' +
+                'Payment received, but verification failed. Save this ID and contact vhoratanvir1610@gmail.com: ' +
                 response.razorpay_payment_id
               )
             }

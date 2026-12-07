@@ -11,20 +11,7 @@ import {
 
 const courseSlug = 'sales-bizdev-junior'
 
-const videos = [
-  {
-    id: 'StVqS0jD7Ls', si: 'J1kmjdlkkFYmwTE0',
-    title: 'Sales Fundamentals & Client Acquisition',
-    desc:  'Learn the core principles of sales, client outreach, and building a pipeline from scratch.',
-    duration: '45 min',
-  },
-  {
-    id: 'xQuKdFNK7tk', si: '82mOJrraY1eKEPzr',
-    title: 'Business Development Strategy',
-    desc:  'Master how to identify opportunities, pitch services, and close high-value deals.',
-    duration: '38 min',
-  },
-]
+type Lesson = { id: string; si?: string; title: string; desc: string; duration: string }
 
 const resources = [
   { label: 'Sales Scripts & Email Templates', type: 'PDF' },
@@ -36,6 +23,7 @@ export default function CoursePage() {
   const { user, isLoaded } = useUser()
   const [loading, setLoading]       = useState(true)
   const [enrolled, setEnrolled]     = useState(false)
+  const [videos, setVideos]         = useState<Lesson[]>([])
   const [activeVideo, setActiveVideo] = useState<number | null>(null)
   const [watched, setWatched]       = useState<number[]>(() => {
     if (typeof window === 'undefined') return []
@@ -46,10 +34,14 @@ export default function CoursePage() {
     if (!isLoaded) return
     if (!user) { setLoading(false); return }
 
-    fetch(`/api/course/enrollment-status?slug=${courseSlug}`)
-      .then(res => res.json())
-      .then(data => { setEnrolled(data.enrolled); setLoading(false) })
-      .catch(() => setLoading(false))
+    // Lessons (video IDs) are only returned by the server to enrolled users.
+    fetch(`/api/course/content?slug=${courseSlug}`, { cache: 'no-store' })
+      .then(async res => {
+        if (res.ok) { const data = await res.json(); setVideos(data.lessons); setEnrolled(true) }
+        else setEnrolled(false)
+      })
+      .catch(() => setEnrolled(false))
+      .finally(() => setLoading(false))
   }, [isLoaded, user])
 
   const markWatched = (i: number) => {
@@ -59,7 +51,7 @@ export default function CoursePage() {
     localStorage.setItem(`course_progress_${courseSlug}`, JSON.stringify(updated))
   }
 
-  const progress = Math.round((watched.length / videos.length) * 100)
+  const progress = videos.length ? Math.round((watched.length / videos.length) * 100) : 0
 
   // ── Loading state ──
   if (loading) {
