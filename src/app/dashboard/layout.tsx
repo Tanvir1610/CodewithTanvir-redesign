@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   LayoutDashboard, FolderOpen, MessageSquare, Calendar,
   CreditCard, Settings, Menu, X, ChevronRight,
-  ShieldCheck, Code2, GraduationCap
+  ShieldCheck, Code2, GraduationCap, Users
 } from 'lucide-react'
 
 const clientNav = [
@@ -23,6 +23,7 @@ const clientNav = [
 const adminNav = [
   { href: '/dashboard',           icon: LayoutDashboard, label: 'Overview', exact: true },
   { href: '/dashboard/admin',     icon: ShieldCheck,     label: 'Admin'                 },
+  { href: '/admin/recruitment',   icon: Users,           label: 'Recruitment'           },
   { href: '/dashboard/course',    icon: GraduationCap,   label: 'My Course'             },
   { href: '/dashboard/projects',  icon: FolderOpen,      label: 'Projects'              },
   { href: '/dashboard/messages',  icon: MessageSquare,   label: 'Messages'              },

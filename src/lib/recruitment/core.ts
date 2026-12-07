@@ -108,3 +108,26 @@ export function extractCore(answers: WebhookPayload['answers']) {
     portfolio: pick('portfolio'),
   })
 }
+
+// ── Admin helpers ──────────────────────────────────────────────────────
+
+/** Keep only characters that are safe inside a PostgREST `or=(…ilike…)` filter. */
+export function sanitizeSearch(q: string | null | undefined): string {
+  return (q ?? '').replace(/[^\p{L}\p{N}@._+\- ]/gu, '').trim().slice(0, 100)
+}
+
+/** CSV cell: quotes/escapes, and neutralises spreadsheet formulas (=, +, -, @, tab, CR) to stop CSV injection. */
+export function csvCell(value: unknown): string {
+  let s = value == null ? '' : Array.isArray(value) ? value.join('; ') : String(value)
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+}
+
+export function toCsv(headers: string[], rows: unknown[][]): string {
+  return [headers, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n'
+}
+
+/** Stage keys are generated from the label: "Technical Assignment" → technical_assignment */
+export function stageKeyFromLabel(label: string): string {
+  return label.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').replace(/^(\d)/, 's_$1').slice(0, 40)
+}

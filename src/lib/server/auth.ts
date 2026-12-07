@@ -38,3 +38,19 @@ export async function requireAdmin(): Promise<AdminUser | NextResponse> {
   if (!admin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   return admin
 }
+
+/**
+ * CSRF guard for cookie-authenticated mutations: the request must be JSON and come from this site.
+ * (Browsers can't send cross-site JSON requests without CORS, and Origin can't be forged by pages.)
+ */
+export function assertSameOrigin(req: Request): NextResponse | null {
+  const origin = req.headers.get('origin')
+  const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host')
+  const ct = req.headers.get('content-type') ?? ''
+  if (!ct.includes('application/json')) return NextResponse.json({ error: 'JSON required' }, { status: 415 })
+  if (origin) {
+    try { if (new URL(origin).host !== host) return NextResponse.json({ error: 'Bad origin' }, { status: 403 }) }
+    catch { return NextResponse.json({ error: 'Bad origin' }, { status: 403 }) }
+  }
+  return null
+}

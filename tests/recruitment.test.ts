@@ -84,3 +84,29 @@ test('payload validation and applicant extraction', () => {
   assert.equal(extractCore({ full_name: 'A', email: 'nope' }).success, false)
   assert.equal(extractCore({ full_name: 'Asha', email: 'a@b.co', resume_url: 'javascript:alert(1)' }).success, false)
 })
+
+import { sanitizeSearch, csvCell, toCsv, stageKeyFromLabel } from '../src/lib/recruitment/core.ts'
+
+test('search input is sanitised for PostgREST filters', () => {
+  assert.equal(sanitizeSearch('asha,status.eq.selected)'), 'ashastatus.eq.selected')
+  assert.equal(sanitizeSearch('  Ásha Pátel@x.co '), 'Ásha Pátel@x.co')
+  assert.equal(sanitizeSearch('a%_*(b)'), 'a_b')
+  assert.equal(sanitizeSearch(null), '')
+})
+
+test('CSV export escapes quotes/newlines and neutralises formulas', () => {
+  assert.equal(csvCell('=HYPERLINK("http://evil")'), `"'=HYPERLINK(""http://evil"")"`)
+  assert.equal(csvCell('+91 98765'), "'+91 98765")
+  assert.equal(csvCell('-1'), "'-1")
+  assert.equal(csvCell('@SUM(A1)'), "'@SUM(A1)")
+  assert.equal(csvCell('line1\nline2'), '"line1\nline2"')
+  assert.equal(csvCell(['Jira', 'Postman']), 'Jira; Postman')
+  assert.equal(csvCell(null), '')
+  assert.equal(toCsv(['a', 'b'], [[1, 'x,y']]), 'a,b\r\n1,"x,y"\r\n')
+})
+
+test('stage keys are derived safely from labels', () => {
+  assert.equal(stageKeyFromLabel('Technical Assignment'), 'technical_assignment')
+  assert.equal(stageKeyFromLabel('  2nd Interview!! '), 's_2nd_interview')
+  assert.match(stageKeyFromLabel('HR Round'), /^[a-z][a-z0-9_]{1,39}$/)
+})
