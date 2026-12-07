@@ -60,7 +60,7 @@ Each service has its own privacy policy and handles your data according to their
 • Request deletion of your data ("right to be forgotten")
 • Object to or restrict how we process your data
 • Data portability
-To exercise any of these rights, contact us at tanvir@codewithtanvir.in`,
+To exercise any of these rights, contact us at vhoratanvir1610@gmail.com`,
   },
   {
     title: '7. Data Retention',
@@ -76,7 +76,7 @@ To exercise any of these rights, contact us at tanvir@codewithtanvir.in`,
   },
   {
     title: '10. Contact Us',
-    content: `If you have any questions about this Privacy Policy or our data practices, please contact us:\n\nEmail: tanvir@codewithtanvir.in\nInstagram: @CodewithTanvir\nLinkedIn: linkedin.com/in/tanvir-vhora-400086414\nWebsite: codewithtanvir.in`,
+    content: `If you have any questions about this Privacy Policy or our data practices, please contact us:\n\nEmail: vhoratanvir1610@gmail.com\nInstagram: @CodewithTanvir\nLinkedIn: linkedin.com/in/tanvir-vhora-400086414\nWebsite: codewithtanvir.in`,
   },
 ]
 

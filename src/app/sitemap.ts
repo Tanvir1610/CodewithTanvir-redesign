@@ -6,7 +6,9 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/about',    priority: 0.8, changeFrequency: 'monthly' },
   { path: '/contact',  priority: 0.8, changeFrequency: 'yearly'  },
-  { path: '/career',   priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/careers',  priority: 0.8, changeFrequency: 'weekly'  },
+  { path: '/careers/android-tester-intern', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/academy/sales-bizdev', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/privacy',  priority: 0.3, changeFrequency: 'yearly'  },
   { path: '/terms',    priority: 0.3, changeFrequency: 'yearly'  },
 ]

@@ -8,13 +8,13 @@ export const SITE = {
   url: 'https://codewithtanvir.in',
   name: 'CodewithTanvir',
   legalName: 'CodewithTanvir',
-  tagline: 'We Code. We Design. We Build Solutions.',
+  tagline: 'Code. Design. Strategy. Growth.',
   description:
     'CodewithTanvir is a full-stack product studio that designs and builds web apps, mobile apps, SaaS products and AI integrations for startups and businesses — with Next.js, React Native, Supabase and modern AI tooling.',
   shortDescription:
     'Full-stack web & mobile app development, UI/UX design and AI integration studio.',
-  email: 'tanvir@codewithtanvir.in',
-  founder: 'Tanvir Vhora',
+  email: 'vhoratanvir1610@gmail.com',
+  founder: 'Tanvir Ahmad Vhora',
   foundingYear: '2021',
   locale: 'en_IN',
   twitter: '@CodewithTanvir',
@@ -143,6 +143,7 @@ export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
-  { href: '/career', label: 'Career' },
+  { href: '/academy/sales-bizdev', label: 'Academy' },
+  { href: '/careers', label: 'Careers' },
   { href: '/contact', label: 'Contact' },
 ]
