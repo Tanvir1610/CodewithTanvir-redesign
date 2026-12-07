@@ -12,6 +12,8 @@
 
 export type Job = {
   slug: string
+  /** 2–4 capital letters used in application reference IDs, e.g. AT → CWT-AT26-XXXX-XXXX */
+  code: string
   title: string
   team: string
   employmentType: 'Internship' | 'Full-time' | 'Part-time' | 'Contract'
@@ -41,6 +43,7 @@ export type Job = {
 export const JOBS: Job[] = [
   {
     slug: 'android-tester-intern',
+    code: 'AT',
     title: 'Android Application Tester Intern',
     team: 'Quality Assurance',
     employmentType: 'Internship',
