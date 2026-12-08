@@ -93,7 +93,7 @@ const siteLd = {
       areaServed: 'Worldwide',
       priceRange: '$$',
       knowsAbout: ['Web development', 'Mobile app development', 'UI/UX design', 'SaaS', 'Artificial intelligence', 'Next.js', 'React Native', 'TypeScript', 'Supabase'],
-      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, availableLanguage: ['English', 'Hindi'] },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, availableLanguage: ['English', 'Hindi'] },
       sameAs: Object.values(SITE.socials),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',

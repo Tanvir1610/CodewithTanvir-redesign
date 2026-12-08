@@ -21,7 +21,8 @@ Key facts:
 - Process: ${PROCESS.map(p => p.title).join(' → ')}.
 - Pricing (INR, no GST charged${FOUNDING_SPOTS_LEFT > 0 ? '; founding-client prices for the first 3 clients' : ''}): ${PACKAGES.map(p => `${p.name} ${p.from ? 'from ' : ''}${formatInr(FOUNDING_SPOTS_LEFT > 0 ? p.foundingInr : p.standardInr)}${p.unit ?? ''}`).join('; ')}. Full details: ${SITE.url}/pricing
 - Own work: ${SHOWCASE.map(s => `${s.name} (${s.status.toLowerCase()})${s.url.startsWith('http') ? ` ${s.url}: ${s.desc}` : ''}`).join('; ')}.
-- Contact: ${SITE.email} — replies within 24 hours.
+- Contact: ${SITE.email} or ${SITE.phone} — replies within 24 hours.
+- Policies: [Terms](${u('/terms')}), [Privacy](${u('/privacy')}), [Refunds](${u('/refund-policy')}).
 
 ## Pages
 

@@ -297,6 +297,10 @@ export default function SalesBizDevCoursePage() {
                       style={{ width:'100%', padding:'14px 24px', fontSize:11 }}
                     />
 
+                    <p style={{ marginTop:10, color:'var(--fg3)', fontSize:12, textAlign:'center' }}>
+                      Full refund within 7 days of purchase. See our <Link href="/refund-policy" className="link-underline">refund policy</Link>.
+                    </p>
+
                     {!isSignedIn && (
                       <div style={{ marginTop:14, padding:'12px 16px', border:'1px solid rgba(79,124,255,0.25)', background:'rgba(79,124,255,0.05)', textAlign:'center' }}>
                         <p style={{ color:'var(--fg2)', fontSize:12, marginBottom:10 }}>Sign in to enroll — course access is tied to your account</p>

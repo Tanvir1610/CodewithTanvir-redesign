@@ -7,12 +7,13 @@ import { Chatbot }       from '@/components/shared/Chatbot'
 import { ClientEffects } from '@/components/shared/ClientEffects'
 import { toast }         from 'sonner'
 import { SITE, SERVICES, PACKAGES, FOUNDING_SPOTS_LEFT, formatInr } from '@/lib/site'
-import { Mail, Clock, Globe2, Send, CheckCircle2, Loader2 } from 'lucide-react'
+import { Mail, Phone, Clock, Globe2, Send, CheckCircle2, Loader2 } from 'lucide-react'
 
 const BUDGETS = ['Under ₹25,000', '₹25,000–₹75,000', '₹75,000–₹2,00,000', '₹2,00,000–₹5,00,000', '₹5,00,000+', 'International (USD)', 'Not sure yet']
 
 const contactInfo = [
   { icon: Mail,   label: 'Email',         value: SITE.email,                     href: `mailto:${SITE.email}` },
+  { icon: Phone,  label: 'Phone',         value: SITE.phone,                     href: SITE.phoneHref },
   { icon: Clock,  label: 'Response time', value: 'Within 24 hours (Mon–Sat)' },
   { icon: Globe2, label: 'Where we work', value: 'Remote — clients worldwide' },
 ]

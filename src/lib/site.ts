@@ -16,7 +16,11 @@ export const SITE = {
   shortDescription:
     'Full-stack web & mobile app development, UI/UX design and AI integration studio.',
   email: 'tanvir@codewithtanvir.in',
-  founder: 'Tanvir Ahmad Vhora',
+  founder: 'Tanvirahmad Vhora',
+  phone: '+91 6354686821',
+  phoneHref: 'tel:+916354686821',
+  udyam: 'UDYAM-GJ-03-0080097',
+  region: 'Gujarat, India',
   foundingYear: '2026', // Udyam registration, 2 June 2026
   locale: 'en_IN',
   twitter: '@CodewithTanvir',
