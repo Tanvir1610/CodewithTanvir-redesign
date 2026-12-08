@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getSupabaseAdmin } from '@/lib/server/supabaseAdmin'
 import { clientIp, rateLimit } from '@/lib/server/rateLimit'
+import { sendLeadAlert } from '@/lib/leads/alert'
 
 const Body = z.object({
   name: z.string().trim().min(1).max(120),
@@ -28,6 +29,9 @@ export async function POST(req: NextRequest) {
       message: service ? `[Service: ${service}]\n${message}` : message,
     }])
     if (error) throw error
+    // Internal alert to the owner only (see docs/LEAD_ALERTS.md). Awaited so serverless doesn't cut it off,
+    // but it never fails the request: the lead is already saved.
+    await sendLeadAlert({ name, email, service, budget, message, source: 'Website contact form', receivedAt: new Date().toISOString() })
     return NextResponse.json({ ok: true })
   } catch (err) {
     console.error('Contact insert error:', err)
