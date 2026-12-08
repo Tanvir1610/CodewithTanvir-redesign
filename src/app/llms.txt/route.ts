@@ -1,4 +1,4 @@
-import { SITE, SERVICES, HOME_FAQS, PROCESS, SHOWCASE } from '@/lib/site'
+import { SITE, SERVICES, HOME_FAQS, PROCESS, SHOWCASE, PACKAGES, FOUNDING_SPOTS_LEFT, formatInr } from '@/lib/site'
 import { JOBS, isOpen } from '@/lib/jobs'
 
 /**
@@ -19,7 +19,7 @@ Key facts:
 - Services: ${SERVICES.map(s => s.title).join('; ')}.
 - Core stack: Next.js, React, TypeScript, React Native (Expo), Node.js, Python, PostgreSQL, Supabase, Figma, OpenAI, Claude API.
 - Process: ${PROCESS.map(p => p.title).join(' → ')}.
-- Pricing: quoted per project in INR (USD for international clients) after a free discovery call.
+- Pricing (INR, no GST charged${FOUNDING_SPOTS_LEFT > 0 ? '; founding-client prices for the first 3 clients' : ''}): ${PACKAGES.map(p => `${p.name} ${p.from ? 'from ' : ''}${formatInr(FOUNDING_SPOTS_LEFT > 0 ? p.foundingInr : p.standardInr)}${p.unit ?? ''}`).join('; ')}. Full details: ${SITE.url}/pricing
 - Own work: ${SHOWCASE.map(s => `${s.name} (${s.status.toLowerCase()})`).join('; ')}.
 - Contact: ${SITE.email} — replies within 24 hours.
 
@@ -27,6 +27,7 @@ Key facts:
 
 - [Home](${u('/')}): Overview, services, process and FAQs
 - [Services](${u('/services')}): Each service, what is included and the tech stack
+- [Pricing](${u('/pricing')}): Fixed-price packages in INR with scope, timeline and payment terms
 - [About](${u('/about')}): Who runs the studio and how it works
 - [Contact](${u('/contact')}): Project enquiry form
 - [Careers](${u('/careers')}): Open internships and jobs${open.length ? ` (${open.map(j => j.title).join(', ')})` : ''}

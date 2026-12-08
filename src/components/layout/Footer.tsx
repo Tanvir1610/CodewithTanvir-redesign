@@ -22,6 +22,7 @@ const footerLinks: Record<string, { label: string; href: string }[]> = {
   Company: [
     { label: 'About',    href: '/about'    },
     { label: 'Services', href: '/services' },
+    { label: 'Pricing',  href: '/pricing'  },
     { label: 'Careers',  href: '/careers'  },
     { label: 'Academy',  href: '/academy/sales-bizdev' },
     { label: 'Contact',  href: '/contact'  },

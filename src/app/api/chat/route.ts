@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { clientIp, rateLimit } from '@/lib/server/rateLimit'
+import { PACKAGES, FOUNDING_SPOTS_LEFT, formatInr } from '@/lib/site'
 
 const MAX_MESSAGES = 12
 const MAX_CHARS = 2000
@@ -18,9 +19,10 @@ About the studio:
 - AI Integration (OpenAI, Claude API, LangChain)
 - SaaS Product Development (Clerk, Stripe, Vercel)
 
-Pricing:
-- Every project is quoted in INR (USD for international clients) after a free discovery call.
-- Do not quote specific prices; invite the visitor to share scope and budget via /contact.
+Pricing (INR, no GST charged; full details at /pricing):
+${PACKAGES.map(p => `- ${p.name}: ${p.from ? 'from ' : ''}${formatInr(FOUNDING_SPOTS_LEFT > 0 ? p.foundingInr : p.standardInr)}${p.unit ?? ''}${FOUNDING_SPOTS_LEFT > 0 ? ` founding price (standard ${formatInr(p.standardInr)})` : ''}`).join('\n')}
+${FOUNDING_SPOTS_LEFT > 0 ? '- Founding prices are for the first 3 clients, in exchange for a testimonial and case-study permission.' : ''}
+- Apps are scoped after a free discovery call. Never promise prices outside this list; anything else is quoted via /contact.
 
 Typical timelines (confirmed per project):
 - Marketing website: 2–4 weeks

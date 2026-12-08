@@ -6,7 +6,7 @@ import { Footer }        from '@/components/layout/Footer'
 import { Chatbot }       from '@/components/shared/Chatbot'
 import { ClientEffects } from '@/components/shared/ClientEffects'
 import { toast }         from 'sonner'
-import { SITE, SERVICES } from '@/lib/site'
+import { SITE, SERVICES, PACKAGES, FOUNDING_SPOTS_LEFT, formatInr } from '@/lib/site'
 import { Mail, Clock, Globe2, Send, CheckCircle2, Loader2 } from 'lucide-react'
 
 const BUDGETS = ['Under ₹25,000', '₹25,000–₹75,000', '₹75,000–₹2,00,000', '₹2,00,000–₹5,00,000', '₹5,00,000+', 'International (USD)', 'Not sure yet']
@@ -17,6 +17,10 @@ const contactInfo = [
   { icon: Globe2, label: 'Where we work', value: 'Remote — clients worldwide' },
 ]
 
+/** e.g. "Business Website package (₹34,999 founding price)" — goes into the enquiry message. */
+const packageLabel = (p: (typeof PACKAGES)[number]) =>
+  `${p.name} package (${p.from ? 'from ' : ''}${formatInr(FOUNDING_SPOTS_LEFT > 0 ? p.foundingInr : p.standardInr)}${p.unit ?? ''}${FOUNDING_SPOTS_LEFT > 0 ? ' founding price' : ''})`
+
 const EMPTY = { name: '', email: '', service: '', budget: '', message: '', website: '' }
 
 export default function ContactPage() {
@@ -24,12 +28,14 @@ export default function ContactPage() {
   const [loading, setLoading] = useState(false)
   const [sent, setSent]       = useState(false)
 
-  // Pre-select a service when arriving from /services?service=<slug>
+  // Pre-select a service or package when arriving from /services?service=<slug> or /pricing?package=<slug>
   useEffect(() => {
-    const slug = new URLSearchParams(window.location.search).get('service')
-    const match = SERVICES.find(s => s.slug === slug)
+    const sp = new URLSearchParams(window.location.search)
+    const svc = SERVICES.find(s => s.slug === sp.get('service'))
+    const pkg = PACKAGES.find(p => p.slug === sp.get('package'))
+    const value = pkg ? packageLabel(pkg) : svc?.title
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
-    if (match) setForm(f => ({ ...f, service: match.title }))
+    if (value) setForm(f => ({ ...f, service: value }))
   }, [])
 
   const update = (k: keyof typeof EMPTY) =>
@@ -167,8 +173,13 @@ export default function ContactPage() {
                         <div>
                           <label htmlFor="cf-service" className="field-label">Service</label>
                           <select id="cf-service" name="service" value={form.service} onChange={update('service')} className="field">
-                            <option value="">Select a service</option>
-                            {SERVICES.map(s => <option key={s.slug} value={s.title}>{s.title}</option>)}
+                            <option value="">Select a service or package</option>
+                            <optgroup label="Packages">
+                              {PACKAGES.map(p => <option key={p.slug} value={packageLabel(p)}>{packageLabel(p)}</option>)}
+                            </optgroup>
+                            <optgroup label="Services">
+                              {SERVICES.map(s => <option key={s.slug} value={s.title}>{s.title}</option>)}
+                            </optgroup>
                             <option value="Other">Something else</option>
                           </select>
                         </div>

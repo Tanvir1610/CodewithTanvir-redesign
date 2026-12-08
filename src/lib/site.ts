@@ -122,7 +122,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'How much does a project cost?',
-    a: 'Every project is quoted in Indian rupees (or US dollars for international clients) after a free discovery call. You get a fixed quote or a milestone-based estimate in writing before any work starts — no hidden costs.',
+    a: 'Fixed-price packages start at ₹14,999 for a Starter Website and ₹34,999 for a Business Website (founding-client prices), with a Website Care plan from ₹2,999 a month. Web and Android app MVPs start from ₹85,000–₹99,000 and are scoped after a free discovery call. No GST is charged. See the pricing page for every package.',
   },
   {
     q: 'Do you work with international clients remotely?',
@@ -169,7 +169,77 @@ export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
+  { href: '/pricing', label: 'Pricing' },
   { href: '/academy/sales-bizdev', label: 'Academy' },
   { href: '/careers', label: 'Careers' },
   { href: '/contact', label: 'Contact' },
+]
+
+// ── Pricing (approved 8 Dec 2026) ──────────────────────────────────────
+
+/**
+ * Founding-client offer: the first 3 clients pay the founding price in exchange for a
+ * testimonial and permission to publish a case study. Lower this as clients sign;
+ * at 0 the site shows standard prices only.
+ */
+export const FOUNDING_SPOTS_LEFT: number = 3
+
+export type Package = {
+  slug: string
+  name: string
+  for: string
+  includes: string[]
+  excludes: string[]
+  timeline: string
+  revisions: string
+  foundingInr: number
+  standardInr: number
+  unit?: string        // e.g. '/month', '/screen'
+  from?: boolean       // "from ₹…" — final price after a discovery call
+  featured?: boolean
+}
+
+export const PACKAGES: Package[] = [
+  { slug: 'starter-website', name: 'Starter Website', for: 'Shops, freelancers and local services',
+    includes: ['Up to 5 pages, mobile-friendly', 'Contact form + WhatsApp button', 'Google Maps and basic SEO', 'Analytics set up', '1 month of support'],
+    excludes: ['Copywriting beyond your text', 'Logo design', 'Domain fee'], timeline: '2 weeks', revisions: '2 rounds',
+    foundingInr: 14999, standardInr: 24999 },
+  { slug: 'business-website', name: 'Business Website', for: 'Clinics, coaches, agencies and startups', featured: true,
+    includes: ['Up to 10 pages', 'Blog or easy content editing', 'Lead forms delivered to your email', 'On-page SEO + Search Console', 'Speed tuning', '1 month of support'],
+    excludes: ['Content writing', 'Photography', 'E-commerce'], timeline: '3–4 weeks', revisions: '3 rounds',
+    foundingInr: 34999, standardInr: 49999 },
+  { slug: 'website-care', name: 'Website Care Plan', for: 'Any website we build or take over', unit: '/month',
+    includes: ['Hosting management and updates', 'Backups and uptime checks', 'Up to 2 hours of changes a month', 'Monthly report'],
+    excludes: ['New pages or features (quoted)'], timeline: 'Monthly, cancel with 30 days’ notice', revisions: '—',
+    foundingInr: 2999, standardInr: 3999 },
+  { slug: 'seo-setup', name: 'SEO Setup', for: 'Website owners who want more Google enquiries',
+    includes: ['Technical audit and fixes', 'Titles, descriptions and schema', 'Sitemap and Search Console', 'Google Business Profile setup'],
+    excludes: ['Ongoing content', 'Backlinks'], timeline: '1–2 weeks', revisions: '1 round',
+    foundingInr: 9999, standardInr: 14999 },
+  { slug: 'ai-website-assistant', name: 'AI Website Assistant', for: 'Service businesses that get repeat questions',
+    includes: ['Chat assistant trained on your services and FAQs', 'Lead capture to your email', 'Added to your existing website'],
+    excludes: ['AI usage fees (billed at cost)'], timeline: '1–2 weeks', revisions: '2 rounds',
+    foundingInr: 24999, standardInr: 39999 },
+  { slug: 'ui-ux-design', name: 'UI/UX Design', for: 'Startups planning an app or product', unit: '/screen',
+    includes: ['Figma screens', 'Clickable prototype', 'Developer handoff'],
+    excludes: ['Development'], timeline: 'Per scope', revisions: '2 rounds per screen',
+    foundingInr: 2500, standardInr: 4000 },
+  { slug: 'web-app-mvp', name: 'Web App MVP', for: 'Startups and internal business tools', from: true,
+    includes: ['Login and user roles', 'Database and dashboard', 'Admin panel', 'Deployment', 'Scope fixed after a free discovery call'],
+    excludes: ['Ongoing hosting costs'], timeline: '6–10 weeks', revisions: 'Per milestone',
+    foundingInr: 99000, standardInr: 150000 },
+  { slug: 'android-app-mvp', name: 'Android App MVP', for: 'Startups and businesses going mobile', from: true,
+    includes: ['React Native Android app', 'Backend and admin', 'Play Store release support', 'Scope fixed after a free discovery call'],
+    excludes: ['iOS release', 'Store fees'], timeline: '6–10 weeks', revisions: 'Per milestone',
+    foundingInr: 85000, standardInr: 120000 },
+]
+
+export const formatInr = (n: number) => `₹${n.toLocaleString('en-IN')}`
+
+export const PRICING_FAQS = [
+  { q: 'What is the founding-client price?', a: `Our first ${FOUNDING_SPOTS_LEFT > 0 ? 3 : 'few'} clients pay a reduced founding price in exchange for a short written testimonial and permission to show the finished project on our website. After those spots are filled, standard prices apply.` },
+  { q: 'How do payments work?', a: 'Projects up to ₹50,000: 50% advance and 50% before launch. Larger projects: 30% advance, 40% at the mid-project demo and 30% before handover. Care plans are billed monthly in advance. UPI, bank transfer or Razorpay.' },
+  { q: 'Is GST included?', a: 'CodewithTanvir is not registered under GST, so no GST is charged. The price you are quoted is the price you pay.' },
+  { q: 'Do you work with clients outside India?', a: 'Yes. International projects are quoted in US dollars — for example, a Starter Website is $399 and a Business Website $799 at standard prices.' },
+  { q: 'What if I need something that is not in a package?', a: 'Tell us what you need. Anything outside a package is quoted in writing before work starts, so there are no surprise charges.' },
 ]
