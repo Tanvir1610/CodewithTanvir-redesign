@@ -150,9 +150,10 @@ export const SHOWCASE = [
   {
     name: 'Errorless',
     kind: 'Own product',
-    status: 'Launching soon',
-    desc: 'A software product built and owned by CodewithTanvir, developed end to end in-house.',
-    url: 'https://errorless.vercel.app',
+    status: 'Early access',
+    desc: "Paste the code that's failing. Errorless pinpoints the line, explains the root cause in plain language, and hands you the fix, so you spend your time shipping instead of searching.",
+    url: 'https://errorless.vercel.app/devmode',
+    cta: 'Start Debug',
     tech: [] as string[], // fill in Errorless's real stack
   },
   {
@@ -161,6 +162,7 @@ export const SHOWCASE = [
     status: 'Live',
     desc: 'The site you are on: marketing pages, a client dashboard with projects, messages and payments, Razorpay checkout, and a full recruitment system with an applicant tracker.',
     url: '/',
+    cta: '',
     tech: ['Next.js 16', 'Supabase', 'Clerk', 'Razorpay'],
   },
 ]

@@ -20,7 +20,7 @@ Key facts:
 - Core stack: Next.js, React, TypeScript, React Native (Expo), Node.js, Python, PostgreSQL, Supabase, Figma, OpenAI, Claude API.
 - Process: ${PROCESS.map(p => p.title).join(' → ')}.
 - Pricing (INR, no GST charged${FOUNDING_SPOTS_LEFT > 0 ? '; founding-client prices for the first 3 clients' : ''}): ${PACKAGES.map(p => `${p.name} ${p.from ? 'from ' : ''}${formatInr(FOUNDING_SPOTS_LEFT > 0 ? p.foundingInr : p.standardInr)}${p.unit ?? ''}`).join('; ')}. Full details: ${SITE.url}/pricing
-- Own work: ${SHOWCASE.map(s => `${s.name} (${s.status.toLowerCase()})`).join('; ')}.
+- Own work: ${SHOWCASE.map(s => `${s.name} (${s.status.toLowerCase()})${s.url.startsWith('http') ? ` ${s.url}: ${s.desc}` : ''}`).join('; ')}.
 - Contact: ${SITE.email} — replies within 24 hours.
 
 ## Pages

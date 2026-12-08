@@ -34,8 +34,8 @@ export function Showcase() {
                   </div>
                 )}
                 {external ? (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn-ghost btn-sm" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
-                    Preview {p.name} <ArrowUpRight size={16} aria-hidden />
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.cta || 'Preview'} ${p.name} (opens in a new tab)`} className={p.cta ? 'btn-solid btn-sm' : 'btn-ghost btn-sm'} style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
+                    {p.cta || `Preview ${p.name}`} <ArrowUpRight size={16} aria-hidden />
                   </a>
                 ) : null}
               </li>
