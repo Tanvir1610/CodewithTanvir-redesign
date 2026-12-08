@@ -31,6 +31,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true })
   } catch (err) {
     console.error('Contact insert error:', err)
-    return NextResponse.json({ error: 'Could not send your message. Please email vhoratanvir1610@gmail.com.' }, { status: 500 })
+    return NextResponse.json({ error: 'Could not send your message. Please email tanvir@codewithtanvir.in.' }, { status: 500 })
   }
 }

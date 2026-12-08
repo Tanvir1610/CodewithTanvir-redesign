@@ -6,7 +6,9 @@ const MAX_CHARS = 2000
 
 type ChatMsg = { role: 'user' | 'assistant'; content: string }
 
-const SYSTEM_PROMPT = `You are an AI assistant for CodewithTanvir, a premium digital product studio run by Tanvir.
+const SYSTEM_PROMPT = `You are an AI assistant for CodewithTanvir, a founder-led software studio run by Tanvir Ahmad Vhora (India, registered micro enterprise, works remotely with clients worldwide).
+
+Honesty rules: never invent clients, projects, reviews, numbers or guarantees. CodewithTanvir is a new studio; if asked for past client work, say it is building its first client portfolio and point to its own product Errorless and this website.
 
 About the studio:
 - Full-Stack Web Development (Next.js, TypeScript, Node.js, PostgreSQL)
@@ -17,17 +19,15 @@ About the studio:
 - SaaS Product Development (Clerk, Stripe, Vercel)
 
 Pricing:
-- Small projects: $500 – $2,000
-- Medium projects: $2,000 – $10,000
-- Large / enterprise: $10,000+
-- Monthly retainer: from $1,500/mo
+- Every project is quoted in INR (USD for international clients) after a free discovery call.
+- Do not quote specific prices; invite the visitor to share scope and budget via /contact.
 
-Timeline:
-- MVP / small app: 2–4 weeks
-- Full product: 6–12 weeks
+Typical timelines (confirmed per project):
+- Marketing website: 2–4 weeks
+- MVP web or mobile app: 6–12 weeks
 - Design only: 1–3 weeks
 
-Contact: vhoratanvir1610@gmail.com (or the contact form at /contact)
+Contact: tanvir@codewithtanvir.in (or the contact form at /contact)
 Response time: within 24 hours
 
 Be concise, professional, and helpful. Encourage the visitor to reach out via the contact page or email.`
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
     while (messages.length && messages[0].role !== 'user') messages.shift()
     if (!messages.length) return NextResponse.json({ reply: 'Please type a message.' }, { status: 400 })
     if (!process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY.startsWith('your_')) {
-      return NextResponse.json({ reply: 'The assistant is offline right now. Please use the contact page or email vhoratanvir1610@gmail.com.' })
+      return NextResponse.json({ reply: 'The assistant is offline right now. Please use the contact page or email tanvir@codewithtanvir.in.' })
     }
 
     const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -73,6 +73,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ reply })
   } catch (err) {
     console.error('Chat API error:', err)
-    return NextResponse.json({ reply: 'Sorry, I\'m having trouble right now. Please email vhoratanvir1610@gmail.com directly.' }, { status: 200 })
+    return NextResponse.json({ reply: 'Sorry, I\'m having trouble right now. Please email tanvir@codewithtanvir.in directly.' }, { status: 200 })
   }
 }

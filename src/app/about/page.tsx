@@ -15,12 +15,11 @@ const DESCRIPTION =
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/about', ogType: 'profile' })
 
+// Only real, verifiable milestones.
 const timeline = [
-  { year: '2021', title: 'Started freelancing',  desc: 'Began building web applications for local businesses and early-stage startups.' },
-  { year: '2022', title: 'First major client',   desc: 'Landed our first enterprise client and shipped a full-stack SaaS platform.' },
-  { year: '2023', title: 'Team expansion',       desc: 'Grew the team with dedicated designers and backend specialists.' },
-  { year: '2024', title: 'Studio launch',        desc: `Officially launched ${SITE.name} as a professional digital product studio.` },
-  { year: 'Today', title: 'AI-first products',   desc: 'Helping teams ship AI-powered web and mobile products with modern, scalable stacks.' },
+  { year: 'Jun 2026', title: 'Registered as a business', desc: `${SITE.name} registered as a micro enterprise (Udyam) providing software, web design and related services.` },
+  { year: '2026', title: 'Platform launched', desc: 'Launched this website with a client dashboard, online payments and a recruitment system — built in-house.' },
+  { year: 'Next', title: 'Errorless launch', desc: 'Public launch of Errorless, our own software product.' },
 ]
 const techStack = ['Next.js', 'React', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'Supabase', 'Redis', 'Docker', 'AWS', 'Vercel', 'Figma', 'React Native', 'Tailwind CSS', 'GraphQL', 'Prisma', 'OpenAI', 'Claude API']
 
@@ -41,13 +40,14 @@ export default function AboutPage() {
               We build<br /><span className="gradient-text">digital excellence</span>
             </h1>
             <p className="lead rise rise-2">
-              {SITE.name} is a remote-first product studio founded by {SITE.founder} in {SITE.foundingYear}. We&apos;re a
-              small team of engineers and designers who turn ideas into fast, reliable and beautiful software.
+              {`${SITE.name} is a founder-led software studio started by ${SITE.founder} and registered in ${SITE.foundingYear}. `}
+              We design and build fast, reliable web apps, Android apps and AI features — and you work directly with
+              the person writing your code.
             </p>
           </div>
         </header>
 
-        <section className="section" aria-label="Studio in numbers">
+        <section className="section" aria-label="Our commitments">
           <div className="section-inner" style={{ paddingTop: 48, paddingBottom: 48 }}>
             <dl className="hero-stats-row" style={{ margin: '0 auto' }}>
               {STATS.map(s => (

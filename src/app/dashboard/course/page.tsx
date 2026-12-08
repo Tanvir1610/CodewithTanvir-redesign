@@ -217,7 +217,7 @@ export default function CoursePage() {
             <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--fg)', marginBottom: 4 }}>Course Completed! 🎉</div>
             <p style={{ color: 'var(--fg2)', fontSize: 13 }}>You've finished all lessons. Email us for your certificate and next steps for the Junior role.</p>
           </div>
-          <a href="mailto:vhoratanvir1610@gmail.com?subject=Course%20Completed%20-%20Request%20Certificate" className="btn-solid" style={{ flexShrink: 0 }}>
+          <a href="mailto:tanvir@codewithtanvir.in?subject=Course%20Completed%20-%20Request%20Certificate" className="btn-solid" style={{ flexShrink: 0 }}>
             Request Certificate
           </a>
         </motion.div>

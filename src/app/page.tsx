@@ -6,7 +6,7 @@ import { HeroSection }     from '@/components/home/HeroSection'
 import { ServicesSection } from '@/components/home/ServicesSection'
 import { ProcessSection }  from '@/components/home/ProcessSection'
 import { WhyChooseUs }     from '@/components/home/WhyChooseUs'
-import { Testimonials }    from '@/components/home/Testimonials'
+import { Showcase }        from '@/components/home/Showcase'
 import { CTASection }      from '@/components/home/CTASection'
 import { FaqSection }      from '@/components/shared/FaqSection'
 import { Chatbot }         from '@/components/shared/Chatbot'
@@ -43,7 +43,7 @@ export default function HomePage() {
         <ServicesSection />
         <ProcessSection />
         <WhyChooseUs />
-        <Testimonials />
+        <Showcase />
         <FaqSection
           faqs={HOME_FAQS}
           title="Questions, answered"

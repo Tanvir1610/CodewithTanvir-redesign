@@ -43,7 +43,7 @@ export function HeroSection() {
 
         {/* Answer-first summary: what we are, what we do, for whom (helps AI answer engines + users) */}
         <p className="lead rise rise-2" style={{ margin: '0 auto 36px', maxWidth: 640 }}>
-          CodewithTanvir is a full-stack product studio. We design and build{' '}
+          CodewithTanvir is a founder-led software studio. We design and build{' '}
           <strong style={{ color: 'var(--fg)', fontWeight: 600 }}>web apps, mobile apps, SaaS platforms and AI features</strong>{' '}
           for startups and growing businesses — from idea to launch.
         </p>

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { ClerkProvider } from '@clerk/nextjs'
 import { Toaster } from 'sonner'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 // Self-hosted fonts (no render-blocking request to Google Fonts → faster LCP, no layout shift from late CSS)
 import '@fontsource/bebas-neue/400.css'
@@ -54,6 +56,11 @@ export const metadata: Metadata = {
   // NOTE: no canonical here on purpose — a root canonical is inherited by every page
   // and would tell Google all pages are duplicates of the homepage. Each page sets its own.
   category: 'technology',
+  // Search Console / Bing Webmaster ownership checks — paste the codes into Vercel env vars.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
 }
 
 export const viewport: Viewport = {
@@ -133,6 +140,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <body suppressHydrationWarning>
           <a href="#main" className="skip-link">Skip to content</a>
           {children}
+          {/* Privacy-friendly, cookie-free traffic + Core Web Vitals (enable both in the Vercel dashboard) */}
+          <Analytics />
+          <SpeedInsights />
           <Toaster
             position="top-right"
             richColors

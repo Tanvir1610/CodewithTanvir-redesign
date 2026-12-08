@@ -71,7 +71,7 @@ export const useChatStore = create<ChatState>()(
             content: data.reply ?? 'Sorry, I could not process that.',
           })
         } catch {
-          const errMsg = 'Error reaching the AI. Please try again or email vhoratanvir1610@gmail.com.'
+          const errMsg = 'Error reaching the AI. Please try again or email tanvir@codewithtanvir.in.'
           addMessage({ role: 'assistant', content: errMsg })
           setError(errMsg)
         } finally {

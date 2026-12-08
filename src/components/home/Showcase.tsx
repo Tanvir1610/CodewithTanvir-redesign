@@ -1,0 +1,56 @@
+import Link from 'next/link'
+import { ArrowUpRight, Rocket } from 'lucide-react'
+import { SHOWCASE } from '@/lib/site'
+
+/**
+ * Proof section built only from work that exists. Client testimonials and case studies
+ * go here once real clients agree to be featured.
+ */
+export function Showcase() {
+  return (
+    <section className="section" aria-labelledby="showcase-title">
+      <div className="section-inner rpy">
+        <div className="section-label fade-up">Our work</div>
+        <h2 id="showcase-title" className="section-heading fade-up delay-1">Built in-house</h2>
+        <p className="lead fade-up delay-2">
+          We&apos;re a new studio, so instead of borrowed logos here is what we have built ourselves — the same
+          stack and standards your project gets.
+        </p>
+
+        <ul style={{ listStyle: 'none', padding: 0, margin: '40px 0 0', display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))' }}>
+          {SHOWCASE.map((p, i) => {
+            const external = p.url.startsWith('http')
+            return (
+              <li key={p.name} className={`card card-hover fade-up delay-${(i % 2) + 1}`} style={{ padding: 28, display: 'flex', flexDirection: 'column' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', marginBottom: 16, flexWrap: 'wrap' }}>
+                  <span className="chip">{p.kind}</span>
+                  <span className="chip" style={{ color: p.status === 'Live' ? 'var(--success)' : 'var(--accent)' }}>{p.status}</span>
+                </div>
+                <h3 style={{ fontSize: 24, color: 'var(--fg)', marginBottom: 10 }}>{p.name}</h3>
+                <p style={{ fontSize: 16, color: 'var(--fg2)', lineHeight: 1.7, margin: '0 0 20px' }}>{p.desc}</p>
+                {p.tech.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 20 }}>
+                    {p.tech.map(t => <span key={t} className="chip">{t}</span>)}
+                  </div>
+                )}
+                {external ? (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn-ghost btn-sm" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
+                    Preview {p.name} <ArrowUpRight size={16} aria-hidden />
+                  </a>
+                ) : null}
+              </li>
+            )
+          })}
+        </ul>
+
+        <div className="card fade-up" style={{ padding: '22px 24px', marginTop: 16, display: 'flex', gap: 16, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+          <p style={{ margin: 0, color: 'var(--fg)', fontSize: 16, display: 'flex', gap: 12, alignItems: 'center' }}>
+            <Rocket size={20} aria-hidden style={{ color: 'var(--accent)', flexShrink: 0 }} />
+            Your project could be our first featured case study.
+          </p>
+          <Link href="/contact" className="btn-solid btn-sm">Talk to us <ArrowUpRight size={16} aria-hidden /></Link>
+        </div>
+      </div>
+    </section>
+  )
+}

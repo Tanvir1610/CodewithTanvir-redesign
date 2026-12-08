@@ -2,7 +2,7 @@
  * CodewithTanvir — Android Tester Internship application form
  * ------------------------------------------------------------
  * Google Apps Script. Run it ONCE from the Google account that should own the form
- * (vhoratanvir1610@gmail.com). Full instructions: docs/GOOGLE_FORM_SETUP.md
+ * and send confirmation emails. Replies go to tanvir@codewithtanvir.in. Full instructions: docs/GOOGLE_FORM_SETUP.md
  *
  *   1. Fill in CONFIG below (SITE_URL + WEBHOOK_SECRET — the same secret you put in Vercel).
  *   2. Run  setup()            → creates the form, the response sheet and the triggers,
@@ -29,7 +29,7 @@ var CONFIG = {
   JOB_SLUG: 'android-tester-intern',
   // Form stops accepting responses at this moment (India time).
   CLOSES_AT: '2026-12-22T23:59:00+05:30',
-  REPLY_TO: 'vhoratanvir1610@gmail.com',
+  REPLY_TO: 'tanvir@codewithtanvir.in',
   SENDER_NAME: 'CodewithTanvir Careers',
   FORM_TITLE: 'CodewithTanvir | Android Tester Internship Application – 2026',
 };
@@ -43,7 +43,7 @@ var FORM_DESCRIPTION =
   'Deadline: 22 December 2026, 11:59 pm IST · Takes about 15–20 minutes.\n\n' +
   'Privacy: we only use your answers to assess this application. We never ask for ID numbers, bank ' +
   'details or any fee. Applications are stored securely and deleted on request — ' +
-  'email vhoratanvir1610@gmail.com.';
+  'email tanvir@codewithtanvir.in.';
 
 /** Each question: key (sent to the website), title, type, required, extras. */
 function questions_() {
@@ -109,7 +109,7 @@ function questions_() {
 
     { section: 'Section G – Declaration',
       help: 'Privacy notice: CodewithTanvir uses the information in this application only for recruitment. ' +
-            'It is not sold or shared with third parties. You can ask us to delete it at any time by emailing vhoratanvir1610@gmail.com.' },
+            'It is not sold or shared with third parties. You can ask us to delete it at any time by emailing tanvir@codewithtanvir.in.' },
     { key: 'decl_accurate', title: 'Accuracy', type: 'checkbox', required: true,
       choices: ['I confirm that the information submitted is accurate.'] },
     { key: 'decl_consent', title: 'Consent', type: 'checkbox', required: true,

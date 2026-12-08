@@ -18,11 +18,11 @@ export function WhyChooseUs() {
             <div className="section-label fade-up">Why choose us</div>
             <h2 id="why-title" className="section-heading fade-up delay-1">Products that<br /><span className="gradient-text">actually work</span></h2>
             <p className="lead fade-up delay-2" style={{ marginBottom: 32 }}>
-              We combine engineering depth with design craft. You work directly with the people building your
-              product — no hand-offs, no black boxes, and clear communication from kickoff to launch.
+              We are a founder-led studio: the person you talk to is the person building your product — no
+              hand-offs, no black boxes, and clear communication from kickoff to launch.
             </p>
             <ul className="fade-up delay-3" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12 }}>
-              {['Direct access to senior engineers', 'Fixed quotes or milestone pricing', 'You own 100% of the code & IP'].map(t => (
+              {['Work directly with the founder-engineer', 'Fixed quotes or milestone pricing in INR', 'You own 100% of the code & IP'].map(t => (
                 <li key={t} style={{ display: 'flex', gap: 12, alignItems: 'center', color: 'var(--fg)', fontSize: 16 }}>
                   <span aria-hidden style={{ width: 22, height: 22, borderRadius: 6, background: 'var(--grad)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 13, flexShrink: 0 }}>✓</span>
                   {t}

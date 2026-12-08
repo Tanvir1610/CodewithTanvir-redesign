@@ -73,7 +73,7 @@ export function Footer() {
 
         <div style={{ borderTop: '1px solid var(--border)', paddingTop: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
           <p style={{ fontSize: 14, color: 'var(--fg3)', margin: 0 }}>
-            © {SITE.foundingYear}–{year} {SITE.name}. All rights reserved.
+            © {String(year) === SITE.foundingYear ? year : `${SITE.foundingYear}–${year}`} {SITE.name}. All rights reserved.
           </p>
           <ul style={{ display: 'flex', gap: 8, listStyle: 'none', padding: 0, margin: 0 }}>
             {socials.map(({ icon: Icon, href, label }) => (

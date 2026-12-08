@@ -94,8 +94,8 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error('Verify error:', err)
     const msg = paymentId
-      ? `Payment received but we could not activate access automatically. Please email vhoratanvir1610@gmail.com with payment ID ${paymentId}.`
-      : 'Verification failed. Please contact vhoratanvir1610@gmail.com.'
+      ? `Payment received but we could not activate access automatically. Please email tanvir@codewithtanvir.in with payment ID ${paymentId}.`
+      : 'Verification failed. Please contact tanvir@codewithtanvir.in.'
     return NextResponse.json({ success: false, error: msg }, { status: 500 })
   }
 }

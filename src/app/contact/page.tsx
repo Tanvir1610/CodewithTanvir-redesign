@@ -9,7 +9,7 @@ import { toast }         from 'sonner'
 import { SITE, SERVICES } from '@/lib/site'
 import { Mail, Clock, Globe2, Send, CheckCircle2, Loader2 } from 'lucide-react'
 
-const BUDGETS = ['$500–$1,000', '$1,000–$5,000', '$5,000–$15,000', '$15,000–$50,000', '$50,000+', 'Not sure yet']
+const BUDGETS = ['Under ₹25,000', '₹25,000–₹75,000', '₹75,000–₹2,00,000', '₹2,00,000–₹5,00,000', '₹5,00,000+', 'International (USD)', 'Not sure yet']
 
 const contactInfo = [
   { icon: Mail,   label: 'Email',         value: SITE.email,                     href: `mailto:${SITE.email}` },

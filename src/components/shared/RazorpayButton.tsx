@@ -56,10 +56,10 @@ export function RazorpayButton({
 
       const order = await safeJson(res)
       if (!res.ok || order?.error) {
-        throw new Error(order?.error || `Could not start checkout (status ${res.status}). Please try again or contact vhoratanvir1610@gmail.com`)
+        throw new Error(order?.error || `Could not start checkout (status ${res.status}). Please try again or contact tanvir@codewithtanvir.in`)
       }
       if (!order?.orderId) {
-        throw new Error('Payment gateway did not return a valid order. Please contact vhoratanvir1610@gmail.com')
+        throw new Error('Payment gateway did not return a valid order. Please contact tanvir@codewithtanvir.in')
       }
 
       // Confirm checkout.js actually loaded before trying to use it
@@ -99,7 +99,7 @@ export function RazorpayButton({
             } else {
               toast.error(
                 result?.error ||
-                'Payment received, but verification failed. Save this ID and contact vhoratanvir1610@gmail.com: ' +
+                'Payment received, but verification failed. Save this ID and contact tanvir@codewithtanvir.in: ' +
                 response.razorpay_payment_id
               )
             }

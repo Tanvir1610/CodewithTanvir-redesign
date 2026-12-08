@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     const keySecret = process.env.RAZORPAY_KEY_SECRET
     if (!keyId || !keySecret) {
       console.error('Razorpay env vars missing: RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET')
-      return NextResponse.json({ error: 'Payments are not configured. Please contact vhoratanvir1610@gmail.com' }, { status: 500 })
+      return NextResponse.json({ error: 'Payments are not configured. Please contact tanvir@codewithtanvir.in' }, { status: 500 })
     }
 
     const parsed = Body.safeParse(await req.json().catch(() => null))

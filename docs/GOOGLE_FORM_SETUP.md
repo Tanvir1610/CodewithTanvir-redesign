@@ -1,7 +1,7 @@
 # Google Form + Supabase setup (Phases C & D)
 
-Time needed: ~15 minutes. You need: the Vercel project, the Supabase project, and the Google account
-`vhoratanvir1610@gmail.com` (it will own the form and send the confirmation emails).
+Time needed: ~15 minutes. You need: the Vercel project, the Supabase project, and a Google account that will own the form and
+send the confirmation emails (replies go to `tanvir@codewithtanvir.in`).
 
 ## 1. Create the database tables (Supabase)
 
@@ -29,7 +29,7 @@ Redeploy.
 
 ## 3. Create the form (Google Apps Script)
 
-1. Signed in as **vhoratanvir1610@gmail.com**, open <https://script.google.com> → **New project**.
+1. Signed in to the Google account that should own the form and send confirmations (for example your Gmail, with replies going to tanvir@codewithtanvir.in), open <https://script.google.com> → **New project**.
    Rename it "CodewithTanvir Careers Form".
 2. Delete the sample code, paste the whole of `apps-script/CareersForm.gs`, press **Save** (💾).
 3. At the top, fill in `CONFIG`:
@@ -72,7 +72,7 @@ Applicant ─▶ Google Form ─▶ Google Sheet (backup copy of every answer)
         /api/careers/webhook ─▶ Supabase job_applications  (reference ID + hashed status token)
                  │ returns reference ID + private link
                  ▼
-        Confirmation email from vhoratanvir1610@gmail.com
+        Confirmation email (reply-to tanvir@codewithtanvir.in)
                  ▼
         /application-status?ref=…&token=…   (or reference ID + email lookup)
 ```

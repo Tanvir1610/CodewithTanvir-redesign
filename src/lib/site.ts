@@ -5,7 +5,9 @@
  */
 
 export const SITE = {
-  url: 'https://codewithtanvir.in',
+  // Public address of the site. Set NEXT_PUBLIC_SITE_URL=https://codewithtanvir.in in Vercel once the
+  // domain is connected; until then canonical links, sitemap and schema use the vercel.app address.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://codewithtanvircompany.vercel.app').replace(/\/$/, ''),
   name: 'CodewithTanvir',
   legalName: 'CodewithTanvir',
   tagline: 'Code. Design. Strategy. Growth.',
@@ -13,9 +15,9 @@ export const SITE = {
     'CodewithTanvir is a full-stack product studio that designs and builds web apps, mobile apps, SaaS products and AI integrations for startups and businesses — with Next.js, React Native, Supabase and modern AI tooling.',
   shortDescription:
     'Full-stack web & mobile app development, UI/UX design and AI integration studio.',
-  email: 'vhoratanvir1610@gmail.com',
+  email: 'tanvir@codewithtanvir.in',
   founder: 'Tanvir Ahmad Vhora',
-  foundingYear: '2021',
+  foundingYear: '2026', // Udyam registration, 2 June 2026
   locale: 'en_IN',
   twitter: '@CodewithTanvir',
   socials: {
@@ -120,7 +122,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'How much does a project cost?',
-    a: 'Projects usually start from around $500 for small websites and scale with scope. We share a fixed quote or a clear milestone-based estimate after understanding your requirements — no hidden costs.',
+    a: 'Every project is quoted in Indian rupees (or US dollars for international clients) after a free discovery call. You get a fixed quote or a milestone-based estimate in writing before any work starts — no hidden costs.',
   },
   {
     q: 'Do you work with international clients remotely?',
@@ -132,11 +134,35 @@ export const HOME_FAQS = [
   },
 ]
 
+/**
+ * Honest commitments only — no project or client counts until they are real and verifiable.
+ * (Unverifiable numbers on a business website can count as misleading advertising.)
+ */
 export const STATS = [
-  { val: '50+', lbl: 'Projects delivered' },
-  { val: '30+', lbl: 'Happy clients' },
-  { val: '3+', lbl: 'Years experience' },
-  { val: '24h', lbl: 'Response time' },
+  { val: '24h', lbl: 'Reply to every enquiry' },
+  { val: '1:1', lbl: 'Work directly with the founder' },
+  { val: '100%', lbl: 'Code & IP ownership for you' },
+  { val: 'Weekly', lbl: 'Progress demos' },
+]
+
+/** Work we have built ourselves. Add client projects here only with the client's permission. */
+export const SHOWCASE = [
+  {
+    name: 'Errorless',
+    kind: 'Own product',
+    status: 'Launching soon',
+    desc: 'A software product built and owned by CodewithTanvir, developed end to end in-house.',
+    url: 'https://errorless.vercel.app',
+    tech: [] as string[], // fill in Errorless's real stack
+  },
+  {
+    name: 'CodewithTanvir platform',
+    kind: 'This website',
+    status: 'Live',
+    desc: 'The site you are on: marketing pages, a client dashboard with projects, messages and payments, Razorpay checkout, and a full recruitment system with an applicant tracker.',
+    url: '/',
+    tech: ['Next.js 16', 'Supabase', 'Clerk', 'Razorpay'],
+  },
 ]
 
 export const NAV_LINKS = [
