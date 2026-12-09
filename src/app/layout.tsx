@@ -131,7 +131,7 @@ const bootScript = `(function(){var d=document.documentElement;d.classList.add('
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ClerkProvider appearance={{ variables: { colorPrimary: '#5b84ff', colorBackground: '#101014', colorInputBackground: '#16161b', colorText: '#f2f2f4', borderRadius: '6px' } }}>
+    <ClerkProvider appearance={{ variables: { colorPrimary: '#5b84ff', colorBackground: '#101014', colorInput: '#16161b', colorForeground: '#f2f2f4', borderRadius: '6px' } }}>
       <html lang="en" data-theme="dark" suppressHydrationWarning>
         <head>
           <script dangerouslySetInnerHTML={{ __html: bootScript }} />
