@@ -7,9 +7,16 @@ import { persist, createJSONStorage } from 'zustand/middleware'
 
 interface UIState {
   // ── Sidebar ──────────────────────────────────────────────
+  // Two distinct modes, one owner each (see components/dashboard/DashboardShell.tsx):
+  //   sidebarOpen      → mobile/tablet (<1024px) off-canvas drawer. Closed by default.
+  //   sidebarCollapsed → desktop (≥1024px) icon rail. Expanded by default.
+  // Neither is persisted, so server and first client render always agree (no hydration mismatch).
   sidebarOpen:      boolean
   setSidebarOpen:   (open: boolean) => void
   toggleSidebar:    () => void
+  sidebarCollapsed:          boolean
+  setSidebarCollapsed:       (collapsed: boolean) => void
+  toggleSidebarCollapsed:    () => void
 
   // ── Theme ────────────────────────────────────────────────
   theme:            'dark' | 'light' | 'system'
@@ -50,6 +57,9 @@ export const useUIStore = create<UIState>()(
       sidebarOpen:    false,
       setSidebarOpen: open    => set({ sidebarOpen: open }),
       toggleSidebar:  ()      => set(s => ({ sidebarOpen: !s.sidebarOpen })),
+      sidebarCollapsed:       false,
+      setSidebarCollapsed:    collapsed => set({ sidebarCollapsed: collapsed }),
+      toggleSidebarCollapsed: ()        => set(s => ({ sidebarCollapsed: !s.sidebarCollapsed })),
 
       // Theme
       theme:          'dark',
