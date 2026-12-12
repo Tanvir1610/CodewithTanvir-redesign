@@ -1,205 +1,205 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
-import { MessageSquare, X, Send, Bot, User } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useRef, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useAuth, SignInButton } from '@clerk/nextjs'
+import { MessageSquare, X, Send, Trash2, LogIn, Mail } from 'lucide-react'
+import intentRules from '@/data/chatbot/intent-rules.json'
+import type { KbLink } from '@/lib/chatbot/engine'
+import { SITE } from '@/lib/site'
 
-interface Message { role: 'user' | 'assistant'; content: string }
+/**
+ * CodewithTanvir Client Assistant (signed-in clients only).
+ *
+ * - Signed out: login-required panel with a working sign-in button (returns to the current page).
+ * - Signed in: asks /api/chat, which re-checks the Clerk session on the server. Answers come from the local
+ *   knowledge base; nothing is sent to a third-party AI service.
+ * - History lives only in this component's state: it disappears on refresh and when the user signs out, and is
+ *   never stored on the server or in the browser (no localStorage), so nothing can leak between users.
+ */
 
-const INITIAL: Message = {
+type Message = { id: number; role: 'user' | 'assistant'; text: string; links?: KbLink[]; error?: boolean; retry?: string }
+
+const MAX_LEN = 500
+const SUGGESTIONS: string[] = intentRules.suggestions
+const WELCOME: Message = {
+  id: 0,
   role: 'assistant',
-  content: "Hi! I'm Tanvir's AI assistant. Ask me anything about services, pricing, timelines, or how to start a project. 👋"
+  text: "Hi! I'm the CodewithTanvir Client Assistant. I can answer questions about our company, services, pricing packages, the Errorless product and how to start a project. I answer from information published on this website.",
 }
 
-export function Chatbot() {
-  const [open, setOpen]       = useState(false)
-  const [input, setInput]     = useState('')
+function ReplyLinks({ links }: { links?: KbLink[] }) {
+  if (!links?.length) return null
+  return (
+    <ul className="cb-links">
+      {links.map(l => (
+        <li key={l.href}>
+          {l.href.startsWith('/') ? (
+            <Link href={l.href} className="cb-link">{l.label}</Link>
+          ) : (
+            <a href={l.href} className="cb-link" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Conversation({ inputRef, onSessionLost }: { inputRef: React.RefObject<HTMLInputElement | null>; onSessionLost: () => void }) {
+  const [messages, setMessages] = useState<Message[]>([WELCOME])
+  const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
-  const [messages, setMessages] = useState<Message[]>([INITIAL])
-  const bottomRef = useRef<HTMLDivElement>(null)
+  const [notice, setNotice] = useState('')
+  const nextId = useRef(1)
+  const busy = useRef(false) // set synchronously: React state would not block two clicks in the same tick
+  const logRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages])
+  const scrollDown = () => requestAnimationFrame(() => { const el = logRef.current; if (el) el.scrollTop = el.scrollHeight })
+  const push = (m: Omit<Message, 'id'>) => setMessages(prev => [...prev, { ...m, id: nextId.current++ }])
 
-  const send = async () => {
-    const text = input.trim()
-    if (!text || loading) return
-    setInput('')
-    const next: Message[] = [...messages, { role: 'user', content: text }]
-    setMessages(next)
-    setLoading(true)
+  async function ask(textRaw: string, isRetry = false) {
+    const text = textRaw.trim()
+    if (busy.current) return
+    if (!text) { setNotice('Please type a question first.'); return }
+    busy.current = true
+    setNotice('')
+    if (!isRetry) { push({ role: 'user', text }); setInput('') }
+    setLoading(true); scrollDown()
     try {
-      const res  = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: next }),
-      })
-      const data = await res.json()
-      setMessages([...next, { role: 'assistant', content: data.reply ?? 'Sorry, I could not process that.' }])
+      const res = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text }) })
+      if (res.status === 401) { onSessionLost(); return }
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && data?.reply?.text) {
+        setMessages(prev => [...prev.filter(m => !(m.error && m.retry === text)), { id: nextId.current++, role: 'assistant', text: data.reply.text, links: data.reply.links }])
+      } else {
+        push({ role: 'assistant', error: true, retry: text, text: data?.error || 'Something went wrong. Please try again, or email us if it keeps happening.' })
+      }
     } catch {
-      setMessages([...next, { role: 'assistant', content: 'Error reaching the AI. Please try again.' }])
+      push({ role: 'assistant', error: true, retry: text, text: "I couldn't reach the server. Please check your connection and try again." })
     } finally {
-      setLoading(false)
+      busy.current = false
+      setLoading(false); scrollDown()
     }
   }
 
+  const hasChatted = messages.length > 1
+
   return (
     <>
-      {/* Trigger */}
+      <div ref={logRef} className="cb-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation">
+        {messages.map(m => (
+          <div key={m.id} className="cb-row" data-role={m.role}>
+            <div className="cb-msg" data-role={m.role} data-error={m.error || undefined}>
+              <p>{m.text}</p>
+              <ReplyLinks links={m.links} />
+              {m.error && m.retry && (
+                <button type="button" className="cb-retry" onClick={() => ask(m.retry!, true)} disabled={loading}>Try again</button>
+              )}
+            </div>
+          </div>
+        ))}
+        {loading && (
+          <div className="cb-row" data-role="assistant" role="status" aria-label="The assistant is typing">
+            <div className="cb-msg cb-typing" data-role="assistant" aria-hidden><span /><span /><span /></div>
+          </div>
+        )}
+        {!hasChatted && (
+          <div className="cb-suggest" role="group" aria-label="Suggested questions">
+            {SUGGESTIONS.map(s => <button key={s} type="button" className="cb-chip" onClick={() => ask(s)} disabled={loading}>{s}</button>)}
+          </div>
+        )}
+      </div>
+
+      <form className="cb-form" onSubmit={e => { e.preventDefault(); void ask(input) }} noValidate>
+        {notice && <p className="cb-notice" role="alert">{notice}</p>}
+        <div className="cb-inputrow">
+          <label htmlFor="cb-input" className="sr-only">Your question</label>
+          <input
+            id="cb-input" ref={inputRef} data-autofocus className="cb-input" type="text" value={input} maxLength={MAX_LEN}
+            onChange={e => { setInput(e.target.value); if (notice) setNotice('') }}
+            placeholder="Ask about our services…" autoComplete="off" enterKeyHint="send"
+          />
+          <button type="submit" className="cb-send" disabled={loading} aria-label="Send message"><Send size={16} aria-hidden /></button>
+        </div>
+        <div className="cb-footer">
+          <span>Answers come from information on this website.</span>
+          {hasChatted && (
+            <button type="button" className="cb-clear" onClick={() => { setMessages([WELCOME]); setNotice(''); inputRef.current?.focus() }}>
+              <Trash2 size={12} aria-hidden /> Clear conversation
+            </button>
+          )}
+        </div>
+      </form>
+    </>
+  )
+}
+
+function SignedOut({ expired, onRetry }: { expired: boolean; onRetry: () => void }) {
+  const pathname = usePathname() || '/'
+  return (
+    <div className="cb-gate">
+      <LogIn size={28} aria-hidden />
+      <h2 className="cb-gate-title">{expired ? 'Please sign in again' : 'Sign in to chat'}</h2>
+      <p>
+        {expired ? 'Your session has ended. ' : ''}The client assistant is available to signed-in clients. Sign in to ask about our
+        services, pricing packages, Errorless and how to start a project.
+      </p>
+      <SignInButton mode="modal" forceRedirectUrl={pathname} signUpForceRedirectUrl={pathname}>
+        <button type="button" className="btn-solid btn-sm" data-autofocus><LogIn size={16} aria-hidden /> Sign in</button>
+      </SignInButton>
+      {expired && <button type="button" className="cb-clear" onClick={onRetry}>I&apos;m already signed in, try again</button>}
+      <p className="cb-gate-alt">
+        Not a client yet? <Link href="/contact" className="cb-link">Contact us</Link> or email{' '}
+        <a href={`mailto:${SITE.email}`} className="cb-link"><Mail size={12} aria-hidden /> {SITE.email}</a>
+      </p>
+    </div>
+  )
+}
+
+export function Chatbot() {
+  const { isLoaded, isSignedIn } = useAuth()
+  const [open, setOpen] = useState(false)
+  const [expired, setExpired] = useState(false)
+  const launcherRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  const focusFirst = () => setTimeout(() => panelRef.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus(), 30)
+  const openPanel = () => { setOpen(true); focusFirst() }
+  const closePanel = () => { setOpen(false); launcherRef.current?.focus() }
+
+  const signedIn = isLoaded && isSignedIn && !expired
+
+  return (
+    <>
       <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        aria-controls="chatbot-panel"
-        style={{ borderRadius: 16,
-          position: 'fixed', bottom: 28, right: 28, zIndex: 1000,
-          width: 56, height: 56,
-          background: open ? 'var(--fg)' : 'var(--bg2)',
-          border: '1px solid var(--border)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          cursor: 'pointer', transition: 'all 0.3s',
-          boxShadow: '0 4px 24px rgba(0,0,0,0.4)'
-        }}
-        aria-label={open ? 'Close chat assistant' : 'Open chat assistant'}
-        id="chatbot-trigger"
+        ref={launcherRef} type="button" className="cb-launcher" onClick={() => (open ? closePanel() : openPanel())}
+        aria-label={open ? 'Close client assistant' : 'Open client assistant'} aria-expanded={open} aria-controls="client-assistant"
       >
-        <AnimatePresence mode="wait">
-          {open
-            ? <motion.div key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                <X size={18} style={{ color: 'var(--bg)' }} />
-              </motion.div>
-            : <motion.div key="m" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                <MessageSquare size={18} style={{ color: 'var(--fg2)' }} />
-              </motion.div>
-          }
-        </AnimatePresence>
+        {open ? <X size={22} aria-hidden /> : <MessageSquare size={22} aria-hidden />}
       </button>
 
-      {/* Panel */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.96 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            id="chatbot-panel"
-            role="dialog"
-            aria-label="Chat assistant"
-            style={{
-              position: 'fixed', bottom: 96, right: 28, zIndex: 999,
-              width: 360, maxHeight: 'min(540px, calc(100vh - 140px))', borderRadius: 16, overflow: 'hidden',
-              background: 'var(--bg2)', border: '1px solid var(--border)',
-              display: 'flex', flexDirection: 'column',
-              boxShadow: '0 24px 48px rgba(0,0,0,0.5)'
-            }}
-          >
-            {/* Header */}
-            <div style={{
-              padding: '14px 16px', borderBottom: '1px solid var(--border)',
-              display: 'flex', alignItems: 'center', gap: 10
-            }}>
-              <div style={{
-                width: 28, height: 28, background: 'var(--accent)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center'
-              }}>
-                <Bot size={13} style={{ color: '#fff' }} />
-              </div>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: 13, color: 'var(--fg)' }}>Tanvir's Assistant</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: 1 }}>
-                  <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#00c87a' }} />
-                  <span style={{ fontFamily:"'Space Mono',monospace", fontSize: 11,
-                    letterSpacing: '0.15em', color: '#00c87a' }}>ONLINE</span>
-                </div>
-              </div>
-            </div>
+      <section
+        id="client-assistant" ref={panelRef} className="cb-panel" role="dialog" aria-modal="false" aria-label="CodewithTanvir Client Assistant"
+        hidden={!open} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); closePanel() } }}
+      >
+        <div className="cb-head">
+          <div>
+            <h2 className="cb-title">Client Assistant</h2>
+            <p className="cb-sub">CodewithTanvir</p>
+          </div>
+          <button type="button" className="icon-btn" onClick={closePanel} aria-label="Close client assistant"><X size={18} aria-hidden /></button>
+        </div>
 
-            {/* Messages */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {messages.map((msg, i) => (
-                <div key={i} style={{
-                  display: 'flex', gap: 8, flexDirection: msg.role === 'user' ? 'row-reverse' : 'row',
-                  alignItems: 'flex-start'
-                }}>
-                  <div style={{
-                    width: 24, height: 24, flexShrink: 0,
-                    background: msg.role === 'user' ? 'var(--accent)' : 'var(--fg3)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center'
-                  }}>
-                    {msg.role === 'user'
-                      ? <User size={11} style={{ color: '#fff' }} />
-                      : <Bot  size={11} style={{ color: '#fff' }} />
-                    }
-                  </div>
-                  <div style={{
-                    maxWidth: '76%', padding: '9px 12px', fontSize: 13, lineHeight: 1.55,
-                    background: msg.role === 'user' ? 'var(--accent)' : 'rgba(255,255,255,0.04)',
-                    border: '1px solid var(--border)',
-                    color: msg.role === 'user' ? '#fff' : 'var(--fg2)',
-                  }}>
-                    {msg.content}
-                  </div>
-                </div>
-              ))}
-              {loading && (
-                <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-                  <div style={{ width: 24, height: 24, background: 'var(--fg3)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Bot size={11} style={{ color: '#fff' }} />
-                  </div>
-                  <div style={{ padding: '9px 14px', background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid var(--border)', display: 'flex', gap: 4, alignItems: 'center' }}>
-                    {[0,0.18,0.36].map((d,i) => (
-                      <div key={i} style={{
-                        width: 5, height: 5, borderRadius: '50%', background: 'var(--fg3)',
-                        animation: 'float 1.2s ease-in-out infinite', animationDelay: `${d}s`
-                      }} />
-                    ))}
-                  </div>
-                </div>
-              )}
-              <div ref={bottomRef} />
-            </div>
-
-            {/* Input */}
-            <div style={{
-              borderTop: '1px solid var(--border)',
-              display: 'flex', padding: 10, gap: 8
-            }}>
-              <input
-                value={input}
-                onChange={e => setInput(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && !e.shiftKey && send()}
-                placeholder="Ask me anything..."
-                aria-label="Message the assistant"
-                style={{
-                  flex: 1, padding: '10px 12px', fontSize: 16, borderRadius: 10, minHeight: 44,
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid var(--border)', color: 'var(--fg)',
-                  outline: 'none', fontFamily: "'Space Grotesk', sans-serif"
-                }}
-              />
-              <button
-                type="button"
-                onClick={send}
-                aria-label="Send message"
-                disabled={loading || !input.trim()}
-                style={{
-                  width: 44, height: 44, borderRadius: 10, background: 'var(--fg)',
-                  border: 'none', cursor: 'pointer',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  opacity: loading || !input.trim() ? 0.5 : 1,
-                  transition: 'opacity 0.2s'
-                }}
-              >
-                <Send size={16} style={{ color: 'var(--bg)' }} />
-              </button>
-            </div>
-          </motion.div>
+        {!isLoaded ? (
+          <div className="cb-gate" role="status"><p>Loading…</p></div>
+        ) : signedIn ? (
+          <Conversation inputRef={inputRef} onSessionLost={() => setExpired(true)} />
+        ) : (
+          <SignedOut expired={expired} onRetry={() => setExpired(false)} />
         )}
-      </AnimatePresence>
+      </section>
     </>
   )
 }

@@ -1,80 +1,46 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { clientIp, rateLimit } from '@/lib/server/rateLimit'
-import { PACKAGES, FOUNDING_SPOTS_LEFT, formatInr } from '@/lib/site'
+import { auth } from '@clerk/nextjs/server'
+import { assertSameOrigin } from '@/lib/server/auth'
+import { rateLimit } from '@/lib/server/rateLimit'
+import { createRetrievalProvider, type IntentRules, type KnowledgeBase } from '@/lib/chatbot/engine'
+import knowledgeBase from '@/data/chatbot/knowledge-base.json'
+import intentRules from '@/data/chatbot/intent-rules.json'
 
-const MAX_MESSAGES = 12
-const MAX_CHARS = 2000
+/**
+ * Client Assistant API.
+ *
+ * - Signed-in users only: identity comes from the Clerk session on the server, never from a client flag.
+ * - Answers come from the local knowledge base (src/data/chatbot). No external AI/API is called, no key is needed.
+ * - Conversations are NOT stored on the server and message text is NOT logged, so there is no history to read,
+ *   and one user can never reach another user's messages.
+ */
+const provider = createRetrievalProvider(knowledgeBase as unknown as KnowledgeBase, intentRules as unknown as IntentRules)
 
-type ChatMsg = { role: 'user' | 'assistant'; content: string }
-
-const SYSTEM_PROMPT = `You are an AI assistant for CodewithTanvir, a founder-led software studio run by Tanvirahmad Vhora (India, registered micro enterprise, works remotely with clients worldwide).
-
-Honesty rules: never invent clients, projects, reviews, numbers or guarantees. CodewithTanvir is a new studio; if asked for past client work, say it is building its first client portfolio and point to its own product Errorless and this website.
-
-About the studio:
-- Full-Stack Web Development (Next.js, TypeScript, Node.js, PostgreSQL)
-- Mobile App Development (React Native, Expo, iOS & Android)
-- UI/UX Design (Figma, design systems, prototyping)
-- Backend & API Development (Node.js, Python, FastAPI, Supabase)
-- AI Integration (OpenAI, Claude API, LangChain)
-- SaaS Product Development (Clerk, Stripe, Vercel)
-
-Pricing (INR, no GST charged; full details at /pricing):
-${PACKAGES.map(p => `- ${p.name}: ${p.from ? 'from ' : ''}${formatInr(FOUNDING_SPOTS_LEFT > 0 ? p.foundingInr : p.standardInr)}${p.unit ?? ''}${FOUNDING_SPOTS_LEFT > 0 ? ` founding price (standard ${formatInr(p.standardInr)})` : ''}`).join('\n')}
-${FOUNDING_SPOTS_LEFT > 0 ? '- Founding prices are for the first 3 clients, in exchange for a testimonial and case-study permission.' : ''}
-- Apps are scoped after a free discovery call. Never promise prices outside this list; anything else is quoted via /contact.
-
-Typical timelines (confirmed per project):
-- Marketing website: 2–4 weeks
-- MVP web or mobile app: 6–12 weeks
-- Design only: 1–3 weeks
-
-Contact: tanvir@codewithtanvir.in (or the contact form at /contact)
-Response time: within 24 hours
-
-Be concise, professional, and helpful. Encourage the visitor to reach out via the contact page or email.`
+const noStore = { 'Cache-Control': 'no-store' }
 
 export async function POST(req: NextRequest) {
-  try {
-    const rl = rateLimit(`chat:${clientIp(req)}`, 15, 60_000)
-    if (!rl.ok) return NextResponse.json({ reply: 'You are sending messages too quickly — please wait a minute.' }, { status: 429 })
-
-    const body = await req.json().catch(() => null)
-    const raw: unknown[] = Array.isArray(body?.messages) ? body.messages : []
-    // Only keep well-formed user/assistant turns, cap count and length (cost + abuse control)
-    const messages: ChatMsg[] = raw
-      .filter((m): m is ChatMsg => !!m && typeof m === 'object'
-        && ((m as ChatMsg).role === 'user' || (m as ChatMsg).role === 'assistant')
-        && typeof (m as ChatMsg).content === 'string')
-      .map(m => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }))
-      .slice(-MAX_MESSAGES)
-    while (messages.length && messages[0].role !== 'user') messages.shift()
-    if (!messages.length) return NextResponse.json({ reply: 'Please type a message.' }, { status: 400 })
-    if (!process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY.startsWith('your_')) {
-      return NextResponse.json({ reply: 'The assistant is offline right now. Please use the contact page or email tanvir@codewithtanvir.in.' })
-    }
-
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': process.env.ANTHROPIC_API_KEY ?? '',
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 400,
-        system: SYSTEM_PROMPT,
-        messages,
-      }),
-    })
-
-    if (!res.ok) throw new Error(`Anthropic error: ${res.status}`)
-    const data = await res.json()
-    const reply = data.content?.[0]?.text ?? 'I could not generate a response.'
-    return NextResponse.json({ reply })
-  } catch (err) {
-    console.error('Chat API error:', err)
-    return NextResponse.json({ reply: 'Sorry, I\'m having trouble right now. Please email tanvir@codewithtanvir.in directly.' }, { status: 200 })
+  const { userId } = await auth()
+  if (!userId) {
+    return NextResponse.json({ error: 'Please sign in to use the client assistant.' }, { status: 401, headers: noStore })
   }
+
+  const bad = assertSameOrigin(req) // JSON only, same site only (CSRF guard)
+  if (bad) return bad
+
+  const rl = rateLimit(`chat:${userId}`, 20, 60_000)
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: 'You are sending messages too quickly. Please wait a moment and try again.' },
+      { status: 429, headers: { ...noStore, 'Retry-After': String(rl.retryAfter) } },
+    )
+  }
+
+  let body: unknown
+  try { body = await req.json() } catch { return NextResponse.json({ error: 'Invalid request.' }, { status: 400, headers: noStore }) }
+  const message = typeof (body as { message?: unknown })?.message === 'string' ? (body as { message: string }).message : ''
+
+  const reply = await provider.answer(message)
+  if (reply.kind === 'invalid') return NextResponse.json({ error: reply.text }, { status: 400, headers: noStore })
+
+  return NextResponse.json({ reply: { kind: reply.kind, text: reply.text, links: reply.links } }, { headers: noStore })
 }

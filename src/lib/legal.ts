@@ -68,7 +68,6 @@ export const PRIVACY_POLICY: LegalDoc = {
       'Supabase: our database (enquiries, applications, payment records, courses)',
       'Razorpay: payments',
       'Google: application forms and enquiry email alerts',
-      'Anthropic: the website chat assistant',
       'Vercel: hosting and anonymous usage statistics',
     ], 'We never sell your personal data.'] },
     { title: 'How long we keep it', body: [[

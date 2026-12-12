@@ -8,7 +8,6 @@
 | `ADMIN_EMAILS` | **Yes** | Comma-separated admin emails, e.g. `tanvir@codewithtanvir.in`. Must be the *verified primary* email of the Clerk account. |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Yes | Use **newly regenerated** keys — the old ones are in public git history. |
 | `COURSE_COUPONS` | No | e.g. `CWT2024:500,DIWALI:300` (code:rupees off). Defaults to `CWT2024:500`. |
-| `ANTHROPIC_API_KEY` | No | Chatbot shows an "offline" message until set. |
 
 Alternatively make someone admin in Clerk → Users → (user) → Metadata → **Public**: `{ "role": "admin" }`.
 
