@@ -1,22 +1,22 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Laptop, Users, Rocket, BadgeCheck, Mail } from 'lucide-react'
+import { ArrowRight, Laptop, Users, Rocket, BadgeCheck, Mail, Check } from 'lucide-react'
 import { Navbar }        from '@/components/layout/Navbar'
 import { Footer }        from '@/components/layout/Footer'
 import { ClientEffects } from '@/components/shared/ClientEffects'
 import { FaqSection }    from '@/components/shared/FaqSection'
-import { JobFacts, JobStatusBadge } from '@/components/careers/JobMeta'
+import { JobStatusBadge } from '@/components/careers/JobMeta'
 import { JsonLd, breadcrumbLd, webPageLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo'
 import { SITE } from '@/lib/site'
-import { CAREERS_FAQS, RECRUITMENT_STEPS, isOpen, publishedJobs } from '@/lib/jobs'
+import { CAREERS_FAQS, RECRUITMENT_STEPS, formatDate, isOpen, publishedJobs, type Job } from '@/lib/jobs'
 
 // Re-render hourly so "Accepting applications / closed" follows each deadline automatically.
 export const revalidate = 3600
 
 const TITLE = 'Careers — Remote Internships & Jobs'
 const DESCRIPTION =
-  'Join CodewithTanvir. Explore remote internships and jobs in software testing, development and design — open to students and freshers. See current openings and apply online.'
+  'Join CodewithTanvir. Explore remote roles in sales, business development and software testing — including internships open to students and freshers. See current openings and apply online.'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/careers' })
 
@@ -49,7 +49,7 @@ export default function CareersPage() {
             </h1>
             <p className="lead rise rise-2">
               {SITE.name}{' '}is a software studio building web apps, Android and mobile apps, and AI-powered products.
-              We&apos;re looking for curious, detail-oriented people who want hands-on experience on real products.
+              We&apos;re looking for driven people in sales, business development and testing who want hands-on experience on real products and real clients.
             </p>
             <div className="cta-row rise rise-3" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 32 }}>
               <a href="#openings" className="btn-solid">
@@ -88,34 +88,8 @@ export default function CareersPage() {
                 <p style={{ color: 'var(--fg2)', fontSize: 16, margin: 0 }}>There are no open positions right now. Check back soon.</p>
               </div>
             ) : (
-              <ul style={{ listStyle: 'none', padding: 0, margin: '40px 0 0', display: 'grid', gap: 16 }}>
-                {jobs.map(job => (
-                  <li key={job.slug} className="fade-up">
-                    <article className="card card-hover" style={{ padding: 'clamp(20px, 3vw, 32px)', position: 'relative' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: 12 }}>
-                        <div>
-                          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg3)', margin: '0 0 8px' }}>{job.team}</p>
-                          <h3 style={{ fontSize: 'clamp(22px, 2.6vw, 28px)', color: 'var(--fg)', margin: 0 }}>
-                            <Link href={`/careers/${job.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
-                              {job.title}
-                              {/* Makes the whole card clickable while keeping one accessible link */}
-                              <span aria-hidden style={{ position: 'absolute', inset: 0 }} />
-                            </Link>
-                          </h3>
-                        </div>
-                        <JobStatusBadge job={job} />
-                      </div>
-                      <p style={{ fontSize: 16, color: 'var(--fg2)', lineHeight: 1.7, margin: '0 0 20px', maxWidth: 760 }}>{job.summary}</p>
-                      <JobFacts job={job} compact />
-                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 20 }}>
-                        {job.optionalSkills.slice(0, 5).map(s => <span key={s} className="chip">{s}</span>)}
-                      </div>
-                      <span className="btn-ghost btn-sm" style={{ marginTop: 24, pointerEvents: 'none' }} aria-hidden>
-                        View details & apply <ArrowRight size={16} />
-                      </span>
-                    </article>
-                  </li>
-                ))}
+              <ul className="job-grid">
+                {jobs.map(job => <JobCard key={job.slug} job={job} />)}
               </ul>
             )}
 
@@ -152,5 +126,54 @@ export default function CareersPage() {
 
       <Footer />
     </div>
+  )
+}
+
+/** Short facts as wrapping chips: role type, mode, duration, pay model and deadline. */
+function jobChips(job: Job): string[] {
+  return [
+    job.workMode,
+    job.employmentType,
+    job.duration,
+    job.compensation,
+    job.deadline ? `Apply by ${formatDate(job.deadline)}` : 'Rolling applications',
+  ].filter(Boolean) as string[]
+}
+
+function JobCard({ job }: { job: Job }) {
+  return (
+    <li className="fade-up">
+      <article className="card card-hover job-card">
+        <div className="job-card-top">
+          <p className="job-card-team">{job.team}</p>
+          <JobStatusBadge job={job} />
+        </div>
+        <h3 className="job-card-title">
+          <Link href={`/careers/${job.slug}`}>
+            {job.title}
+            {/* Makes the whole card clickable while keeping one accessible link */}
+            <span aria-hidden className="job-card-overlay" />
+          </Link>
+        </h3>
+        <p className="job-card-summary">{job.summary}</p>
+        {job.highlights?.length ? (
+          <ul className="job-card-highlights">
+            {job.highlights.map(h => (
+              <li key={h}><span aria-hidden><Check size={12} /></span>{h}</li>
+            ))}
+          </ul>
+        ) : (
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
+            {job.optionalSkills.slice(0, 5).map(s => <span key={s} className="chip">{s}</span>)}
+          </div>
+        )}
+        <ul className="job-card-chips" aria-label="Key facts">
+          {jobChips(job).map(c => <li key={c} className="chip">{c}</li>)}
+        </ul>
+        <span className="btn-ghost btn-sm job-card-cta" aria-hidden>
+          View details &amp; apply <ArrowRight size={16} />
+        </span>
+      </article>
+    </li>
   )
 }

@@ -22,8 +22,10 @@ export function JobFacts({ job, compact = false }: { job: Job; compact?: boolean
     { icon: MapPin, label: 'Work mode', value: job.workMode },
     job.duration && { icon: Clock, label: 'Duration', value: job.duration },
     { icon: GraduationCap, label: 'Experience', value: job.experience },
-    job.compensation && { icon: Wallet, label: 'Stipend', value: job.compensation },
-    { icon: CalendarDays, label: 'Apply by', value: formatDate(job.deadline) },
+    job.compensation && { icon: Wallet, label: 'Compensation', value: job.compensation },
+    job.deadline
+      ? { icon: CalendarDays, label: 'Apply by', value: formatDate(job.deadline) }
+      : { icon: CalendarDays, label: 'Applications', value: 'Open (rolling)' },
   ].filter(Boolean) as { icon: typeof Briefcase; label: string; value: string }[]
 
   return (

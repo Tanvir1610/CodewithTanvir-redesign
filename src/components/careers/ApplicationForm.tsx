@@ -59,9 +59,16 @@ export function ApplicationForm({ jobTitle, formUrl, embedUrl, contactEmail }: P
           <CheckCircle2 size={20} aria-hidden style={{ color: 'var(--success)', flexShrink: 0, marginTop: 2 }} />
           <p style={{ margin: 0, fontSize: 15, color: 'var(--fg)', lineHeight: 1.6 }}>
             If you&apos;ve just submitted, thank you! You should see Google&apos;s confirmation in the form below.
-            We&apos;ll review applications after the deadline and contact shortlisted candidates by email.
+            We review every application and contact shortlisted candidates by email.
           </p>
         </div>
+      )}
+
+      {embedUrl && !timedOut && (
+        /* Phones: a long form scrolls more comfortably full-screen than inside an iframe. */
+        <a href={formUrl} target="_blank" rel="noopener noreferrer" className="btn-solid apply-fullscreen-link">
+          Open the form full screen <ExternalLink size={16} aria-hidden />
+        </a>
       )}
 
       {embedUrl && !timedOut ? (
