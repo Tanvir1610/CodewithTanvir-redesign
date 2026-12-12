@@ -18,6 +18,13 @@ Until the variable is set, the job page shows an "email your application" fallba
 
 Copy the Android tester entry in `JOBS`, change the `slug`, details, `deadline` and `formEnvVar`, add the new path to `src/app/sitemap.ts`, and set the new form variable in Vercel.
 
+## Sales roles (one branched form)
+
+`/careers/sales-executive` and `/careers/sales-bizdev-intern` share one Google Form built by
+`apps-script/SalesHiringForm.gs` (Google Sheets pipeline + emails, independent of Supabase).
+Env vars: `CAREERS_FORM_URL_SALES_EXECUTIVE`, `CAREERS_FORM_URL_SALES_INTERN`. Full guide: `docs/SALES_HIRING_SETUP.md`.
+Roles without a `deadline` accept applications on a rolling basis while `published` is true.
+
 ## Moved course
 
 The paid Sales & BizDev course moved from `/career` to `/academy/sales-bizdev` (`/career` redirects permanently).

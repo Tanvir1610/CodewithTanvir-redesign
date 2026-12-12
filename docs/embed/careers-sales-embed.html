@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!--
+  CodewithTanvir — "Join Our Team" section with the embedded Google Form (standalone HTML + CSS)
+  ---------------------------------------------------------------------------------------------
+  Use this when you need the section OUTSIDE the Next.js app (a landing page, another site builder…).
+  On codewithtanvircompany.vercel.app itself, the /careers pages already do this — see docs/SALES_HIRING_SETUP.md.
+
+  TO ADAPT:
+    1. Replace the two FORM LINK values below (data-form-url) with the prefilled links printed by setup()
+       in the Apps Script Execution log. Use the long docs.google.com/forms/... link, not forms.gle.
+    2. Copy the section between the "SECTION START" and "SECTION END" comments, plus the style and
+       script blocks, into your page. All class names are prefixed "cwt-" to avoid clashes.
+  Contains no emails, keys or tokens — nothing private belongs in frontend code.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Our Team — CodewithTanvir</title>
+<style>
+  .cwt-careers {
+    --cwt-bg: #08080a; --cwt-bg2: #0f1014; --cwt-card: #131419; --cwt-border: #24262e; --cwt-border-strong: #353844;
+    --cwt-fg: #f2f2f4; --cwt-fg2: #a9abb6; --cwt-accent: #5b84ff; --cwt-accent-2: #8b5cf6;
+    --cwt-ok: #22c55e; --cwt-radius: 14px;
+    font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--cwt-bg); color: var(--cwt-fg);
+    padding: clamp(56px, 9vw, 104px) 0; line-height: 1.6;
+  }
+  .cwt-careers *, .cwt-careers *::before, .cwt-careers *::after { box-sizing: border-box; }
+  .cwt-wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+
+  .cwt-label { display: inline-flex; align-items: center; gap: 12px; font: 500 12px/1 ui-monospace, "Space Mono", monospace;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--cwt-fg2); margin: 0 0 18px; }
+  .cwt-label::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--cwt-accent), var(--cwt-accent-2)); }
+  .cwt-title { font-size: clamp(32px, 5.2vw, 56px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 700; }
+  .cwt-title span { background: linear-gradient(90deg, var(--cwt-accent), var(--cwt-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cwt-lead { max-width: 640px; font-size: clamp(16px, 1.6vw, 18px); color: var(--cwt-fg2); margin: 0; }
+
+  .cwt-roles { list-style: none; padding: 0; margin: clamp(32px, 5vw, 48px) 0 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 760px) { .cwt-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cwt-role { display: flex; flex-direction: column; min-width: 0; height: 100%; padding: clamp(20px, 3vw, 30px);
+    background: var(--cwt-card); border: 1px solid var(--cwt-border); border-radius: var(--cwt-radius);
+    transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .cwt-role:hover { border-color: var(--cwt-border-strong); transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(0,0,0,.8); }
+  .cwt-role.is-active { border-color: var(--cwt-accent); box-shadow: 0 0 0 1px var(--cwt-accent) inset; }
+  .cwt-role-top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .cwt-team { font: 500 11.5px/1.3 ui-monospace, "Space Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--cwt-fg2); }
+  .cwt-open { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--cwt-ok); border: 1px solid color-mix(in srgb, var(--cwt-ok) 40%, transparent); background: color-mix(in srgb, var(--cwt-ok) 8%, transparent);
+    padding: 6px 10px; border-radius: 999px; }
+  .cwt-open::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .cwt-role h3 { font-size: clamp(21px, 2.4vw, 25px); line-height: 1.2; margin: 0 0 16px; overflow-wrap: anywhere; }
+  .cwt-points { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+  .cwt-points li { display: flex; gap: 11px; align-items: flex-start; font-size: 15.5px; line-height: 1.5; }
+  .cwt-points li::before { content: "✓"; flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--cwt-accent); background: color-mix(in srgb, var(--cwt-accent) 16%, transparent); }
+  .cwt-btn { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 22px;
+    border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer;
+    background: var(--cwt-fg); color: var(--cwt-bg); border: 1px solid var(--cwt-fg); transition: transform .2s, opacity .2s; }
+  .cwt-btn:hover { transform: translateY(-1px); opacity: .92; }
+  .cwt-btn:focus-visible, .cwt-link:focus-visible { outline: 2px solid var(--cwt-accent); outline-offset: 3px; }
+  .cwt-btn--ghost { background: transparent; color: var(--cwt-fg); border-color: var(--cwt-border-strong); }
+
+  .cwt-note { margin: 16px 0 0; padding: 14px 16px; font-size: 14px; color: var(--cwt-fg2); border: 1px solid var(--cwt-border); border-radius: 12px; background: var(--cwt-bg2); }
+  .cwt-note strong { color: var(--cwt-fg); }
+
+  .cwt-apply { margin-top: clamp(40px, 6vw, 64px); scroll-margin-top: 96px; }
+  .cwt-apply h3 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 6px; }
+  .cwt-apply > p { margin: 0 0 18px; color: var(--cwt-fg2); }
+  .cwt-fullscreen { display: none; }
+  @media (max-width: 759.98px) { .cwt-fullscreen { display: flex; width: 100%; margin: 0 0 14px; } }
+  .cwt-frame { position: relative; border: 1px solid var(--cwt-border); border-radius: var(--cwt-radius); overflow: hidden; background: #fff; }
+  .cwt-frame iframe { display: block; width: 100%; border: 0; height: min(2400px, 220vh); min-height: 1100px; }
+  @media (min-width: 760px) { .cwt-frame iframe { min-height: 1400px; } }
+  .cwt-loading { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 120px; color: var(--cwt-fg2); background: var(--cwt-bg2); }
+  .cwt-frame.is-loaded .cwt-loading { display: none; }
+  .cwt-help { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--cwt-fg2); }
+  .cwt-link { color: var(--cwt-fg); }
+  @media (prefers-reduced-motion: reduce) { .cwt-role, .cwt-btn { transition: none; } .cwt-role:hover, .cwt-btn:hover { transform: none; } }
+</style>
+</head>
+<body style="margin:0;background:#08080a">
+
+<!-- SECTION START -->
+<section class="cwt-careers" id="careers" aria-labelledby="cwt-careers-title">
+  <div class="cwt-wrap">
+    <p class="cwt-label">Careers</p>
+    <h2 class="cwt-title" id="cwt-careers-title">Join our <span>sales team</span></h2>
+    <p class="cwt-lead">CodewithTanvir builds websites, apps, UI/UX and AI-powered solutions for startups and businesses. Help us find the clients who need them.</p>
+
+    <ul class="cwt-roles">
+      <li>
+        <article class="cwt-role" data-role="se"
+          data-form-url="PASTE-PREFILLED-LINK-FOR-SALES-EXECUTIVE">
+          <div class="cwt-role-top"><span class="cwt-team">Sales &amp; Business Development</span><span class="cwt-open">Hiring</span></div>
+          <h3>Sales Executive / Sales Team Lead</h3>
+          <ul class="cwt-points">
+            <li>Lead the sales team.</li>
+            <li>Build client relationships.</li>
+            <li>Drive B2B business growth.</li>
+            <li>Commission-based compensation.</li>
+            <li>Minimum one year relevant experience.</li>
+          </ul>
+          <button type="button" class="cwt-btn" data-apply="se">Apply as Sales Executive</button>
+        </article>
+      </li>
+      <li>
+        <article class="cwt-role" data-role="si"
+          data-form-url="PASTE-PREFILLED-LINK-FOR-SALES-INTERN">
+          <div class="cwt-role-top"><span class="cwt-team">Sales &amp; Business Development</span><span class="cwt-open">Hiring</span></div>
+          <h3>Sales &amp; Business Development Intern</h3>
+          <ul class="cwt-points">
+            <li>Generate qualified leads.</li>
+            <li>Connect with prospective clients.</li>
+            <li>Learn B2B sales and business development.</li>
+            <li>Remote, flexible 2–3 month internship.</li>
+            <li>Performance-based stipend.</li>
+          </ul>
+          <button type="button" class="cwt-btn" data-apply="si">Apply as Sales Intern</button>
+        </article>
+      </li>
+    </ul>
+
+    <p class="cwt-note"><strong>No fees, ever.</strong> CodewithTanvir never charges application or registration fees.
+      The Sales Executive role is commission-based (terms agreed in writing before onboarding). The internship stipend is
+      performance-based and not a guaranteed fixed monthly amount unless separately agreed in writing.</p>
+
+    <div class="cwt-apply" id="cwt-apply" hidden>
+      <h3 id="cwt-apply-title">Apply</h3>
+      <p>Your position is pre-selected — you’ll only see the questions for that role.</p>
+      <a class="cwt-btn cwt-fullscreen" id="cwt-fullscreen" href="#" target="_blank" rel="noopener noreferrer">Open the form full screen ↗</a>
+      <div class="cwt-frame" id="cwt-frame">
+        <div class="cwt-loading" role="status">Loading application form…</div>
+        <iframe id="cwt-iframe" title="CodewithTanvir sales hiring application form" loading="lazy">Loading…</iframe>
+      </div>
+      <p class="cwt-help">Form not loading? <a class="cwt-link" id="cwt-newtab" href="#" target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p>
+    </div>
+  </div>
+</section>
+<!-- SECTION END -->
+
+<script>
+  (function () {
+    var apply = document.getElementById('cwt-apply');
+    var frame = document.getElementById('cwt-frame');
+    var iframe = document.getElementById('cwt-iframe');
+    iframe.addEventListener('load', function () { if (iframe.src) frame.classList.add('is-loaded'); });
+
+    function embedUrl(url) {
+      try { var u = new URL(url); u.searchParams.set('embedded', 'true'); return u.toString(); } catch (e) { return ''; }
+    }
+    document.querySelectorAll('.cwt-careers [data-apply]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = btn.closest('.cwt-role');
+        var url = card.getAttribute('data-form-url');
+        if (!/^https:\/\/docs\.google\.com\/forms\//.test(url)) { alert('Form link not configured yet.'); return; }
+        document.querySelectorAll('.cwt-role').forEach(function (c) { c.classList.toggle('is-active', c === card); });
+        document.getElementById('cwt-apply-title').textContent = 'Apply — ' + card.querySelector('h3').textContent;
+        document.getElementById('cwt-fullscreen').href = url;
+        document.getElementById('cwt-newtab').href = url;
+        frame.classList.remove('is-loaded');
+        iframe.src = embedUrl(url);
+        apply.hidden = false;
+        apply.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { SITE } from '@/lib/site'
+import { publishedJobs } from '@/lib/jobs'
 
 const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/',         priority: 1.0, changeFrequency: 'weekly'  },
@@ -8,7 +9,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: '/about',    priority: 0.8, changeFrequency: 'monthly' },
   { path: '/contact',  priority: 0.8, changeFrequency: 'yearly'  },
   { path: '/careers',  priority: 0.8, changeFrequency: 'weekly'  },
-  { path: '/careers/android-tester-intern', priority: 0.8, changeFrequency: 'weekly' },
+  ...publishedJobs().map(j => ({ path: `/careers/${j.slug}`, priority: 0.8, changeFrequency: 'weekly' as const })),
   { path: '/academy/sales-bizdev', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/privacy',  priority: 0.3, changeFrequency: 'yearly'  },
   { path: '/refund-policy', priority: 0.3, changeFrequency: 'yearly' },

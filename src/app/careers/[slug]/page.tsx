@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowDown, Check, Plus, Mail } from 'lucide-react'
+import { ArrowLeft, ArrowDown, Check, Plus, Mail, Wallet } from 'lucide-react'
 import { Navbar }        from '@/components/layout/Navbar'
 import { Footer }        from '@/components/layout/Footer'
 import { ClientEffects } from '@/components/shared/ClientEffects'
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!job) return {}
   const facts = [job.workMode, job.employmentType, job.duration].filter(Boolean).join(' · ')
   return pageMetadata({
-    title: `${job.title} (${job.workMode}) — Apply by ${formatDate(job.deadline)}`,
+    title: `${job.title} (${job.workMode}) — ${job.deadline ? `Apply by ${formatDate(job.deadline)}` : 'Apply now'}`,
     description: `${facts}. ${job.summary} ${job.experience}.`.slice(0, 300),
     path: `/careers/${job.slug}`,
   })
@@ -66,7 +66,7 @@ export default async function JobPage({ params }: Props) {
   const form = getApplicationForm(job)
   const url = absoluteUrl(`/careers/${job.slug}`)
 
-  // Google for Jobs structured data. No salary is listed because the role is unpaid.
+  // Google for Jobs structured data. No baseSalary: none of the current roles has a fixed, confirmed amount.
   const jobLd = {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
@@ -76,16 +76,17 @@ export default async function JobPage({ params }: Props) {
       `<p><strong>Responsibilities</strong></p><ul>${job.responsibilities.map(r => `<li>${r}</li>`).join('')}</ul>`,
       `<p><strong>Required skills</strong></p><ul>${job.requiredSkills.map(r => `<li>${r}</li>`).join('')}</ul>`,
       job.optionalSkills.length ? `<p><strong>Nice to have</strong></p><ul>${job.optionalSkills.map(r => `<li>${r}</li>`).join('')}</ul>` : '',
-      job.duration ? `<p>Duration: ${job.duration}. ${job.compensation ?? ''}</p>` : '',
+      job.duration || job.compensation ? `<p>${[job.duration && `Duration: ${job.duration}.`, job.compensation && `Compensation: ${job.compensation}.`].filter(Boolean).join(' ')}</p>` : '',
+      job.compensationDetails ? `<p>${job.compensationDetails}</p>` : '',
       job.perks.length ? `<p><strong>What you get</strong></p><ul>${job.perks.map(r => `<li>${r}</li>`).join('')}</ul>` : '',
     ].join(''),
     datePosted: job.datePosted,
-    validThrough: deadlineEnd(job).toISOString(),
+    validThrough: deadlineEnd(job)?.toISOString(),
     employmentType: job.schemaEmploymentType,
     jobLocationType: job.workMode === 'Remote' ? 'TELECOMMUTE' : undefined,
     applicantLocationRequirements: job.applicantCountries.map(c => ({ '@type': 'Country', name: c })),
     hiringOrganization: { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, sameAs: SITE.url, logo: `${SITE.url}/icon` },
-    experienceRequirements: { '@type': 'OccupationalExperienceRequirements', monthsOfExperience: 0 },
+    experienceRequirements: { '@type': 'OccupationalExperienceRequirements', monthsOfExperience: job.minExperienceMonths ?? 0 },
     skills: job.requiredSkills.join(', '),
     directApply: !!form,
     url,
@@ -136,6 +137,17 @@ export default async function JobPage({ params }: Props) {
               </Block>
             )}
             <Block title="Who can apply"><List items={job.eligibility} icon={Check} /></Block>
+            {job.compensationDetails && (
+              <Block title="Compensation">
+                <div className="card" style={{ padding: 'clamp(18px, 3vw, 24px)', display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+                  <span aria-hidden className="svc-icon" style={{ flexShrink: 0, marginBottom: 0 }}><Wallet size={18} /></span>
+                  <div>
+                    {job.compensation && <p style={{ margin: '0 0 6px', fontSize: 17, fontWeight: 600, color: 'var(--fg)' }}>{job.compensation}</p>}
+                    <p style={{ margin: 0, fontSize: 16, color: 'var(--fg2)', lineHeight: 1.75 }}>{job.compensationDetails}</p>
+                  </div>
+                </div>
+              </Block>
+            )}
             {job.perks.length > 0 && <Block title="What you get"><List items={job.perks} icon={Check} /></Block>}
 
             <Block title="Hiring process">
@@ -153,16 +165,17 @@ export default async function JobPage({ params }: Props) {
 
             {!open ? (
               <div className="card" style={{ padding: 28 }}>
-                <p style={{ fontSize: 17, color: 'var(--fg)', margin: '0 0 8px', fontWeight: 600 }}>Applications closed on {formatDate(job.deadline)}.</p>
+                <p style={{ fontSize: 17, color: 'var(--fg)', margin: '0 0 8px', fontWeight: 600 }}>{job.deadline ? `Applications closed on ${formatDate(job.deadline)}.` : 'Applications for this role are closed.'}</p>
                 <p style={{ fontSize: 15, color: 'var(--fg2)', margin: '0 0 20px' }}>Thank you for your interest. See our other openings or check back later.</p>
                 <Link href="/careers" className="btn-ghost btn-sm">See all openings</Link>
               </div>
             ) : form ? (
               <>
                 <ol style={{ margin: '0 0 24px', paddingLeft: 22, listStyle: 'decimal', color: 'var(--fg2)', fontSize: 15, lineHeight: 1.9 }}>
-                  <li>Applications close on <strong style={{ color: 'var(--fg)' }}>{formatDate(job.deadline)}</strong> (11:59 pm IST).</li>
+                  {job.deadline && <li>Applications close on <strong style={{ color: 'var(--fg)' }}>{formatDate(job.deadline)}</strong> (11:59 pm IST).</li>}
                   <li>Keep a résumé link ready (Google Drive set to &ldquo;Anyone with the link&rdquo;, or a PDF link).</li>
                   <li>Use an email address you check often — that&apos;s where we&apos;ll contact you.</li>
+                  {job.applyNotes?.map(n => <li key={n}>{n}</li>)}
                 </ol>
                 <ApplicationForm jobTitle={job.title} formUrl={form.url} embedUrl={form.embedUrl} contactEmail={SITE.email} />
               </>
