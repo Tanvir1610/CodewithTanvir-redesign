@@ -1,0 +1,418 @@
+{
+  "_readme": "Hand-edited chatbot content. Everything else in knowledge-base.json is GENERATED from src/lib/site.ts by `npm run chatbot:kb`. Only put facts here that are already true and published on the website. Do not add prices, timelines or guarantees here.",
+  "officialServices": [
+    {
+      "id": "service-website-development",
+      "name": "Website Development",
+      "keywords": [
+        "website development",
+        "web development",
+        "build a website",
+        "website",
+        "websites",
+        "web design",
+        "web app",
+        "web application",
+        "landing page",
+        "web page",
+        "one page website",
+        "portfolio website",
+        "blog",
+        "online presence"
+      ],
+      "examples": [
+        "What is your website development service?",
+        "Can you build a website for me?",
+        "How can I request a website?",
+        "Can you make me a landing page?"
+      ],
+      "from": {
+        "type": "curated",
+        "answer": "Website Development is one of our core services. We build websites and web apps with Next.js, React and TypeScript. A marketing website typically takes 2–4 weeks, and you get an exact timeline after a free discovery call. Fixed-price website packages (Starter Website and Business Website) are listed on our pricing page.",
+        "links": [
+          {
+            "label": "Services",
+            "href": "/services"
+          },
+          {
+            "label": "Pricing",
+            "href": "/pricing"
+          },
+          {
+            "label": "Contact us",
+            "href": "/contact"
+          }
+        ],
+        "source": "site.ts HOME_FAQS (timeline, stack), PACKAGES"
+      }
+    },
+    {
+      "id": "service-business-website",
+      "name": "Business Website Development",
+      "keywords": [
+        "business website",
+        "business website development",
+        "company website",
+        "corporate website",
+        "clinic website",
+        "agency website"
+      ],
+      "examples": [
+        "Do you build business websites?",
+        "What is included in the business website package?"
+      ],
+      "from": {
+        "type": "package",
+        "slug": "business-website"
+      }
+    },
+    {
+      "id": "service-affordable-website",
+      "name": "Affordable Website Development",
+      "keywords": [
+        "affordable website",
+        "affordable website development",
+        "cheap website",
+        "low cost website",
+        "budget website",
+        "starter website",
+        "small business website",
+        "low budget"
+      ],
+      "examples": [
+        "Do you offer affordable websites?",
+        "I have a small budget, can you build a website?"
+      ],
+      "from": {
+        "type": "package",
+        "slug": "starter-website"
+      }
+    },
+    {
+      "id": "service-custom-software",
+      "name": "Custom Software Development",
+      "keywords": [
+        "custom software",
+        "custom software development",
+        "bespoke software",
+        "internal tool",
+        "business software",
+        "software development",
+        "custom application"
+      ],
+      "examples": [
+        "Do you do custom software development?",
+        "Can you build custom software for my business?"
+      ],
+      "from": {
+        "type": "curated",
+        "answer": "Custom Software Development is one of our services. I don't have a published description of its scope yet, so I can't list exactly what is covered. What I can confirm: our Web App MVP package covers login and user roles, a database and dashboard, an admin panel and deployment, with the scope fixed after a free discovery call. For custom software, please contact the team with your requirements so we can advise you.",
+        "links": [
+          {
+            "label": "Contact us",
+            "href": "/contact"
+          },
+          {
+            "label": "Pricing",
+            "href": "/pricing"
+          }
+        ],
+        "source": "site.ts PACKAGES web-app-mvp; scope sentence is a deliberate honest gap"
+      }
+    },
+    {
+      "id": "service-saas",
+      "name": "SaaS Product Development",
+      "keywords": [
+        "saas",
+        "saas development",
+        "saas product",
+        "subscription product",
+        "multi tenant",
+        "software as a service"
+      ],
+      "examples": [
+        "Can you build a SaaS product?",
+        "Do you do SaaS development?"
+      ],
+      "from": {
+        "type": "service",
+        "slug": "saas-development"
+      }
+    },
+    {
+      "id": "service-ai-integration",
+      "name": "AI Integration",
+      "keywords": [
+        "ai integration",
+        "ai",
+        "artificial intelligence",
+        "llm",
+        "rag",
+        "automation",
+        "ai automation",
+        "ai features"
+      ],
+      "examples": [
+        "Do you provide AI integration?",
+        "Can you add AI to my product?"
+      ],
+      "from": {
+        "type": "service",
+        "slug": "ai-integration"
+      }
+    },
+    {
+      "id": "service-backend-api",
+      "name": "Backend & API Development",
+      "keywords": [
+        "backend",
+        "backend development",
+        "api",
+        "apis",
+        "api development",
+        "rest api",
+        "graphql",
+        "server side",
+        "microservices",
+        "websockets"
+      ],
+      "examples": [
+        "Do you provide backend and API development?",
+        "Can you build an API for my app?"
+      ],
+      "from": {
+        "type": "service",
+        "slug": "backend-api-development"
+      }
+    },
+    {
+      "id": "service-android",
+      "name": "Android Application Development",
+      "keywords": [
+        "android",
+        "android app",
+        "android application",
+        "android development",
+        "mobile app",
+        "play store",
+        "google play",
+        "ios",
+        "iphone",
+        "app store"
+      ],
+      "examples": [
+        "Can you develop Android applications?",
+        "Do you build mobile apps?",
+        "Do you make iOS apps?"
+      ],
+      "from": {
+        "type": "package",
+        "slug": "android-app-mvp"
+      }
+    },
+    {
+      "id": "service-seo",
+      "name": "SEO Services",
+      "keywords": [
+        "seo",
+        "seo services",
+        "search engine optimization",
+        "google ranking",
+        "search console",
+        "google business profile",
+        "rank on google"
+      ],
+      "examples": [
+        "Do you offer SEO services?",
+        "Can you help my website rank on Google?"
+      ],
+      "from": {
+        "type": "package",
+        "slug": "seo-setup"
+      }
+    },
+    {
+      "id": "service-ui-ux",
+      "name": "UI/UX Design",
+      "keywords": [
+        "ui",
+        "ux",
+        "ui ux",
+        "ui/ux",
+        "design",
+        "ui ux design",
+        "figma",
+        "prototype",
+        "wireframe",
+        "mockup",
+        "app design"
+      ],
+      "examples": [
+        "Do you do UI/UX design?",
+        "Can you design my app screens?"
+      ],
+      "from": {
+        "type": "service",
+        "slug": "ui-ux-design"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "how-to-start",
+      "category": "process",
+      "title": "How to start a project",
+      "keywords": [
+        "start a project",
+        "start project",
+        "begin",
+        "get started",
+        "hire you",
+        "work with you",
+        "request a website",
+        "request a quote",
+        "discuss a project",
+        "consultation",
+        "discovery call",
+        "book a call",
+        "enquiry",
+        "inquiry"
+      ],
+      "examples": [
+        "How can I start a project?",
+        "How can I discuss a project?",
+        "How can I request a website?",
+        "How do I work with you?"
+      ],
+      "answer": "To start, send your requirements through the contact page or email {{email}}. We reply to every enquiry within 24 hours (Mon–Sat). The process begins with a free discovery call where we map your goals, users and constraints and agree scope, timeline and budget before any code is written.",
+      "links": [
+        {
+          "label": "Contact us",
+          "href": "/contact"
+        },
+        {
+          "label": "Our process",
+          "href": "/about"
+        }
+      ],
+      "source": "site.ts STATS (24h reply), PROCESS step 01, packages (free discovery call)"
+    },
+    {
+      "id": "assistant-about",
+      "category": "policy",
+      "title": "About this assistant",
+      "keywords": [
+        "are you a bot",
+        "are you ai",
+        "are you chatgpt",
+        "are you human",
+        "who are you",
+        "what are you",
+        "chatbot",
+        "this assistant",
+        "robot",
+        "gpt",
+        "llm"
+      ],
+      "examples": [
+        "Who are you?",
+        "Are you a real person?",
+        "Are you ChatGPT?",
+        "Are you AI?"
+      ],
+      "answer": "I'm the CodewithTanvir Client Assistant, an automated helper. I'm not a person and I'm not a general-purpose AI model: I answer from information published on this website about our company, services, pricing packages, the Errorless product and how to start a project. If I don't have a verified answer, I'll say so and point you to {{email}}.",
+      "links": [
+        {
+          "label": "Contact us",
+          "href": "/contact"
+        }
+      ],
+      "source": "describes this implementation (retrieval over the local knowledge base)"
+    },
+    {
+      "id": "careers",
+      "category": "page",
+      "title": "Careers and internships",
+      "keywords": [
+        "careers",
+        "career",
+        "jobs",
+        "job",
+        "hiring",
+        "are you hiring",
+        "internship",
+        "internships",
+        "intern",
+        "vacancy",
+        "vacancies",
+        "openings",
+        "apply for a job",
+        "join your team",
+        "work for you",
+        "work with your team",
+        "recruitment",
+        "application status"
+      ],
+      "examples": [
+        "Are you hiring?",
+        "Do you have internships?",
+        "Where can I apply for a job?",
+        "How do I check my application status?"
+      ],
+      "answer": "We list remote internships and jobs in software testing, development and design on the Careers page; they are open to students and freshers. You can see the current openings and apply there. After applying, you can check your application on the Application Status page.",
+      "links": [
+        {
+          "label": "Careers",
+          "href": "/careers"
+        },
+        {
+          "label": "Application status",
+          "href": "/application-status"
+        }
+      ],
+      "source": "src/app/careers/page.tsx (page description and 'View N open roles'); routes /careers and /application-status"
+    },
+    {
+      "id": "policies",
+      "category": "page",
+      "title": "Privacy, terms and refund policies",
+      "keywords": [
+        "refund",
+        "refund policy",
+        "refunds",
+        "privacy",
+        "privacy policy",
+        "terms",
+        "terms and conditions",
+        "terms of service",
+        "policy",
+        "policies",
+        "cancellation",
+        "cancel",
+        "money back"
+      ],
+      "examples": [
+        "What is your refund policy?",
+        "Where are your terms and conditions?",
+        "Do you have a privacy policy?"
+      ],
+      "answer": "Our Refund Policy, Privacy Policy and Terms are published on the website. I can't summarise their details here, so please read the full text on those pages, or email {{email}} if you have a question about them.",
+      "links": [
+        {
+          "label": "Refund Policy",
+          "href": "/refund-policy"
+        },
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms"
+        }
+      ],
+      "source": "routes /refund-policy, /privacy, /terms exist (route audit); content deliberately not paraphrased"
+    }
+  ]
+}

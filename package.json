@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --experimental-strip-types --no-warnings tests/recruitment.test.ts tests/migration.test.ts tests/leads.test.ts"
+    "test": "node --test --experimental-strip-types --no-warnings tests/recruitment.test.ts tests/migration.test.ts tests/leads.test.ts tests/chatbot.test.mjs",
+    "chatbot:kb": "node --experimental-strip-types --no-warnings scripts/build-chatbot-kb.mjs",
+    "chatbot:check": "node --experimental-strip-types --no-warnings scripts/build-chatbot-kb.mjs --check"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.3.7",
