@@ -10,7 +10,8 @@
 --   • every statement is idempotent (run it twice, nothing breaks);
 --   • it works whether or not 002 ran partially;
 --   • the link from razorpay_payments.invoice_id to payments(id) is added only if
---     the payments table exists (it comes from the original setup, not this repo).
+--     the payments table exists (it comes from the original setup, not this repo),
+--     with invoice_id matched to payments.id's real type (text in production).
 --
 -- Run it in Supabase → SQL Editor → New query → paste → Run.
 -- ════════════════════════════════════════════════════════════════════════
@@ -33,14 +34,51 @@ create table if not exists razorpay_payments (
   created_at           timestamptz not null default now()
 );
 
+-- Link invoice_id to payments(id) when possible. payments comes from the original setup, and its
+-- id type varies (uuid in 002's assumption, text in production), so invoice_id is matched to it.
+-- Never fails the migration: if the link can't be made, it is skipped with a notice.
 do $$
+declare
+  ref_type text;
+  col_type text;
 begin
-  if to_regclass('public.payments') is not null
-     and not exists (select 1 from pg_constraint where conname = 'razorpay_payments_invoice_id_fkey') then
-    alter table razorpay_payments
-      add constraint razorpay_payments_invoice_id_fkey
-      foreign key (invoice_id) references payments(id) on delete set null;
+  if to_regclass('public.payments') is null then
+    raise notice 'payments table not found; razorpay_payments.invoice_id left unlinked';
+    return;
   end if;
+  if exists (select 1 from pg_constraint where conname = 'razorpay_payments_invoice_id_fkey') then
+    return;
+  end if;
+
+  select format_type(a.atttypid, a.atttypmod) into ref_type
+  from pg_attribute a
+  where a.attrelid = 'public.payments'::regclass and a.attname = 'id' and not a.attisdropped;
+
+  -- A foreign key needs payments.id to be the whole of a primary key or unique constraint.
+  if ref_type is null or not exists (
+    select 1 from pg_index i
+    join pg_attribute a on a.attrelid = i.indrelid and a.attnum = i.indkey[0]
+    where i.indrelid = 'public.payments'::regclass and i.indisunique and i.indnatts = 1 and a.attname = 'id'
+  ) then
+    raise notice 'payments.id is missing or not unique; razorpay_payments.invoice_id left unlinked';
+    return;
+  end if;
+
+  select format_type(a.atttypid, a.atttypmod) into col_type
+  from pg_attribute a
+  where a.attrelid = 'public.razorpay_payments'::regclass and a.attname = 'invoice_id' and not a.attisdropped;
+
+  if col_type is distinct from ref_type then
+    if exists (select 1 from razorpay_payments where invoice_id is not null) then
+      raise notice 'razorpay_payments.invoice_id (%) already holds data and differs from payments.id (%); left unlinked', col_type, ref_type;
+      return;
+    end if;
+    execute format('alter table razorpay_payments alter column invoice_id type %s using null', ref_type);
+  end if;
+
+  alter table razorpay_payments
+    add constraint razorpay_payments_invoice_id_fkey
+    foreign key (invoice_id) references payments(id) on delete set null;
 end $$;
 
 create index if not exists idx_razorpay_payments_clerk_id on razorpay_payments(clerk_id);
