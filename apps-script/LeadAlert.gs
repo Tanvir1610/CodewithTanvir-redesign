@@ -5,35 +5,53 @@
  * sends a signed request here, and this script emails ONE internal alert to OWNER_EMAIL.
  * It never emails the person who filled in the form. Setup: docs/LEAD_ALERTS.md
  *
- *   1. Fill in CONFIG (SECRET must equal LEAD_ALERT_SECRET in Vercel).
+ *   1. Fill in CONFIG (SECRET must equal LEAD_ALERT_SECRET on the website host, Hostinger).
  *   2. Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone.
- *   3. Put the web app URL in Vercel as LEAD_ALERT_URL, then redeploy.
+ *   3. Put the web app URL on the website host as LEAD_ALERT_URL, then redeploy the site.
  *   4. Run testAlert() once to authorise Gmail and see a sample alert.
  */
 
 // ─────────────────────────────── CONFIG ───────────────────────────────
 var CONFIG = {
-  SECRET: 'PASTE-THE-SAME-SECRET-AS-LEAD_ALERT_SECRET-IN-VERCEL',
+  SECRET: 'PASTE-THE-SAME-SECRET-AS-LEAD_ALERT_SECRET-IN-VERCEL', // must equal LEAD_ALERT_SECRET on the host (Hostinger)
   OWNER_EMAIL: 'tanvir@codewithtanvir.in',
   MAX_AGE_SECONDS: 300, // reject requests older than 5 minutes (replay protection)
 };
 // ───────────────────────────────────────────────────────────────────────
 
+var PLACEHOLDER_SECRET = 'PASTE-THE-SAME-SECRET-AS-LEAD_ALERT_SECRET-IN-VERCEL';
+
 function doPost(e) {
+  if (!CONFIG.SECRET || CONFIG.SECRET === PLACEHOLDER_SECRET) return json_({ ok: false, error: 'secret not set in script CONFIG' });
+  var outer, lead;
   try {
-    var outer = JSON.parse(e.postData.contents);
-    var ts = String(outer.ts || ''), sig = String(outer.sig || ''), body = String(outer.body || '');
-    var age = Math.abs(Math.floor(Date.now() / 1000) - Number(ts));
-    if (!ts || !(age <= CONFIG.MAX_AGE_SECONDS)) return json_({ ok: false, error: 'stale' });
-    if (!safeEqual_(hmacHex_(ts + '.' + body), sig)) return json_({ ok: false, error: 'signature' });
-    var lead = JSON.parse(body);
-    if (alreadySeen_(sig)) return json_({ ok: true, duplicate: true });
-    sendAlert_(lead);
-    return json_({ ok: true });
+    outer = JSON.parse(e.postData.contents);
   } catch (err) {
-    console.error(err);
     return json_({ ok: false, error: 'bad request' });
   }
+  var ts = String(outer.ts || ''), sig = String(outer.sig || ''), body = String(outer.body || '');
+  var age = Math.abs(Math.floor(Date.now() / 1000) - Number(ts));
+  if (!ts || !(age <= CONFIG.MAX_AGE_SECONDS)) return json_({ ok: false, error: 'stale (server clock off by ' + age + 's?)' });
+  if (!safeEqual_(hmacHex_(ts + '.' + body), sig)) return json_({ ok: false, error: 'signature (LEAD_ALERT_SECRET on the server differs from CONFIG.SECRET)' });
+  try {
+    lead = JSON.parse(body);
+  } catch (err) {
+    return json_({ ok: false, error: 'bad request' });
+  }
+  if (alreadySeen_(sig)) return json_({ ok: true, duplicate: true });
+  try {
+    sendAlert_(lead);
+  } catch (err) {
+    // Typical causes: Gmail permission not authorised for this version, or daily quota used up.
+    console.error(err);
+    return json_({ ok: false, error: 'send failed: ' + String(err && err.message || err).slice(0, 200) });
+  }
+  return json_({ ok: true, quotaLeft: MailApp.getRemainingDailyQuota() });
+}
+
+/** Open the /exec URL in a private browser window: JSON here means access is "Anyone"; a Google sign-in page means it is not. */
+function doGet() {
+  return json_({ ok: true, service: 'lead-alert', secretSet: Boolean(CONFIG.SECRET) && CONFIG.SECRET !== PLACEHOLDER_SECRET });
 }
 
 function sendAlert_(lead) {
