@@ -83,7 +83,7 @@ const siteLd = {
       name: SITE.name,
       legalName: SITE.legalName,
       url: SITE.url,
-      logo: { '@type': 'ImageObject', url: `${SITE.url}/icon`, width: 512, height: 512 },
+      logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
       image: `${SITE.url}/opengraph-image`,
       description: SITE.description,
       slogan: SITE.tagline,

@@ -85,7 +85,7 @@ export default async function JobPage({ params }: Props) {
     employmentType: job.schemaEmploymentType,
     jobLocationType: job.workMode === 'Remote' ? 'TELECOMMUTE' : undefined,
     applicantLocationRequirements: job.applicantCountries.map(c => ({ '@type': 'Country', name: c })),
-    hiringOrganization: { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, sameAs: SITE.url, logo: `${SITE.url}/icon` },
+    hiringOrganization: { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, sameAs: SITE.url, logo: `${SITE.url}/icon-512.png` },
     experienceRequirements: { '@type': 'OccupationalExperienceRequirements', monthsOfExperience: job.minExperienceMonths ?? 0 },
     skills: job.requiredSkills.join(', '),
     directApply: !!form,

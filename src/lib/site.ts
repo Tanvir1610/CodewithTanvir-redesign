@@ -5,9 +5,9 @@
  */
 
 export const SITE = {
-  // Public address of the site. Set NEXT_PUBLIC_SITE_URL=https://codewithtanvir.in in Vercel once the
-  // domain is connected; until then canonical links, sitemap and schema use the vercel.app address.
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://codewithtanvircompany.vercel.app').replace(/\/$/, ''),
+  // Public address of the site, used by canonical links, sitemap.xml, robots.txt and structured data.
+  // NEXT_PUBLIC_SITE_URL can override it (e.g. for a staging deployment).
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://codewithtanvir.in').replace(/\/$/, ''),
   name: 'CodewithTanvir',
   legalName: 'CodewithTanvir',
   tagline: 'Code. Design. Strategy. Growth.',
