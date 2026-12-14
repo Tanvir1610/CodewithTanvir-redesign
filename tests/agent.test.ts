@@ -37,11 +37,19 @@ const TOOLS = [
   { name: 'list_services', description: 'Services', inputSchema: { type: 'object', properties: {} } },
 ]
 
-function runScript(opts: { onDocument?: boolean; registerTool?: (t: any) => unknown } = {}) {
-  const registered: any[] = []
-  const calls: any[] = []
-  const mc = { registerTool: opts.registerTool ?? ((t: any) => { registered.push(t) }) }
-  const fetch = async (url: string, init: any) => {
+type RegisteredTool = {
+  name: string
+  description: string
+  annotations: { readOnlyHint?: boolean }
+  execute: (input: Record<string, unknown>) => Promise<unknown>
+}
+type FetchCall = { url: string; body: { params: unknown } }
+
+function runScript(opts: { onDocument?: boolean; registerTool?: (t: RegisteredTool) => unknown } = {}) {
+  const registered: RegisteredTool[] = []
+  const calls: FetchCall[] = []
+  const mc = { registerTool: opts.registerTool ?? ((t: RegisteredTool) => { registered.push(t) }) }
+  const fetch = async (url: string, init: { body: string }) => {
     calls.push({ url, body: JSON.parse(init.body) })
     return { json: async () => ({ jsonrpc: '2.0', id: 1, result: { content: [{ type: 'text', text: '{}' }], structuredContent: { ok: true }, isError: false } }) }
   }
