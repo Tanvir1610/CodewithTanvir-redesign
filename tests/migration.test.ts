@@ -41,3 +41,72 @@ test('003_recruitment.sql applies cleanly and enforces its rules', async () => {
   assert.equal((notes.rows[0] as { n: number }).n, 0) // cascade
   await db.close()
 })
+
+/** Supabase's auth helpers and roles, which PGlite doesn't have. */
+async function supabaseStubs(db: PGlite) {
+  await db.exec(`
+    do $$ begin
+      if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
+      if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+    end $$;
+    create schema if not exists auth;
+    create or replace function auth.jwt() returns jsonb language sql as $$ select '{}'::jsonb $$;
+    create or replace function auth.role() returns text language sql as $$ select 'service_role'::text $$;
+  `)
+}
+
+const sql004 = readFileSync(new URL('../supabase/migrations/004_ensure_course_tables.sql', import.meta.url), 'utf8')
+const sql002 = readFileSync(new URL('../supabase/migrations/002_razorpay_payments_and_enrollments.sql', import.meta.url), 'utf8')
+
+/** The same writes /api/razorpay/verify makes after a successful course payment. */
+async function recordCoursePurchase(db: PGlite) {
+  for (let i = 0; i < 2; i++) { // verify can be retried: both upserts must be idempotent
+    await db.exec(`
+      insert into razorpay_payments (razorpay_order_id, razorpay_payment_id, amount_inr, type, clerk_id, status)
+      values ('order_1', 'pay_1', 999, 'course', 'user_1', 'paid')
+      on conflict (razorpay_payment_id) do update set status = excluded.status;
+      insert into course_enrollments (clerk_id, course_slug, amount_paid, payment_id, status)
+      values ('user_1', 'sales-bizdev-junior', 999, 'pay_1', 'active')
+      on conflict (clerk_id, course_slug) do update set status = excluded.status;
+    `)
+  }
+  const n = await db.query<{ p: number; e: number }>(
+    `select (select count(*)::int from razorpay_payments) as p, (select count(*)::int from course_enrollments) as e`)
+  assert.deepEqual(n.rows[0], { p: 1, e: 1 })
+}
+
+const hasInvoiceFk = async (db: PGlite) =>
+  (await db.query(`select 1 from pg_constraint where conname = 'razorpay_payments_invoice_id_fkey'`)).rows.length === 1
+
+test('004 creates the course tables on a project without a payments table', async () => {
+  const db = new PGlite()
+  await supabaseStubs(db)
+  await db.exec(sql004)
+  await db.exec(sql004) // idempotent
+  assert.equal(await hasInvoiceFk(db), false)
+  await recordCoursePurchase(db)
+  await db.close()
+})
+
+test('004 links razorpay_payments to payments when that table exists', async () => {
+  const db = new PGlite()
+  await supabaseStubs(db)
+  await db.exec(`create table payments (id uuid primary key default gen_random_uuid())`)
+  await db.exec(sql004)
+  await db.exec(sql004)
+  assert.equal(await hasInvoiceFk(db), true)
+  await recordCoursePurchase(db)
+  await db.close()
+})
+
+test('004 is safe to run after 002 was applied', async () => {
+  const db = new PGlite()
+  await supabaseStubs(db)
+  await db.exec(`create table payments (id uuid primary key default gen_random_uuid())`)
+  await db.exec(sql002)
+  await db.exec(sql004)
+  await db.exec(sql004)
+  assert.equal(await hasInvoiceFk(db), true)
+  await recordCoursePurchase(db)
+  await db.close()
+})
