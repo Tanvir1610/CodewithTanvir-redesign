@@ -15,7 +15,12 @@ import '@fontsource/space-mono/700.css'
 import './globals.css'
 
 import { JsonLd } from '@/components/seo/JsonLd'
+import { WebMcpTools } from '@/components/shared/WebMcpTools'
+import { AGENT_TOOLS } from '@/lib/agent/knowledge'
 import { SITE, SERVICES } from '@/lib/site'
+
+// Read-only tools offered to in-browser agents via WebMCP; they run on the /mcp server.
+const WEBMCP_TOOLS = AGENT_TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
 
 const DEFAULT_TITLE = `${SITE.name} — Web, App & AI Development Studio`
 
@@ -88,6 +93,13 @@ const siteLd = {
       description: SITE.description,
       slogan: SITE.tagline,
       email: SITE.email,
+      telephone: SITE.phone,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE.address.locality,
+        addressRegion: SITE.address.region,
+        addressCountry: SITE.address.country,
+      },
       foundingDate: SITE.foundingYear,
       founder: { '@id': `${SITE.url}/#founder` },
       areaServed: 'Worldwide',
@@ -140,6 +152,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <body suppressHydrationWarning>
           <a href="#main" className="skip-link">Skip to content</a>
           {children}
+          <WebMcpTools tools={WEBMCP_TOOLS} />
           {/* Privacy-friendly, cookie-free traffic + Core Web Vitals (enable both in the Vercel dashboard) */}
           <Analytics />
           <SpeedInsights />
