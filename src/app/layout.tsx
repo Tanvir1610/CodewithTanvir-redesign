@@ -15,12 +15,13 @@ import '@fontsource/space-mono/700.css'
 import './globals.css'
 
 import { JsonLd } from '@/components/seo/JsonLd'
-import { WebMcpTools } from '@/components/shared/WebMcpTools'
+import { webMcpScript } from '@/lib/agent/webmcp-script'
 import { AGENT_TOOLS } from '@/lib/agent/knowledge'
 import { SITE, SERVICES } from '@/lib/site'
 
 // Read-only tools offered to in-browser agents via WebMCP; they run on the /mcp server.
-const WEBMCP_TOOLS = AGENT_TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
+// Registered by an inline <head> script so they exist before the page finishes loading.
+const webMcpBoot = webMcpScript(AGENT_TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })))
 
 // Vercel sets VERCEL=1 at build time; the analytics scripts only work when hosted there.
 const ON_VERCEL = process.env.VERCEL === '1'
@@ -150,12 +151,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <html lang="en" data-theme="dark" suppressHydrationWarning>
         <head>
           <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+          <script dangerouslySetInnerHTML={{ __html: webMcpBoot }} />
           <JsonLd data={siteLd} />
         </head>
         <body suppressHydrationWarning>
           <a href="#main" className="skip-link">Skip to content</a>
           {children}
-          <WebMcpTools tools={WEBMCP_TOOLS} />
           {/* Privacy-friendly, cookie-free traffic + Core Web Vitals. Their scripts are served from
               /_vercel/*, which only exists on Vercel; elsewhere (Hostinger) they 404 and log console errors. */}
           {ON_VERCEL && <Analytics />}
