@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { isMarkdownPage, markdownRoute, markdownUrl, prefersMarkdown, type MarkdownPage } from '@/lib/agent/pages'
 
@@ -16,6 +16,28 @@ const isProtectedRoute = createRouteMatcher([
   '/api/course/enrollment-status(.*)',
 ])
 
+/**
+ * Where Clerk's middleware runs: everywhere server code reads auth (auth(), currentUser()) —
+ * API routes, the dashboard and admin. Public pages only use Clerk's client-side hooks, which
+ * don't need it. Keeping it off public pages matters: on each first visit, Clerk's middleware
+ * sends browsers through a cross-site handshake redirect (dev instances always do), which
+ * makes crawlers and agent checkers see the homepage as failing to render.
+ */
+const needsClerk = createRouteMatcher([
+  '/dashboard(.*)',
+  '/admin(.*)',
+  '/api(.*)',
+  '/trpc(.*)',
+  '/sign-in(.*)',
+  '/sign-up(.*)',
+])
+
+const clerk = clerkMiddleware(async (auth, req) => {
+  if (isProtectedRoute(req)) {
+    await auth.protect()
+  }
+})
+
 /** RFC 8288 Link header advertising the agent-friendly versions of a page. */
 const agentLinks = (page: MarkdownPage) =>
   [
@@ -31,12 +53,9 @@ function pageFromMarkdownUrl(pathname: string): MarkdownPage | null {
   return isMarkdownPage(base) ? base : null
 }
 
-export default clerkMiddleware(async (auth, req) => {
-  if (isProtectedRoute(req)) {
-    await auth.protect()
-  }
-
-  if (req.method !== 'GET' && req.method !== 'HEAD') return
+/** Markdown for agents (content negotiation and /<page>.md) plus Link headers on HTML pages. */
+function agentResponse(req: NextRequest): NextResponse {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return NextResponse.next()
 
   const { pathname } = req.nextUrl
 
@@ -45,7 +64,7 @@ export default clerkMiddleware(async (auth, req) => {
   if (mdPage) return NextResponse.rewrite(new URL(markdownRoute(mdPage), req.url))
 
   const page = pathname.replace(/\/$/, '') || '/'
-  if (!isMarkdownPage(page)) return
+  if (!isMarkdownPage(page)) return NextResponse.next()
 
   // Content negotiation: same URL, Markdown for agents that ask for it.
   if (prefersMarkdown(req.headers.get('accept'))) {
@@ -58,7 +77,12 @@ export default clerkMiddleware(async (auth, req) => {
   res.headers.set('Link', agentLinks(page))
   res.headers.set('Vary', 'Accept')
   return res
-})
+}
+
+export default function proxy(req: NextRequest, event: NextFetchEvent) {
+  if (needsClerk(req)) return clerk(req, event)
+  return agentResponse(req)
+}
 
 export const config = {
   matcher: [
