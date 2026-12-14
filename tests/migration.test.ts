@@ -110,3 +110,31 @@ test('004 is safe to run after 002 was applied', async () => {
   await recordCoursePurchase(db)
   await db.close()
 })
+
+test('004 matches invoice_id to a text payments.id (production schema) and links it', async () => {
+  const db = new PGlite()
+  await supabaseStubs(db)
+  await db.exec(`create table payments (id text primary key default gen_random_uuid()::text)`)
+  // Supabase's SQL editor runs the whole script as one transaction.
+  await db.exec(`begin; ${sql004} commit;`)
+  await db.exec(`begin; ${sql004} commit;`)
+  assert.equal(await hasInvoiceFk(db), true)
+  const t = await db.query<{ t: string }>(`select format_type(atttypid, atttypmod) as t from pg_attribute where attrelid = 'razorpay_payments'::regclass and attname = 'invoice_id'`)
+  assert.equal(t.rows[0].t, 'text')
+  await db.exec(`insert into payments (id) values ('INV-1')`)
+  await db.exec(`insert into razorpay_payments (razorpay_order_id, razorpay_payment_id, amount_inr, invoice_id) values ('o', 'p', 1, 'INV-1')`)
+  await assert.rejects(db.query(`insert into razorpay_payments (razorpay_order_id, razorpay_payment_id, amount_inr, invoice_id) values ('o', 'p2', 1, 'missing')`), /foreign key/)
+  await db.exec(`delete from razorpay_payments`)
+  await recordCoursePurchase(db)
+  await db.close()
+})
+
+test('004 skips the invoice link, without failing, when payments.id is not unique', async () => {
+  const db = new PGlite()
+  await supabaseStubs(db)
+  await db.exec(`create table payments (id text)`)
+  await db.exec(`begin; ${sql004} commit;`)
+  assert.equal(await hasInvoiceFk(db), false)
+  await recordCoursePurchase(db)
+  await db.close()
+})

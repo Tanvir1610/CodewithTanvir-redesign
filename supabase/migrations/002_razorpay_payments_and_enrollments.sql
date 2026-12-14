@@ -1,3 +1,11 @@
+-- ⚠️  DO NOT RUN THIS FILE. Superseded by 004_ensure_course_tables.sql.
+-- It was never applied in production and cannot be run there as-is:
+--   • razorpay_payments.invoice_id is uuid, but production payments.id is text, so the
+--     foreign key fails ("incompatible types: uuid and text");
+--   • its policies have no "drop policy if exists", so a second run fails with
+--     "policy ... already exists".
+-- 004 creates the same tables and policies, idempotently. Kept for history only.
+
 -- ════════════════════════════════════════════
 -- Razorpay payment log (raw transaction record)
 -- ════════════════════════════════════════════
