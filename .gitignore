@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated/temporary Next.js config artifacts (never commit)
+next.config.compiled.js
+*.next.config.ts
+*.next.config.mjs
+*.next.config.js
