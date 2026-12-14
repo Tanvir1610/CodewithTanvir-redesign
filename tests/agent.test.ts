@@ -27,3 +27,57 @@ test('Markdown URLs map to pages and internal routes', () => {
   assert.equal(isMarkdownPage('/pricing'), true)
   assert.equal(isMarkdownPage('/dashboard'), false)
 })
+
+// ── WebMCP inline registration script ────────────────────────────────────
+import vm from 'node:vm'
+import { webMcpScript } from '../src/lib/agent/webmcp-script.ts'
+
+const TOOLS = [
+  { name: 'get_faqs', description: 'FAQs </script> safe', inputSchema: { type: 'object', properties: {} } },
+  { name: 'list_services', description: 'Services', inputSchema: { type: 'object', properties: {} } },
+]
+
+function runScript(opts: { onDocument?: boolean; registerTool?: (t: any) => unknown } = {}) {
+  const registered: any[] = []
+  const calls: any[] = []
+  const mc = { registerTool: opts.registerTool ?? ((t: any) => { registered.push(t) }) }
+  const fetch = async (url: string, init: any) => {
+    calls.push({ url, body: JSON.parse(init.body) })
+    return { json: async () => ({ jsonrpc: '2.0', id: 1, result: { content: [{ type: 'text', text: '{}' }], structuredContent: { ok: true }, isError: false } }) }
+  }
+  const ctx = vm.createContext({
+    document: opts.onDocument ? { modelContext: mc } : {},
+    navigator: opts.onDocument ? {} : { modelContext: mc },
+    fetch, JSON, Error,
+  })
+  vm.runInContext(webMcpScript(TOOLS), ctx)
+  return { registered, calls }
+}
+
+test('WebMCP script never lets tool text close the <script> tag', () => {
+  assert.equal(webMcpScript(TOOLS).includes('</script>'), false)
+})
+
+test('WebMCP script registers every tool on navigator.modelContext or document.modelContext', () => {
+  for (const onDocument of [false, true]) {
+    const { registered } = runScript({ onDocument })
+    assert.deepEqual(registered.map(t => t.name), ['get_faqs', 'list_services'])
+    assert.equal(registered[0].annotations.readOnlyHint, true)
+    assert.equal(typeof registered[0].execute, 'function')
+    assert.equal(registered[0].description, 'FAQs </script> safe')
+  }
+})
+
+test('WebMCP tool execute calls the MCP server and returns structured content', async () => {
+  const { registered, calls } = runScript()
+  const out = await registered[0].execute({ topic: 'pricing' })
+  assert.deepEqual(out, { ok: true })
+  assert.equal(calls[0].url, '/mcp')
+  assert.deepEqual(calls[0].body.params, { name: 'get_faqs', arguments: { topic: 'pricing' } })
+})
+
+test('WebMCP script survives a registerTool that throws or rejects, and browsers without WebMCP', () => {
+  assert.doesNotThrow(() => runScript({ registerTool: () => { throw new Error('dup') } }))
+  assert.doesNotThrow(() => runScript({ registerTool: () => Promise.reject(new Error('dup')) }))
+  assert.doesNotThrow(() => vm.runInContext(webMcpScript(TOOLS), vm.createContext({ document: {}, navigator: {} })))
+})
