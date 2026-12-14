@@ -138,3 +138,63 @@ test('004 skips the invoice link, without failing, when payments.id is not uniqu
   await recordCoursePurchase(db)
   await db.close()
 })
+
+// ── 005: contacts table for the contact form ─────────────────────────────
+const sql005 = readFileSync(new URL('../supabase/migrations/005_ensure_contacts_table.sql', import.meta.url), 'utf8')
+
+/** The insert /api/contact makes, then what it stored. */
+async function submitContactForm(db: PGlite) {
+  await db.query(`insert into contacts (name, email, budget, message) values ($1, $2, $3, $4)`,
+    ['Asha Patel', 'asha@example.com', 'Not sure yet', '[Service: Starter Website]\nNeed a site'])
+  const r = await db.query<{ status: string; has_id: boolean; has_created: boolean }>(
+    `select status, id is not null as has_id, created_at is not null as has_created from contacts where email = 'asha@example.com'`)
+  assert.deepEqual(r.rows[0], { status: 'new', has_id: true, has_created: true })
+}
+
+async function run005(db: PGlite) {
+  await supabaseStubs(db)
+  await db.exec(`begin; ${sql005} commit;`)
+  await db.exec(`begin; ${sql005} commit;`) // idempotent
+}
+
+test('005 creates contacts when the table is missing', async () => {
+  const db = new PGlite()
+  await run005(db)
+  await submitContactForm(db)
+  await db.close()
+})
+
+test('005 adds a missing budget column and keeps existing leads', async () => {
+  const db = new PGlite()
+  await db.exec(`create table contacts (id uuid primary key default gen_random_uuid(), name text not null, email text not null,
+    message text not null, status text not null default 'new', created_at timestamptz not null default now());
+    insert into contacts (name, email, message) values ('Old', 'old@example.com', 'hello');`)
+  await run005(db)
+  await submitContactForm(db)
+  const n = await db.query<{ n: number }>(`select count(*)::int as n from contacts`)
+  assert.equal(n.rows[0].n, 2)
+  await db.close()
+})
+
+test('005 relaxes required columns the form does not fill, but not the primary key', async () => {
+  const db = new PGlite()
+  await db.exec(`create table contacts (id uuid primary key default gen_random_uuid(), name text not null, email text not null,
+    budget text, message text not null, phone text not null, subject text not null, status text not null default 'new',
+    created_at timestamptz not null default now())`)
+  await run005(db)
+  await submitContactForm(db)
+  const nn = await db.query<{ attname: string }>(`select attname from pg_attribute where attrelid = 'contacts'::regclass and attnotnull and attnum > 0 order by attname`)
+  assert.deepEqual(nn.rows.map(r => r.attname), ['created_at', 'email', 'id', 'message', 'name', 'status'])
+  await db.close()
+})
+
+test('005 adds defaults for id (uuid or text), status and created_at when missing', async () => {
+  for (const idType of ['uuid', 'text']) {
+    const db = new PGlite()
+    await db.exec(`create table contacts (id ${idType} primary key, name text not null, email text not null, budget text,
+      message text not null, status text not null, created_at timestamptz not null)`)
+    await run005(db)
+    await submitContactForm(db)
+    await db.close()
+  }
+})
