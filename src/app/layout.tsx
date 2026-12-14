@@ -22,6 +22,9 @@ import { SITE, SERVICES } from '@/lib/site'
 // Read-only tools offered to in-browser agents via WebMCP; they run on the /mcp server.
 const WEBMCP_TOOLS = AGENT_TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
 
+// Vercel sets VERCEL=1 at build time; the analytics scripts only work when hosted there.
+const ON_VERCEL = process.env.VERCEL === '1'
+
 const DEFAULT_TITLE = `${SITE.name} — Web, App & AI Development Studio`
 
 export const metadata: Metadata = {
@@ -153,9 +156,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a href="#main" className="skip-link">Skip to content</a>
           {children}
           <WebMcpTools tools={WEBMCP_TOOLS} />
-          {/* Privacy-friendly, cookie-free traffic + Core Web Vitals (enable both in the Vercel dashboard) */}
-          <Analytics />
-          <SpeedInsights />
+          {/* Privacy-friendly, cookie-free traffic + Core Web Vitals. Their scripts are served from
+              /_vercel/*, which only exists on Vercel; elsewhere (Hostinger) they 404 and log console errors. */}
+          {ON_VERCEL && <Analytics />}
+          {ON_VERCEL && <SpeedInsights />}
           <Toaster
             position="top-right"
             richColors
