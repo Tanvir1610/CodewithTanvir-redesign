@@ -21,6 +21,8 @@ export const SITE = {
   phoneHref: 'tel:+916354686821',
   udyam: 'UDYAM-GJ-03-0080097',
   region: 'Gujarat, India',
+  // Public business location for structured data. City-level only, on purpose (no street address).
+  address: { locality: 'Anand', region: 'Gujarat', country: 'IN', countryName: 'India' },
   foundingYear: '2026', // Udyam registration, 2 June 2026
   locale: 'en_IN',
   twitter: '@CodewithTanvir',

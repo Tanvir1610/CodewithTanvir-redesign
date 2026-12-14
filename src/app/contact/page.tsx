@@ -43,31 +43,48 @@ export default function ContactPage() {
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
       setForm(f => ({ ...f, [k]: e.target.value }))
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-      toast.error('Please fill in your name, email and message.')
-      return
+  /** Sends the enquiry. Resolves with a confirmation message, rejects with a user-facing error. */
+  const send = async (data: typeof EMPTY): Promise<string> => {
+    if (!data.name.trim() || !data.email.trim() || !data.message.trim()) {
+      const msg = 'Please fill in your name, email and message.'
+      toast.error(msg)
+      throw new Error(msg)
     }
     setLoading(true)
     try {
       // Sent through a validated, rate-limited server route (no direct database writes from the browser).
       const res = await fetch('/api/contact', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(data),
       })
       if (!res.ok) {
-        const data = await res.json().catch(() => null)
-        throw new Error(data?.error)
+        const body = await res.json().catch(() => null)
+        throw new Error(body?.error)
       }
       setSent(true)
       setForm(EMPTY)
-      toast.success("Message sent! We'll get back to you within 24 hours.")
+      const msg = "Message sent! We'll get back to you within 24 hours."
+      toast.success(msg)
+      return msg
     } catch (err) {
-      toast.error((err as Error)?.message || `Something went wrong. Please email us at ${SITE.email}.`)
+      const msg = (err as Error)?.message || `Something went wrong. Please email us at ${SITE.email}.`
+      toast.error(msg)
+      throw new Error(msg)
     } finally {
       setLoading(false)
     }
+  }
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    // Read what is actually in the form, not only React state: a browser agent using the
+    // declarative WebMCP tool may fill fields without firing React's change events.
+    const fields = Object.fromEntries(new FormData(e.currentTarget)) as Partial<typeof EMPTY>
+    const result = send({ ...EMPTY, ...form, ...fields })
+    // WebMCP: when an agent submitted the form, hand the outcome back to it as the tool result.
+    const native = e.nativeEvent as SubmitEvent & { agentInvoked?: boolean; respondWith?: (p: Promise<unknown>) => void }
+    if (native.agentInvoked && typeof native.respondWith === 'function') native.respondWith(result)
+    result.catch(() => {}) // already shown to the user as a toast
   }
 
   return (
@@ -152,11 +169,16 @@ export default function ContactPage() {
                   <>
                     <h2 style={{ fontSize: 22, color: 'var(--fg)', marginBottom: 6 }}>Tell us about your project</h2>
                     <p style={{ color: 'var(--fg3)', fontSize: 14, marginBottom: 24 }}>Fields marked <span style={{ color: 'var(--accent)' }}>*</span> are required.</p>
-                    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                    {/* WebMCP declarative tool: in-browser agents can fill this form for the user.
+                        No toolautosubmit, so the user still reviews it and clicks Send. */}
+                    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}
+                      toolname="send_project_enquiry"
+                      tooldescription={`Send a project enquiry to ${SITE.name}. Needs the person's name, email and a description of the project; service and budget are optional. The team replies within 24 hours.`}>
                       {/* Honeypot: hidden from people, bots fill it in and get ignored */}
                       <div aria-hidden style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
                         <label htmlFor="cf-website">Website</label>
-                        <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} />
+                        <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')}
+                          toolparamdescription="Spam trap. Always leave this empty." />
                       </div>
                       <div className="contact-name-email">
                         <div>

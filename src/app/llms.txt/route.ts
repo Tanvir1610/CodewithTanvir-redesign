@@ -34,6 +34,12 @@ Key facts:
 - [Careers](${u('/careers')}): Open internships and jobs${open.length ? ` (${open.map(j => j.title).join(', ')})` : ''}
 - [Academy: Sales & BizDev course](${u('/academy/sales-bizdev')}): Paid beginner course in sales and business development
 
+## Agent access
+
+- Markdown: send \`Accept: text/markdown\` to ${u('/')}, ${u('/services')}, ${u('/pricing')}, ${u('/contact')} or ${u('/careers')}, or open ${u('/index.md')}, ${u('/pricing.md')} etc.
+- MCP server (read-only, no auth, Streamable HTTP): ${u('/mcp')}. Server card: ${u('/.well-known/mcp/server-card.json')}
+- WebMCP: pages register read-only tools in the browser; the contact form is the \`send_project_enquiry\` tool.
+
 ## FAQ
 
 ${HOME_FAQS.map(f => `- ${f.q} ${f.a}`).join('\n')}
