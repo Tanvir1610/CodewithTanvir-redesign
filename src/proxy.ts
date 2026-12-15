@@ -1,5 +1,6 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
+import { SITE } from '@/lib/site'
 import { isMarkdownPage, markdownRoute, markdownUrl, prefersMarkdown, type MarkdownPage } from '@/lib/agent/pages'
 
 /**
@@ -79,7 +80,25 @@ function agentResponse(req: NextRequest): NextResponse {
   return res
 }
 
+const PRIMARY_HOST = new URL(SITE.url).host
+
+/**
+ * The production deployment is also reachable on its *.vercel.app address, and Google has
+ * been showing that duplicate instead of codewithtanvir.in. On production only, send any
+ * vercel.app request to the same path on the primary domain (308, permanent). Preview
+ * deployments keep working on their own URLs.
+ */
+function duplicateHostRedirect(req: NextRequest): NextResponse | null {
+  if (process.env.VERCEL_ENV !== 'production') return null
+  const host = (req.headers.get('host') || '').toLowerCase()
+  if (!host.endsWith('.vercel.app') || host === PRIMARY_HOST) return null
+  const to = new URL(req.nextUrl.pathname + req.nextUrl.search, SITE.url)
+  return NextResponse.redirect(to, 308)
+}
+
 export default function proxy(req: NextRequest, event: NextFetchEvent) {
+  const moved = duplicateHostRedirect(req)
+  if (moved) return moved
   if (needsClerk(req)) return clerk(req, event)
   return agentResponse(req)
 }

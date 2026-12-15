@@ -9,12 +9,12 @@ import { WhyChooseUs }     from '@/components/home/WhyChooseUs'
 import { Showcase }        from '@/components/home/Showcase'
 import { CTASection }      from '@/components/home/CTASection'
 import { FaqSection }      from '@/components/shared/FaqSection'
-import { Chatbot }         from '@/components/shared/Chatbot'
+import { Chatbot }         from '@/components/shared/ChatbotLazy'
 import { ClientEffects }   from '@/components/shared/ClientEffects'
 import { JsonLd, webPageLd } from '@/components/seo/JsonLd'
 import { HOME_FAQS, SITE } from '@/lib/site'
 
-const TITLE = `Web, App & AI Development Studio in India | ${SITE.name}`
+const TITLE = `Web, Mobile App & AI Development in India | ${SITE.name}`
 const DESCRIPTION =
   'Founder-led studio in India building websites, web apps, Android & iOS apps, SaaS and AI integrations for startups and businesses. Free quote in 24 hours.'
 

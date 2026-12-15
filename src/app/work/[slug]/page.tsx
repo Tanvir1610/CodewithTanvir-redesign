@@ -5,12 +5,12 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { Navbar }        from '@/components/layout/Navbar'
 import { Footer }        from '@/components/layout/Footer'
-import { Chatbot }       from '@/components/shared/Chatbot'
+import { Chatbot }       from '@/components/shared/ChatbotLazy'
 import { ClientEffects } from '@/components/shared/ClientEffects'
 import { JsonLd, breadcrumbLd, webPageLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo'
 import { SERVICES, SITE, absoluteUrl } from '@/lib/site'
-import { WORK, getWork } from '@/lib/work'
+import { SERVICE_ANCHORS, WORK, getWork } from '@/lib/work'
 
 export const dynamicParams = false
 
@@ -110,12 +110,24 @@ export default async function WorkPage({ params }: Props) {
           </section>
         )}
 
-        <section className="section" aria-labelledby="problem-title">
-          <div className="section-inner" style={{ paddingTop: 64, paddingBottom: 64, maxWidth: 960 }}>
-            <H2 id="problem-title">The problem it solves</H2>
-            <p style={{ color: 'var(--fg2)', fontSize: 17, lineHeight: 1.8, margin: '0 0 40px' }}>{w.problem}</p>
-            <H2 id="role-title">Our role</H2>
-            <p style={{ color: 'var(--fg2)', fontSize: 17, lineHeight: 1.8, margin: 0 }}>{w.role}</p>
+        <section className="section" aria-labelledby="glance-title">
+          <div className="section-inner" style={{ paddingTop: 56, paddingBottom: 56, maxWidth: 960 }}>
+            <div className="card" style={{ padding: 28 }}>
+              <h2 id="glance-title" style={{ fontSize: 22, color: 'var(--fg)', marginBottom: 18 }}>At a glance</h2>
+              <dl className="glance-list">
+                {([
+                  ['Product', w.glance.product],
+                  ['Problem', w.problem],
+                  ['Scope', w.glance.scope],
+                  ['Technology', w.stack.join(', ')],
+                  ['Outcome', w.glance.outcome],
+                  ...(w.glance.timeline ? [['Timeline', w.glance.timeline]] : []),
+                  ['Founder role', w.role],
+                ] as [string, string][]).map(([k, v]) => (
+                  <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+                ))}
+              </dl>
+            </div>
           </div>
         </section>
 
@@ -166,7 +178,7 @@ export default async function WorkPage({ params }: Props) {
             <h2 id="services-title" style={{ fontSize: 22, color: 'var(--fg)', marginBottom: 16 }}>Want something like this built for you?</h2>
             <p style={{ color: 'var(--fg2)', fontSize: 16, margin: '0 0 20px' }}>{w.name} is our own work. The same skills are available as services:</p>
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px', display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {services.map(s => <li key={s.slug}><Link href={`/services/${s.slug}`} className="chip" style={{ textDecoration: 'none', padding: '8px 14px' }}>{s.title}</Link></li>)}
+              {services.map(s => <li key={s.slug}><Link href={`/services/${s.slug}`} className="chip" style={{ textDecoration: 'none', padding: '8px 14px' }}>{SERVICE_ANCHORS[s.slug] ?? s.title}</Link></li>)}
             </ul>
             <Link href="/contact" className="btn-grad">Start a project <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
           </div>

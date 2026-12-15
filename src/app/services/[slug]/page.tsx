@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { Navbar }        from '@/components/layout/Navbar'
 import { Footer }        from '@/components/layout/Footer'
-import { Chatbot }       from '@/components/shared/Chatbot'
+import { Chatbot }       from '@/components/shared/ChatbotLazy'
 import { ClientEffects } from '@/components/shared/ClientEffects'
 import { FaqSection }    from '@/components/shared/FaqSection'
 import { JsonLd, breadcrumbLd, webPageLd } from '@/components/seo/JsonLd'
@@ -98,6 +98,24 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </div>
         </header>
+
+        {page.depth && (
+          <section className="section" aria-label={`${svc.title} in depth`}>
+            <div className="section-inner" style={{ paddingTop: 64, paddingBottom: 24, maxWidth: 860 }}>
+              {page.depth.map(sec => (
+                <div key={sec.h} style={{ marginBottom: 40 }}>
+                  <h2 style={{ fontSize: 'clamp(22px, 2.6vw, 28px)', color: 'var(--fg)', marginBottom: 14 }}>{sec.h}</h2>
+                  {sec.p?.map(x => <p key={x} style={{ color: 'var(--fg2)', fontSize: 17, lineHeight: 1.8, margin: '0 0 14px' }}>{x}</p>)}
+                  {sec.items && (
+                    <ul style={{ listStyle: 'none', padding: 0, margin: '4px 0 0', display: 'grid', gap: 10 }}>
+                      {sec.items.map(x => <li key={x} style={{ display: 'flex', gap: 12, color: 'var(--fg)', fontSize: 16, lineHeight: 1.6 }}><Tick />{x}</li>)}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="section" aria-labelledby="included-title">
           <div className="section-inner" style={{ paddingTop: 64, paddingBottom: 64 }}>

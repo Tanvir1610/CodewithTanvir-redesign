@@ -36,16 +36,21 @@ export function HeroSection() {
         </div>
 
         <h1 id="hero-title" className="hero-headline rise rise-1" style={{ marginBottom: 28 }}>
-          <span style={{ display: 'block', color: 'var(--fg)' }}>Web, App &amp; AI</span>
-          <span className="gradient-text" style={{ display: 'block', paddingBottom: '0.04em' }}>Development</span>
-          <span style={{ display: 'block', color: 'var(--fg)' }}>Studio</span>
+          {/* The {' '} between lines keeps the words apart in the page text that crawlers read. */}
+          <span style={{ display: 'block', color: 'var(--fg)' }}>Web, Mobile App</span>{' '}
+          <span className="gradient-text" style={{ display: 'block', paddingBottom: '0.04em' }}>&amp; AI Development</span>{' '}
+          <span style={{ display: 'block', color: 'var(--fg)' }}>Studio in India</span>
         </h1>
 
         {/* Answer-first summary: what we are, what we do, for whom (helps AI answer engines + users) */}
         <p className="lead rise rise-2" style={{ margin: '0 auto 36px', maxWidth: 640 }}>
-          CodewithTanvir is a founder-led software studio. We design and build{' '}
-          <strong style={{ color: 'var(--fg)', fontWeight: 600 }}>web apps, mobile apps, SaaS platforms and AI features</strong>{' '}
-          for startups and growing businesses — from idea to launch.
+          CodewithTanvir is a founder-led software studio. We do{' '}
+          <Link href="/services/full-stack-development" className="hero-link">web application development</Link>,{' '}
+          <Link href="/services/mobile-app-development" className="hero-link">mobile app development</Link> for Android and iOS,{' '}
+          <Link href="/services/saas-development" className="hero-link">SaaS development</Link> and{' '}
+          <Link href="/services/ai-integration" className="hero-link">AI integration services</Link>{' '}
+          for startups and growing businesses, from idea to launch. See how we built{' '}
+          <Link href="/work/errorless" className="hero-link">Errorless, our AI code debugging tool</Link>.
         </p>
 
         <div className="cta-row rise rise-3" style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 64 }}>

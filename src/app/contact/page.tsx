@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Navbar }        from '@/components/layout/Navbar'
 import { Footer }        from '@/components/layout/Footer'
-import { Chatbot }       from '@/components/shared/Chatbot'
+import { Chatbot }       from '@/components/shared/ChatbotLazy'
 import { ClientEffects } from '@/components/shared/ClientEffects'
 import { toast }         from 'sonner'
 import { SITE, SERVICES, PACKAGES, FOUNDING_SPOTS_LEFT, formatInr } from '@/lib/site'
