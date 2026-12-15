@@ -30,6 +30,18 @@ export type WorkItem = {
   screenshots: WorkScreenshot[]
   /** Service slugs this work demonstrates. */
   services: string[]
+  /** The "at a glance" case-study block. Leave timeline out unless the dates are known. */
+  glance: { product: string; scope: string; outcome: string; timeline?: string }
+}
+
+/** Descriptive link text for each service, used where work pages link to services. */
+export const SERVICE_ANCHORS: Record<string, string> = {
+  'full-stack-development': 'full-stack web development',
+  'mobile-app-development': 'mobile app development',
+  'ui-ux-design': 'UI/UX design',
+  'backend-api-development': 'backend and API development',
+  'ai-integration': 'AI integration services',
+  'saas-development': 'SaaS development',
 }
 
 export const WORK: WorkItem[] = [
@@ -62,6 +74,11 @@ export const WORK: WorkItem[] = [
     links: [{ label: 'Try Errorless', href: 'https://errorless.vercel.app/devmode' }],
     screenshots: [],
     services: ['ai-integration', 'full-stack-development', 'saas-development'],
+    glance: {
+      product: 'Errorless, our own product (not client work)',
+      scope: 'Product design, the web app, server API routes, AI integration, sign-in and a native Android version',
+      outcome: 'In early access on the web with five AI features: Debug, Generate, Analyze, Optimize and IDE chat',
+    },
   },
   {
     slug: 'codewithtanvir-platform',
@@ -90,6 +107,11 @@ export const WORK: WorkItem[] = [
     links: [{ label: 'Contact form', href: '/contact' }, { label: 'Careers', href: '/careers' }],
     screenshots: [],
     services: ['full-stack-development', 'backend-api-development', 'saas-development'],
+    glance: {
+      product: 'The CodewithTanvir website and platform, our own (not client work)',
+      scope: 'Design, marketing pages, client dashboard, payments, recruitment system, lead alerts, SEO and deployment',
+      outcome: 'Live at codewithtanvir.in, handling the studio’s enquiries, client dashboard, payments and job applications',
+    },
   },
 ]
 
