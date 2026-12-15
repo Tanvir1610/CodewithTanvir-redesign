@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 
 // Only real, verifiable milestones.
 const timeline = [
-  { year: 'Jun 2026', title: 'Registered as a business', desc: `${SITE.name} registered as a micro enterprise (Udyam) providing software, web design and related services.` },
+  { year: 'Jun 2026', title: 'Registered as a business', desc: `${SITE.name} registered on 2 June 2026 as a micro enterprise under Udyam (registration number ${SITE.udyam}), providing software, web design and related services, based in ${SITE.address.locality}, ${SITE.address.region}.` },
   { year: '2026', title: 'Platform launched', desc: 'Launched this website with a client dashboard, online payments and a recruitment system — built in-house.' },
   { year: 'Next', title: 'Errorless launch', desc: 'Public launch of Errorless, our own software product.' },
 ]

@@ -57,7 +57,7 @@ export function Showcase() {
             <Rocket size={20} aria-hidden style={{ color: 'var(--accent)', flexShrink: 0 }} />
             Your project could be our first featured case study.
           </p>
-          <Link href="/contact" className="btn-solid btn-sm">Talk to us <ArrowUpRight size={16} aria-hidden /></Link>
+          <Link href="/contact" className="btn-solid btn-sm">Book a free discovery call <ArrowUpRight size={16} aria-hidden /></Link>
         </div>
       </div>
     </section>

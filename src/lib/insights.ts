@@ -154,6 +154,147 @@ export const INSIGHTS: Insight[] = [
     ],
     service: { slug: 'ai-integration', anchor: 'AI integration for customer support' },
   },
+  {
+    slug: 'react-native-app-cost-india',
+    seoTitle: 'React Native App Development Cost in India | CodewithTanvir',
+    description:
+      'What a React Native app costs to build in India, what drives the price, the running costs after launch and how to keep the first version affordable.',
+    h1: 'How much does a React Native app cost in India?',
+    published: '2026-12-15',
+    updated: '2026-12-15',
+    answer:
+      `The price depends on the number of screens, the features behind them, the backend the app needs and whether you launch on Android, iOS or both. As a concrete reference, our standard price for an Android App MVP, a React Native app with its backend, admin panel and Play Store release support, is ${std('android-app-mvp')}. An iOS release is quoted separately, and store fees are paid to Google and Apple directly.`,
+    sections: [
+      { h: 'What drives the cost', items: [
+        'Screens and flows: each screen has to be designed, built and tested on different phone sizes.',
+        'Accounts: sign-up, login, profiles and roles add work on the app and the backend.',
+        'Payments and subscriptions, if users pay inside the app.',
+        'Offline use: storing data on the phone and syncing it later is real extra work.',
+        'Push notifications, maps, camera, location and other phone features.',
+        'The backend and admin panel your team uses to manage users, content and orders.',
+        'Design: a custom design costs more than adapting a ready-made one.',
+      ] },
+      { h: 'Why React Native can cost less', p: [
+        'React Native lets one TypeScript codebase run on both Android and iOS. Compared with building two separate native apps, that usually means less code to write, test and maintain, and one team instead of two. For most business apps, such as booking, ordering, member areas and field tools, it feels native to users.',
+        'Apps that lean heavily on advanced phone hardware or graphics can still be better off native, and a good developer will tell you if yours is one of them.'] },
+      { h: 'Costs after launch', items: [
+        'Store accounts: Google Play charges a one-time registration fee and Apple charges a yearly developer programme fee.',
+        'Backend hosting and database, which grow with your users.',
+        'Updates for new Android and iOS versions and for store policy changes.',
+        'Bug fixes and new features once real users start giving feedback.',
+      ] },
+      { h: 'How to keep the first version affordable', p: [
+        'Start with the smallest app that does one job well for your users, and launch it on the platform most of them use. In India most smartphone users are on Android, so many businesses launch an Android app first and add iOS once the app has proved itself.',
+        'Design before you build. A clickable prototype of the main screens, made in Figma during [UI/UX design](/services/ui-ux-design), shows what is really needed before any development money is spent.',
+        'For the full scope of what we build, see our [mobile app development](/services/mobile-app-development) service, compare packages on the [pricing page](/pricing), or [send us your app idea](/contact?service=mobile-app-development) for a fixed quote.'] },
+    ],
+    service: { slug: 'mobile-app-development', anchor: 'mobile app development' },
+  },
+  {
+    slug: 'ai-chatbot-cost-india',
+    seoTitle: 'AI Chatbot Development Cost in India | CodewithTanvir',
+    description:
+      'What an AI chatbot for a business website costs in India: the three kinds of chatbot, the build and usage costs, and what pushes the price up.',
+    h1: 'How much does an AI chatbot cost in India?',
+    published: '2026-12-15',
+    updated: '2026-12-15',
+    answer:
+      `An AI chatbot has two costs: building it once, and the AI usage fees every time it answers. As a reference, the standard price of our AI Website Assistant, trained on your services and FAQs and added to your existing website with leads sent to your email, is ${std('ai-website-assistant')}. Usage fees depend on how many conversations it handles and which AI model it uses, and on our projects they are billed at cost.`,
+    sections: [
+      { h: 'Three kinds of chatbot, three price levels', items: [
+        'Answer-bank assistant (no AI model): it only returns answers you have written and approved. It cannot make things up and has no usage fees, but it cannot answer questions you did not prepare for. The assistant on our own website works this way.',
+        'AI assistant on your own content: an AI model answers in natural language using your services, FAQs and documents. It handles far more questions, and needs testing and limits so it stays accurate.',
+        'AI agent that takes actions: it also books appointments, creates CRM entries or checks order status in your systems. Each connection adds build and testing work.',
+      ] },
+      { h: 'What pushes the price up', items: [
+        'Content preparation: collecting, cleaning and structuring the information the chatbot answers from.',
+        'Channels: a website chat is the simplest. WhatsApp needs the WhatsApp Business Platform, which has its own setup and per-message charges from Meta.',
+        'Languages: answering well in Hindi, Gujarati or other languages needs testing in each language.',
+        'Integrations with your CRM, booking system, sheets or order database.',
+        'Testing and guardrails: checking answers against real questions and setting what the bot must not answer.',
+        'Handover to a person, with the conversation history passed along.',
+      ] },
+      { h: 'Keeping usage costs under control', p: [
+        'AI providers charge for the text that goes in and out of each request, so cost grows with traffic and with how much context each answer needs. Choose the smallest model that answers your questions well, send only the content each question needs, and set monthly limits and alerts. Review the costs after the first month of real use and adjust.'] },
+      { h: 'Where to start', p: [
+        'Collect the 30 to 50 questions customers ask most often, with the answers you give today. That list shows which kind of chatbot you need and becomes the test it must pass before launch.',
+        'See what we build under [AI integration services](/services/ai-integration), read about [AI use cases, costs and risks for Indian businesses](/insights/ai-integration-for-indian-businesses), or [ask us for a quote](/contact?service=ai-integration).'] },
+    ],
+    service: { slug: 'ai-integration', anchor: 'AI integration services' },
+  },
+  {
+    slug: 'saas-mvp-development-india',
+    seoTitle: 'SaaS MVP Development in India: Scope & Cost | CodewithTanvir',
+    description:
+      'What to put in a SaaS MVP, what to leave out, how billing works for Indian customers, and what an MVP costs and takes, from a studio that builds them.',
+    h1: 'SaaS MVP development in India: scope, cost and timeline',
+    published: '2026-12-15',
+    updated: '2026-12-15',
+    answer:
+      `A SaaS MVP is the smallest version of your product that real customers can sign up for, use and pay for. It needs sign-up and login, the one core feature people will pay for, billing and a basic admin view, and little else. Our standard price for a Web App MVP is ${std('web-app-mvp')}, with the scope fixed after a free discovery call, and it typically takes ${pkg('web-app-mvp').timeline}.`,
+    sections: [
+      { h: 'What belongs in the MVP', items: [
+        'Sign-up, login and roles, so each user sees only their own data.',
+        'The core feature: the one job your customers will pay you to do.',
+        'Billing: subscriptions or one-time payments.',
+        'A basic admin view for you to see users and payments.',
+        'Onboarding and transactional emails: welcome, password reset, receipts.',
+      ] },
+      { h: 'What can wait', items: [
+        'Advanced analytics and reports.',
+        'Integrations with other tools, unless the product depends on one.',
+        'A mobile app, if the web app works on phones.',
+        'Extra languages, themes and settings.',
+      ] },
+      { h: 'Billing for Indian and international customers', p: [
+        'For customers in India, Razorpay supports cards, UPI and subscriptions in rupees. For international customers, Stripe is the usual choice. Decide early which you need, because pricing plans, invoices and taxes are shaped around it, and check your GST and invoicing obligations with your accountant before you start charging.'] },
+      { h: 'How the build usually runs', p: [
+        'After the discovery call, the core screens are designed and approved first, often as a clickable prototype made during [UI/UX design](/services/ui-ux-design). Then the product is built with a working demo every week: accounts and data structure first, then the core feature, then billing and emails, then launch.',
+        'Underneath, the [backend and API development](/services/backend-api-development) decides how well the product scales, so the data model is planned for many customers from the start, with each customer’s data kept separate.',
+        'Our own platform uses the same building blocks: a signed-in dashboard, Razorpay payments and role-based access. [See how we built the CodewithTanvir platform](/work/codewithtanvir-platform), read about our [SaaS development](/services/saas-development) service, or [tell us about your product](/contact?service=saas-development).'] },
+    ],
+    service: { slug: 'saas-development', anchor: 'SaaS development' },
+  },
+  {
+    slug: 'choose-software-development-company-india',
+    seoTitle: 'How to Choose a Software Development Company in India',
+    description:
+      'A practical checklist for choosing a software or web development company in India: what to ask, what to get in writing and the red flags to avoid.',
+    h1: 'How to choose a software development company in India',
+    published: '2026-12-15',
+    updated: '2026-12-15',
+    answer:
+      'Choose the company that shows you real work, gives you a written scope and a fixed price, tells you exactly who will build your project, gives you ownership of the code, and shows progress regularly. Avoid anyone who will not put the scope in writing, wants the full payment in advance or guarantees results such as rankings or sales.',
+    sections: [
+      { h: 'What to check before you sign', items: [
+        'Real work you can see. A new studio may only have its own products to show; that is fine if it says so instead of borrowing logos.',
+        'A written scope: the pages, features and deliverables, and what is not included.',
+        'A fixed price, or a clear rate with an estimate, and how extra work is quoted.',
+        'Who does the work: the person you speak to, an in-house team or subcontractors.',
+        'Ownership: the contract should say you own the code and the design once you have paid.',
+        'Payment in milestones tied to visible progress, not everything up front.',
+        'How often you will see progress, and how quickly they reply.',
+        'What happens after launch: the support window and the cost of maintenance.',
+      ] },
+      { h: 'Questions to ask in the first call', items: [
+        'Which parts of my project would you build first, and why?',
+        'What technology would you use, and how easy is it to hire for later?',
+        'What do you need from me, and by when?',
+        'What usually goes wrong on projects like mine, and how do you prevent it?',
+      ] },
+      { h: 'Red flags', items: [
+        'No written scope, or a scope that says only “website” or “app”.',
+        'Full payment in advance.',
+        'Guaranteed Google rankings, sales or leads. No one can promise those.',
+        'Vague answers about who owns the code or the accounts.',
+        'No work they can show at all, and no honest explanation why.',
+      ] },
+      { h: 'How we answer these questions', p: [
+        'We are a new, founder-led studio, so you work directly with the founder who writes your code. Our [selected work](/work) is our own products, clearly labelled as such. Every project has a written scope and a fixed price, payment is in milestones, you see a demo every week, and you own the code. Our prices are public on the [pricing page](/pricing).',
+        'To see how we approach a project, read about our [full-stack web development](/services/full-stack-development), or [book a free discovery call](/contact).'] },
+    ],
+    service: { slug: 'full-stack-development', anchor: 'full-stack web development' },
+  },
 ]
 
 export const getInsight = (slug: string) => INSIGHTS.find(i => i.slug === slug)

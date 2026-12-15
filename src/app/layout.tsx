@@ -106,6 +106,7 @@ const siteLd = {
       },
       foundingDate: SITE.foundingYear,
       founder: { '@id': `${SITE.url}/#founder` },
+      identifier: { '@type': 'PropertyValue', propertyID: 'Udyam Registration Number', value: SITE.udyam },
       areaServed: 'Worldwide',
       priceRange: '$$',
       knowsAbout: ['Web development', 'Mobile app development', 'UI/UX design', 'SaaS', 'Artificial intelligence', 'Next.js', 'React Native', 'TypeScript', 'Supabase'],
