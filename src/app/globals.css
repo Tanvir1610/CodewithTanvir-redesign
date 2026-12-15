@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+/* Size-matched fallbacks: until the web fonts arrive, text is drawn in a local font scaled to
+   the same width and line metrics, so the swap does not move the page (this was the cause of
+   the homepage's 0.5 layout-shift score). Numbers measured from the fontsource files against Arial. */
+@font-face {
+  font-family: 'Bebas Neue Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 59.6%; ascent-override: 151%; descent-override: 50.3%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback'; font-weight: 100 549;
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 109.3%; ascent-override: 90%; descent-override: 26.7%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback'; font-weight: 550 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Liberation Sans Bold');
+  size-adjust: 101.6%; ascent-override: 96.9%; descent-override: 28.7%; line-gap-override: 0%;
+}
+
 /* =========================================================
    CodewithTanvir Design System v2
    - Dark-first editorial look, now with higher contrast (WCAG AA),
@@ -22,9 +41,9 @@
   --color-blue-brand:   #5b84ff;
   --color-cyan-brand:   #22d3ee;
 
-  --font-sans:    'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-heading: 'Space Grotesk', system-ui, sans-serif;
-  --font-display: 'Bebas Neue', 'Space Grotesk', sans-serif;
+  --font-sans:    'Space Grotesk', 'Space Grotesk Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
+  --font-display: 'Bebas Neue', 'Bebas Neue Fallback', 'Space Grotesk', sans-serif;
   --font-mono:    'Space Mono', ui-monospace, monospace;
 
   --animate-marquee:   marquee 36s linear infinite;

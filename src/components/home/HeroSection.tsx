@@ -36,9 +36,9 @@ export function HeroSection() {
         </div>
 
         <h1 id="hero-title" className="hero-headline rise rise-1" style={{ marginBottom: 28 }}>
-          <span style={{ display: 'block', color: 'var(--fg)' }}>We Build</span>
-          <span className="gradient-text" style={{ display: 'block', paddingBottom: '0.04em' }}>Future-Ready</span>
-          <span style={{ display: 'block', color: 'var(--fg)' }}>Digital Products</span>
+          <span style={{ display: 'block', color: 'var(--fg)' }}>Web, App &amp; AI</span>
+          <span className="gradient-text" style={{ display: 'block', paddingBottom: '0.04em' }}>Development</span>
+          <span style={{ display: 'block', color: 'var(--fg)' }}>Studio</span>
         </h1>
 
         {/* Answer-first summary: what we are, what we do, for whom (helps AI answer engines + users) */}
