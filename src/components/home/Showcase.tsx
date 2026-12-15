@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight, Rocket } from 'lucide-react'
 import { SHOWCASE } from '@/lib/site'
+import { WORK } from '@/lib/work'
 
 /**
  * Proof section built only from work that exists. Client testimonials and case studies
@@ -20,6 +21,7 @@ export function Showcase() {
         <ul style={{ listStyle: 'none', padding: 0, margin: '40px 0 0', display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))' }}>
           {SHOWCASE.map((p, i) => {
             const external = p.url.startsWith('http')
+            const work = WORK.find(w => w.name === p.name)
             return (
               <li key={p.name} className={`card card-hover fade-up delay-${(i % 2) + 1}`} style={{ padding: 28, display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', marginBottom: 16, flexWrap: 'wrap' }}>
@@ -33,11 +35,18 @@ export function Showcase() {
                     {p.tech.map(t => <span key={t} className="chip">{t}</span>)}
                   </div>
                 )}
+                <div style={{ marginTop: 'auto', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                {work && (
+                  <Link href={`/work/${work.slug}`} className={external && p.cta ? 'btn-ghost btn-sm' : 'btn-solid btn-sm'}>
+                    How we built it <ArrowUpRight size={16} aria-hidden />
+                  </Link>
+                )}
                 {external ? (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.cta || 'Preview'} ${p.name} (opens in a new tab)`} className={p.cta ? 'btn-solid btn-sm' : 'btn-ghost btn-sm'} style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.cta || 'Preview'} ${p.name} (opens in a new tab)`} className={p.cta ? 'btn-solid btn-sm' : 'btn-ghost btn-sm'}>
                     {p.cta || `Preview ${p.name}`} <ArrowUpRight size={16} aria-hidden />
                   </a>
                 ) : null}
+                </div>
               </li>
             )
           })}

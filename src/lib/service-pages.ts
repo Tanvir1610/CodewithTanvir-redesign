@@ -1,7 +1,7 @@
 /**
  * Search-focused content for each service's own page (/services/[slug]).
  * Each page targets ONE search intent. Facts here must stay true: prices and timelines
- * come from PACKAGES / HOME_FAQS, and "built by us" examples come from SHOWCASE.
+ * come from PACKAGES / HOME_FAQS, and "built by us" examples come from WORK (src/lib/work.ts).
  * Never add client names, results or counts here unless they are real and approved.
  */
 
@@ -16,8 +16,6 @@ export type ServicePage = {
   whoFor: string[]
   /** Slugs from PACKAGES that fit this service. */
   packages: string[]
-  /** Names from SHOWCASE that show this kind of work (our own products, labelled as such). */
-  builtByUs: string[]
   faqs: { q: string; a: string }[]
 }
 
@@ -35,7 +33,6 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       'Teams that need an internal tool, dashboard or admin panel',
     ],
     packages: ['starter-website', 'business-website', 'web-app-mvp', 'website-care'],
-    builtByUs: ['CodewithTanvir platform'],
     faqs: [
       { q: 'How long does a website or web app take?', a: 'A marketing website typically takes 2–4 weeks and an MVP web app 6–12 weeks. You get an exact timeline after a free discovery call.' },
       { q: 'Which technology do you use for web development?', a: 'Next.js and React with TypeScript on the frontend, Node.js or Python on the backend, and PostgreSQL through Supabase for the database, deployed on Vercel.' },
@@ -55,7 +52,6 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       'Products that already have a website and now need an app',
     ],
     packages: ['android-app-mvp', 'ui-ux-design'],
-    builtByUs: [],
     faqs: [
       { q: 'How long does it take to build a mobile app?', a: 'An MVP mobile app usually takes 6–10 weeks. The exact timeline is agreed after a free discovery call.' },
       { q: 'Does the Android App MVP include iOS?', a: 'The Android App MVP package covers the Android app and Play Store release support. Because it is built in React Native, an iOS version can be added; that release is quoted separately.' },
@@ -75,7 +71,6 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       'Developers who need production-ready screens to build from',
     ],
     packages: ['ui-ux-design'],
-    builtByUs: [],
     faqs: [
       { q: 'How is UI/UX design priced?', a: 'Design is priced per screen and includes Figma screens, a clickable prototype and developer handoff, with two rounds of revisions per screen. See the pricing page for the current rate.' },
       { q: 'Can you also build the design?', a: 'Yes. The same team can develop the design as a website, web app or mobile app, or hand the Figma files to your own developers.' },
@@ -95,7 +90,6 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       'Teams that need an existing backend made faster or more secure',
     ],
     packages: ['web-app-mvp'],
-    builtByUs: ['CodewithTanvir platform'],
     faqs: [
       { q: 'Which backend technologies do you use?', a: 'Node.js and Python (FastAPI), with PostgreSQL through Supabase, Docker and AWS where needed.' },
       { q: 'Do you document the API?', a: 'Yes. API documentation is part of the work, so your team or other developers can use and extend it.' },
@@ -115,7 +109,6 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       'Products that want an AI feature their users will actually use',
     ],
     packages: ['ai-website-assistant'],
-    builtByUs: ['Errorless'],
     faqs: [
       { q: 'What does an AI integration project include?', a: 'Scoping the use case, connecting a model such as OpenAI or the Claude API to your data, building the feature or workflow, and testing its answers with guardrails before launch.' },
       { q: 'Who pays for AI usage?', a: 'AI model usage fees are billed at cost, separately from the project price, so you only pay for what your assistant actually uses.' },
@@ -135,7 +128,6 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       'Teams that need billing, roles and dashboards added to an app',
     ],
     packages: ['web-app-mvp', 'ui-ux-design'],
-    builtByUs: ['CodewithTanvir platform'],
     faqs: [
       { q: 'How long does a SaaS product take to build?', a: 'An MVP usually takes 6–12 weeks and a full SaaS product 3–6 months. The exact timeline is agreed after a free discovery call.' },
       { q: 'Which payment providers do you integrate?', a: 'Stripe for international billing and Razorpay for payments in India, including subscriptions.' },

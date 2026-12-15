@@ -160,7 +160,7 @@ export const SHOWCASE = [
     desc: "Paste the code that's failing. Errorless pinpoints the line, explains the root cause in plain language, and hands you the fix, so you spend your time shipping instead of searching.",
     url: 'https://errorless.vercel.app/devmode',
     cta: 'Start Debug',
-    tech: [] as string[], // fill in Errorless's real stack
+    tech: ['Next.js', 'TypeScript', 'Clerk', 'Gemini API', 'Kotlin'],
   },
   {
     name: 'CodewithTanvir platform',
@@ -177,6 +177,7 @@ export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
+  { href: '/work', label: 'Work' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/academy/sales-bizdev', label: 'Academy' },
   { href: '/careers', label: 'Careers' },
