@@ -32,6 +32,8 @@ const nextConfig = {
     return [
       { source: '/home', destination: '/', permanent: true },
       { source: '/service', destination: '/services', permanent: true },
+      { source: '/blog', destination: '/insights', permanent: true },
+      { source: '/blog/:slug*', destination: '/insights', permanent: true },
       // Search Console has this URL on file; it was never a page. Send it to the real one.
       { source: '/services/web-development', destination: '/services/full-stack-development', permanent: true },
       { source: '/career', destination: '/academy/sales-bizdev', permanent: true },

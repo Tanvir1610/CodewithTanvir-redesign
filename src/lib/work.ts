@@ -87,7 +87,7 @@ export const WORK: WorkItem[] = [
     status: 'Live',
     seoTitle: 'Next.js Platform with Client Dashboard | CodewithTanvir',
     metaDescription:
-      'The website you are on: a Next.js 16 site with a client dashboard, Razorpay payments, a recruitment system and instant lead alerts, built in-house.',
+      'Our own website and platform: a Next.js 16 site with a client dashboard, Razorpay payments, a recruitment system and instant lead alerts, built in-house.',
     h1: 'The CodewithTanvir platform: website, client dashboard and recruitment system',
     summary:
       'The site you are on is more than a brochure. Behind the marketing pages is a signed-in client dashboard, online payments, a full recruitment system and a lead pipeline, all built in-house with the same stack we use for client projects.',

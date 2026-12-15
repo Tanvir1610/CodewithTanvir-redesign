@@ -1,5 +1,8 @@
 import { SITE, SERVICES, HOME_FAQS, PROCESS, SHOWCASE, PACKAGES, FOUNDING_SPOTS_LEFT, formatInr } from '@/lib/site'
 import { JOBS, isOpen } from '@/lib/jobs'
+import { SERVICE_PAGES } from '@/lib/service-pages'
+import { WORK } from '@/lib/work'
+import { INSIGHTS } from '@/lib/insights'
 
 /**
  * /llms.txt — a plain-text summary for AI assistants and answer engines.
@@ -28,6 +31,11 @@ Key facts:
 
 - [Home](${u('/')}): Overview, services, process and FAQs
 - [Services](${u('/services')}): Each service, what is included and the tech stack
+${SERVICES.filter(sv => SERVICE_PAGES[sv.slug]).map(sv => `- [${sv.title}](${u(`/services/${sv.slug}`)}): ${SERVICE_PAGES[sv.slug].metaDescription}`).join('\n')}
+- [Selected work](${u('/work')}): Products the studio built itself, labelled as its own work
+${WORK.map(w => `- [${w.name}](${u(`/work/${w.slug}`)}): ${w.label}, ${w.status.toLowerCase()}. ${w.metaDescription}`).join('\n')}
+- [Insights](${u('/insights')}): Guides for business owners
+${INSIGHTS.map(a => `- [${a.h1}](${u(`/insights/${a.slug}`)}): ${a.description}`).join('\n')}
 - [Pricing](${u('/pricing')}): Fixed-price packages in INR with scope, timeline and payment terms
 - [About](${u('/about')}): Who runs the studio and how it works
 - [Contact](${u('/contact')}): Project enquiry form

@@ -12,6 +12,7 @@ import { pageMetadata } from '@/lib/seo'
 import { FOUNDING_SPOTS_LEFT, PACKAGES, PROCESS, SERVICES, SITE, absoluteUrl, formatInr } from '@/lib/site'
 import { SERVICE_PAGES } from '@/lib/service-pages'
 import { workForService } from '@/lib/work'
+import { insightsForService } from '@/lib/insights'
 
 export const dynamicParams = false
 
@@ -50,6 +51,7 @@ export default async function ServicePage({ params }: Props) {
   const path = `/services/${slug}`
   const packages = page.packages.map(p => PACKAGES.find(x => x.slug === p)).filter(p => p !== undefined)
   const built = workForService(slug)
+  const reading = insightsForService(slug)
   const others = SERVICES.filter(s => s.slug !== slug && SERVICE_PAGES[s.slug])
   const founding = FOUNDING_SPOTS_LEFT > 0
 
@@ -197,6 +199,17 @@ export default async function ServicePage({ params }: Props) {
                   </div>
                 ))}
               </div>
+            </div>
+          </section>
+        )}
+
+        {reading.length > 0 && (
+          <section className="section" aria-labelledby="reading-title">
+            <div className="section-inner" style={{ paddingTop: 48, paddingBottom: 48, maxWidth: 860 }}>
+              <h2 id="reading-title" style={{ fontSize: 22, color: 'var(--fg)', marginBottom: 16 }}>Related reading</h2>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12 }}>
+                {reading.map(r => <li key={r.slug}><Link href={`/insights/${r.slug}`} className="hero-link" style={{ fontSize: 17 }}>{r.h1}</Link></li>)}
+              </ul>
             </div>
           </section>
         )}

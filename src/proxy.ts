@@ -69,7 +69,11 @@ function agentResponse(req: NextRequest): NextResponse {
 
   // Content negotiation: same URL, Markdown for agents that ask for it.
   if (prefersMarkdown(req.headers.get('accept'))) {
-    const res = NextResponse.rewrite(new URL(markdownRoute(page), req.url))
+    // Tell the route this Markdown is answering an HTML URL, so it is not cached publicly:
+    // a cache that ignores Vary could otherwise hand this noindex response to Googlebot.
+    const headers = new Headers(req.headers)
+    headers.set('x-cwt-negotiated', '1')
+    const res = NextResponse.rewrite(new URL(markdownRoute(page), req.url), { request: { headers } })
     res.headers.set('Vary', 'Accept')
     return res
   }
