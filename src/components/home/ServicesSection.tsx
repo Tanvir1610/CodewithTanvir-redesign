@@ -33,7 +33,7 @@ export function ServicesSection() {
             const Icon = ICONS[svc.slug] ?? Layers
             return (
               <li key={svc.slug} className={`fade-up delay-${(i % 3) + 1}`} style={{ display: 'flex' }}>
-                <Link href={`/services#${svc.slug}`} className="service-card-item" style={{ width: '100%' }}>
+                <Link href={`/services/${svc.slug}`} className="service-card-item" style={{ width: '100%' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <span className="svc-icon"><Icon size={20} aria-hidden /></span>
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--fg3)' }}>{svc.num}</span>

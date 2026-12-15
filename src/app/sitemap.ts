@@ -1,19 +1,20 @@
 import type { MetadataRoute } from 'next'
-import { SITE } from '@/lib/site'
+import { SITE, SERVICES } from '@/lib/site'
 import { publishedJobs } from '@/lib/jobs'
+import { SERVICE_PAGES } from '@/lib/service-pages'
 
 const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/',         priority: 1.0, changeFrequency: 'weekly'  },
   { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
+  ...SERVICES.filter(s => SERVICE_PAGES[s.slug]).map(s => ({ path: `/services/${s.slug}`, priority: 0.9, changeFrequency: 'monthly' as const })),
   { path: '/pricing',  priority: 0.9, changeFrequency: 'monthly' },
   { path: '/about',    priority: 0.8, changeFrequency: 'monthly' },
   { path: '/contact',  priority: 0.8, changeFrequency: 'yearly'  },
   { path: '/careers',  priority: 0.8, changeFrequency: 'weekly'  },
   ...publishedJobs().map(j => ({ path: `/careers/${j.slug}`, priority: 0.8, changeFrequency: 'weekly' as const })),
   { path: '/academy/sales-bizdev', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/privacy',  priority: 0.3, changeFrequency: 'yearly'  },
-  { path: '/refund-policy', priority: 0.3, changeFrequency: 'yearly' },
-  { path: '/terms',    priority: 0.3, changeFrequency: 'yearly'  },
+  // Legal pages stay public and linked from the footer, but are left out of the sitemap:
+  // they are not pages anyone should land on from search.
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

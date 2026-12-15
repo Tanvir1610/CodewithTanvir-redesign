@@ -25,11 +25,11 @@ const servicesLd = {
     position: i + 1,
     item: {
       '@type': 'Service',
-      '@id': `${absoluteUrl('/services')}#${s.slug}`,
+      '@id': `${absoluteUrl(`/services/${s.slug}`)}#service`,
       name: s.title,
       description: s.desc,
       serviceType: s.title,
-      url: `${absoluteUrl('/services')}#${s.slug}`,
+      url: absoluteUrl(`/services/${s.slug}`),
       provider: { '@id': `${SITE.url}/#org` },
       areaServed: 'Worldwide',
     },
@@ -87,9 +87,12 @@ export default function ServicesPage() {
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 28 }}>
                     {svc.tech.map(t => <span key={t} className="chip">{t}</span>)}
                   </div>
-                  <Link href={`/contact?service=${svc.slug}`} className="btn-ghost btn-sm">
-                    Get a quote <ArrowRight size={16} className="btn-arrow" aria-hidden />
-                  </Link>
+                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    <Link href={`/services/${svc.slug}`} className="btn-solid btn-sm">
+                      More about {svc.title} <ArrowRight size={16} className="btn-arrow" aria-hidden />
+                    </Link>
+                    <Link href={`/contact?service=${svc.slug}`} className="btn-ghost btn-sm">Get a quote</Link>
+                  </div>
                 </div>
 
                 <div className="card fade-up delay-1" style={{ padding: 8 }}>

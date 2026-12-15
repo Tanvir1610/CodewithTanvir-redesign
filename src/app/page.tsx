@@ -14,9 +14,9 @@ import { ClientEffects }   from '@/components/shared/ClientEffects'
 import { JsonLd, webPageLd } from '@/components/seo/JsonLd'
 import { HOME_FAQS, SITE } from '@/lib/site'
 
-const TITLE = `${SITE.name} — Web, App & AI Development Studio`
+const TITLE = `Web, App & AI Development Studio in India | ${SITE.name}`
 const DESCRIPTION =
-  'Full-stack studio building fast, scalable web apps, iOS & Android apps, SaaS products and AI integrations with Next.js, React Native and Supabase. Get a free quote in 24 hours.'
+  'Founder-led studio in India building websites, web apps, Android & iOS apps, SaaS and AI integrations for startups and businesses. Free quote in 24 hours.'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/', absoluteTitle: true })
 

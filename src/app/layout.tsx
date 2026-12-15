@@ -116,7 +116,7 @@ const siteLd = {
         name: 'Services',
         itemListElement: SERVICES.map(s => ({
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: s.title, description: s.short, url: `${SITE.url}/services#${s.slug}` },
+          itemOffered: { '@type': 'Service', name: s.title, description: s.short, url: `${SITE.url}/services/${s.slug}` },
         })),
       },
     },
