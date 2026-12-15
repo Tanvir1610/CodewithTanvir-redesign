@@ -1307,6 +1307,10 @@
           "href": "/services"
         },
         {
+          "label": "Work",
+          "href": "/work"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing"
         },
@@ -1348,7 +1352,7 @@
       "id": "site-pages",
       "category": "page",
       "title": "Where to find things on the website",
-      "answer": "Main pages: Home, About, Services, Pricing, Academy, Careers, Contact. Careers lists open roles, and the Academy page describes our Sales & Business Development course. Privacy Policy, Terms and Refund Policy pages are linked in the site footer.",
+      "answer": "Main pages: Home, About, Services, Work, Pricing, Academy, Careers, Contact. Careers lists open roles, and the Academy page describes our Sales & Business Development course. Privacy Policy, Terms and Refund Policy pages are linked in the site footer.",
       "source": "site.ts NAV_LINKS; routes verified in the route audit"
     }
   ]

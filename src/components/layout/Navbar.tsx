@@ -56,7 +56,7 @@ export function Navbar() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <ThemeToggle />
 
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-3">
             {isSignedIn ? (
               <>
                 <Link href="/dashboard" className="btn-ghost btn-sm">Dashboard</Link>
@@ -78,7 +78,7 @@ export function Navbar() {
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
-            className="icon-btn lg:hidden"
+            className="icon-btn xl:hidden"
           >
             {isOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -89,7 +89,7 @@ export function Navbar() {
         {isOpen && (
           <motion.div
             id="mobile-menu"
-            className="mobile-menu lg:hidden"
+            className="mobile-menu xl:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}

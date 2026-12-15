@@ -9,8 +9,9 @@ import { ClientEffects } from '@/components/shared/ClientEffects'
 import { FaqSection }    from '@/components/shared/FaqSection'
 import { JsonLd, breadcrumbLd, webPageLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo'
-import { FOUNDING_SPOTS_LEFT, PACKAGES, PROCESS, SERVICES, SHOWCASE, SITE, absoluteUrl, formatInr } from '@/lib/site'
+import { FOUNDING_SPOTS_LEFT, PACKAGES, PROCESS, SERVICES, SITE, absoluteUrl, formatInr } from '@/lib/site'
 import { SERVICE_PAGES } from '@/lib/service-pages'
+import { workForService } from '@/lib/work'
 
 export const dynamicParams = false
 
@@ -48,7 +49,7 @@ export default async function ServicePage({ params }: Props) {
   const { svc, page } = f
   const path = `/services/${slug}`
   const packages = page.packages.map(p => PACKAGES.find(x => x.slug === p)).filter(p => p !== undefined)
-  const built = SHOWCASE.filter(s => page.builtByUs.includes(s.name))
+  const built = workForService(slug)
   const others = SERVICES.filter(s => s.slug !== slug && SERVICE_PAGES[s.slug])
   const founding = FOUNDING_SPOTS_LEFT > 0
 
@@ -168,10 +169,13 @@ export default async function ServicePage({ params }: Props) {
               <h2 id="built-title" className="section-heading">Our own work in this area</h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, marginTop: 32 }}>
                 {built.map(b => (
-                  <div key={b.name} className="card" style={{ padding: 24 }}>
-                    <p style={{ color: 'var(--fg3)', fontSize: 13, margin: '0 0 6px' }}>{b.kind} · {b.status}</p>
+                  <div key={b.slug} className="card" style={{ padding: 24, display: 'flex', flexDirection: 'column' }}>
+                    <p style={{ color: 'var(--fg3)', fontSize: 13, margin: '0 0 6px' }}>{b.label} · {b.status}</p>
                     <h3 style={{ fontSize: 20, color: 'var(--fg)', marginBottom: 10 }}>{b.name}</h3>
-                    <p style={{ color: 'var(--fg2)', fontSize: 15, lineHeight: 1.7, margin: 0 }}>{b.desc}</p>
+                    <p style={{ color: 'var(--fg2)', fontSize: 15, lineHeight: 1.7, margin: '0 0 18px' }}>{b.summary}</p>
+                    <Link href={`/work/${b.slug}`} className="btn-ghost btn-sm" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
+                      How we built {b.name} <ArrowRight size={16} className="btn-arrow" aria-hidden />
+                    </Link>
                   </div>
                 ))}
               </div>

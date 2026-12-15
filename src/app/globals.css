@@ -364,7 +364,9 @@ textarea.field { resize: vertical; min-height: 140px; }
 .nav-brand-name { font-family: var(--font-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg); font-weight: 700; }
 
 .nav-links-desktop { display: none; list-style: none; margin: 0; padding: 4px; gap: 2px; border: 1px solid var(--border); border-radius: 999px; background: var(--glass-bg); }
-@media (min-width: 1024px) { .nav-links-desktop { display: flex; } }
+/* Full menu only where all links fit on one line; below that the menu button is used. */
+@media (min-width: 1280px) { .nav-links-desktop { display: flex; } }
+.nav-links-desktop a { white-space: nowrap; }
 .nav-links-desktop a {
   display: block; padding: 8px 16px; border-radius: 999px;
   font-size: 14px; font-weight: 500; color: var(--fg2); text-decoration: none;
