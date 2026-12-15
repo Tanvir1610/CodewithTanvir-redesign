@@ -18,7 +18,7 @@ export function ServicesSection() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap', marginBottom: 48 }}>
           <div>
             <div className="section-label fade-up">What we build</div>
-            <h2 id="services-title" className="section-heading fade-up delay-1">Services that<br />ship results</h2>
+            <h2 id="services-title" className="section-heading fade-up delay-1">Web, app &amp; AI<br />development services</h2>
             <p className="lead fade-up delay-2" style={{ margin: 0 }}>
               Six focused services, one team — so strategy, design and engineering stay perfectly in sync.
             </p>

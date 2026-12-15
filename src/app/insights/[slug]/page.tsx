@@ -79,6 +79,9 @@ export default async function InsightPage({ params }: Props) {
                 {a.updated !== a.published && <> · Updated <time dateTime={a.updated}>{fmt(a.updated)}</time></>}
                 {' '}· {minutes} min read
               </p>
+              <p style={{ color: 'var(--fg2)', fontSize: 15, margin: '10px 0 0' }}>
+                Related service: <Link href={`/services/${a.service.slug}`} className="hero-link">{a.service.anchor}</Link>
+              </p>
             </div>
           </header>
 

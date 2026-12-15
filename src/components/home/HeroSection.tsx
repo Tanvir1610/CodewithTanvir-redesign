@@ -44,7 +44,7 @@ export function HeroSection() {
 
         {/* Answer-first summary: what we are, what we do, for whom (helps AI answer engines + users) */}
         <p className="lead rise rise-2" style={{ margin: '0 auto 36px', maxWidth: 640 }}>
-          CodewithTanvir is a founder-led software studio. We do{' '}
+          CodewithTanvir is a founder-led software development studio in India. We do{' '}
           <Link href="/services/full-stack-development" className="hero-link">web application development</Link>,{' '}
           <Link href="/services/mobile-app-development" className="hero-link">mobile app development</Link> for Android and iOS,{' '}
           <Link href="/services/saas-development" className="hero-link">SaaS development</Link> and{' '}
@@ -55,7 +55,7 @@ export function HeroSection() {
 
         <div className="cta-row rise rise-3" style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 64 }}>
           <Link href="/contact" className="btn-solid">
-            Start your project <ArrowRight size={18} className="btn-arrow" aria-hidden />
+            Book a free discovery call <ArrowRight size={18} className="btn-arrow" aria-hidden />
           </Link>
           <Link href="/services" className="btn-ghost">
             Explore services <ArrowUpRight size={18} className="btn-arrow" aria-hidden />

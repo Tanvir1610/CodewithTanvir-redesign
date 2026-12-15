@@ -73,7 +73,7 @@ export const WORK: WorkItem[] = [
     next: 'Work is under way on a local-AI architecture, so that supported coding models can eventually run on the user’s own device with less reliance on external AI APIs.',
     links: [{ label: 'Try Errorless', href: 'https://errorless.vercel.app/devmode' }],
     screenshots: [],
-    services: ['ai-integration', 'full-stack-development', 'saas-development'],
+    services: ['ai-integration', 'full-stack-development', 'saas-development', 'mobile-app-development', 'ui-ux-design'],
     glance: {
       product: 'Errorless, our own product (not client work)',
       scope: 'Product design, the web app, server API routes, AI integration, sign-in and a native Android version',
@@ -106,7 +106,7 @@ export const WORK: WorkItem[] = [
     statusNote: 'Live at codewithtanvir.in.',
     links: [{ label: 'Contact form', href: '/contact' }, { label: 'Careers', href: '/careers' }],
     screenshots: [],
-    services: ['full-stack-development', 'backend-api-development', 'saas-development'],
+    services: ['full-stack-development', 'backend-api-development', 'saas-development', 'ui-ux-design'],
     glance: {
       product: 'The CodewithTanvir website and platform, our own (not client work)',
       scope: 'Design, marketing pages, client dashboard, payments, recruitment system, lead alerts, SEO and deployment',
