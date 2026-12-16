@@ -26,6 +26,12 @@ const nextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
+      // Private, signed-in areas: never indexed, even if Google learns a URL from a link.
+      // robots.txt also stops crawling them; this header covers redirects and direct hits.
+      ...['/dashboard', '/dashboard/:path*', '/admin', '/admin/:path*', '/application-status', '/sign-in', '/sign-in/:path*', '/sign-up', '/sign-up/:path*'].map(source => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      })),
     ]
   },
   async redirects() {
