@@ -13,6 +13,7 @@ import { FOUNDING_SPOTS_LEFT, PACKAGES, PROCESS, SERVICES, SITE, absoluteUrl, fo
 import { SERVICE_PAGES } from '@/lib/service-pages'
 import { workForService } from '@/lib/work'
 import { insightsForService } from '@/lib/insights'
+import { RichText } from '@/components/insights/RichText'
 
 export const dynamicParams = false
 
@@ -107,7 +108,7 @@ export default async function ServicePage({ params }: Props) {
               {page.depth.map(sec => (
                 <div key={sec.h} style={{ marginBottom: 40 }}>
                   <h2 style={{ fontSize: 'clamp(22px, 2.6vw, 28px)', color: 'var(--fg)', marginBottom: 14 }}>{sec.h}</h2>
-                  {sec.p?.map(x => <p key={x} style={{ color: 'var(--fg2)', fontSize: 17, lineHeight: 1.8, margin: '0 0 14px' }}>{x}</p>)}
+                  {sec.p?.map(x => <p key={x} style={{ color: 'var(--fg2)', fontSize: 17, lineHeight: 1.8, margin: '0 0 14px' }}><RichText text={x} /></p>)}
                   {sec.items && (
                     <ul style={{ listStyle: 'none', padding: 0, margin: '4px 0 0', display: 'grid', gap: 10 }}>
                       {sec.items.map(x => <li key={x} style={{ display: 'flex', gap: 12, color: 'var(--fg)', fontSize: 16, lineHeight: 1.6 }}><Tick />{x}</li>)}

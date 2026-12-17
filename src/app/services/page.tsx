@@ -57,7 +57,8 @@ export default function ServicesPage() {
             </h1>
             <p className="lead rise rise-2">
               We offer six core services — web development, mobile apps, UI/UX design, backend APIs, AI integration and
-              SaaS development. Hire us for one, or for the whole product.
+              SaaS development. Hire us for one, or for the whole product. Looking for a{' '}
+              <Link href="/web-development-company-india" className="hero-link">web development company in India</Link>? Here is how we work with businesses across the country.
             </p>
 
             {/* In-page navigation: helps users and gives Google sitelink-style jump links */}
