@@ -12,6 +12,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: '/pricing',  priority: 0.9, changeFrequency: 'monthly' },
   { path: '/work',     priority: 0.8, changeFrequency: 'monthly' },
   ...WORK.map(w => ({ path: `/work/${w.slug}`, priority: 0.8, changeFrequency: 'monthly' as const })),
+  { path: '/web-development-company-india', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/insights', priority: 0.7, changeFrequency: 'weekly' },
   ...INSIGHTS.map(a => ({ path: `/insights/${a.slug}`, priority: 0.7, changeFrequency: 'monthly' as const })),
   { path: '/about',    priority: 0.8, changeFrequency: 'monthly' },

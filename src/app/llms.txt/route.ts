@@ -32,6 +32,7 @@ Key facts:
 - [Home](${u('/')}): Overview, services, process and FAQs
 - [Services](${u('/services')}): Each service, what is included and the tech stack
 ${SERVICES.filter(sv => SERVICE_PAGES[sv.slug]).map(sv => `- [${sv.title}](${u(`/services/${sv.slug}`)}): ${SERVICE_PAGES[sv.slug].metaDescription}`).join('\n')}
+- [Web development company in India](${u('/web-development-company-india')}): How the studio works with businesses across India: location, remote delivery, payment, registration and prices
 - [Selected work](${u('/work')}): Products the studio built itself, labelled as its own work
 ${WORK.map(w => `- [${w.name}](${u(`/work/${w.slug}`)}): ${w.label}, ${w.status.toLowerCase()}. ${w.metaDescription}`).join('\n')}
 - [Insights](${u('/insights')}): Guides for business owners

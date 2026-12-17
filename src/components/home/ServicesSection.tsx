@@ -18,9 +18,13 @@ export function ServicesSection() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap', marginBottom: 48 }}>
           <div>
             <div className="section-label fade-up">What we build</div>
-            <h2 id="services-title" className="section-heading fade-up delay-1">Web, app &amp; AI<br />development services</h2>
-            <p className="lead fade-up delay-2" style={{ margin: 0 }}>
-              Six focused services, one team — so strategy, design and engineering stay perfectly in sync.
+            <h2 id="services-title" className="section-heading fade-up delay-1">Web, mobile app &amp; AI development<br />for startups and businesses in India</h2>
+            <p className="lead fade-up delay-2" style={{ margin: 0, maxWidth: 760 }}>
+              Based in Anand, Gujarat, we work remotely with startups and businesses across India: business websites, web apps,
+              Android and iOS apps, SaaS products and AI features. You deal directly with the founder, from the first call to launch.
+              See <Link href="/services" className="hero-link">all our services</Link>, <Link href="/pricing" className="hero-link">our prices</Link>,
+              why we are a <Link href="/web-development-company-india" className="hero-link">web development company in India</Link> you deal with directly,
+              or <Link href="/contact" className="hero-link">book a free discovery call</Link>.
             </p>
           </div>
           <Link href="/services" className="btn-ghost fade-up delay-2">
