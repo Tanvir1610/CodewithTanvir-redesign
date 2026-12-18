@@ -6,7 +6,7 @@ import { findTemplate, type Licence } from '@/lib/templates'
  * Upload a new version, then change the path here. Buyers always get the newest file.
  */
 export const TEMPLATE_FILES: Record<string, string> = {
-  'gulmohar-salon': 'gulmohar/gulmohar-v1.0.0.zip',
+  'gulmohar-salon': 'gulmohar/gulmohar-v1.1.0.zip',
 }
 
 export const TEMPLATE_BUCKET = 'templates'
