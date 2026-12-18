@@ -41,9 +41,9 @@ export const TEMPLATES: Template[] = [
       'A one-page website for a salon or spa, with a price list in rupees, offers, gallery, team and a booking form that opens WhatsApp with the appointment already typed.',
     demo: '/demos/gulmohar/index.html',
     image: '/templates/gulmohar.webp',
-    version: '1.0.0',
+    version: '1.1.0',
     updated: '2026-12-18',
-    sections: ['Hero with call and WhatsApp buttons', 'Services and prices in tabs', 'Offers', 'Gallery', 'Team', 'Reviews', 'WhatsApp booking form', 'Hours and Google Map', 'FAQs', 'Footer'],
+    sections: ['Hero with booking button and popular prices', 'Full price list in tabs', 'Offers', 'Gallery', 'Team', 'Reviews', 'WhatsApp booking form', 'Hours and Google Map', 'FAQs', 'Footer'],
     features: [
       'Edit one file (site.config.ts) to change every name, price and timing',
       'Booking form sends name, service, date and time to your WhatsApp',
