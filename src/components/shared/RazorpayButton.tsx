@@ -15,6 +15,11 @@ interface RazorpayButtonProps {
   style?:       React.CSSProperties
   className?:   string
   disabled?:    boolean
+  /** Defaults to the course checkout. Templates pass their own endpoints. */
+  createOrderUrl?: string
+  verifyUrl?:      string
+  /** Extra fields for the order request, e.g. { licence: 'standard' }. */
+  orderExtras?:    Record<string, string>
 }
 
 declare global {
@@ -39,6 +44,7 @@ async function safeJson(res: Response): Promise<any | null> {
 export function RazorpayButton({
   courseSlug, coupon, label = 'Pay Now', description = 'CodewithTanvir Payment',
   name = '', email = '', onSuccess, style, className, disabled,
+  createOrderUrl = '/api/razorpay/create-order', verifyUrl = '/api/razorpay/verify', orderExtras,
 }: RazorpayButtonProps) {
   const [loading, setLoading] = useState(false)
 
@@ -48,10 +54,10 @@ export function RazorpayButton({
 
     try {
       // 1. Create Razorpay order
-      const res = await fetch('/api/razorpay/create-order', {
+      const res = await fetch(createOrderUrl, {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ slug: courseSlug, coupon: coupon || undefined, name: name || undefined, email: email || undefined }),
+        body:    JSON.stringify({ ...orderExtras, slug: courseSlug, coupon: coupon || undefined, name: name || undefined, email: email || undefined }),
       })
 
       const order = await safeJson(res)
@@ -82,7 +88,7 @@ export function RazorpayButton({
         handler: async (response: any) => {
           try {
             // 3. Verify payment server-side
-            const verifyRes = await fetch('/api/razorpay/verify', {
+            const verifyRes = await fetch(verifyUrl, {
               method:  'POST',
               headers: { 'Content-Type': 'application/json' },
               body:    JSON.stringify({

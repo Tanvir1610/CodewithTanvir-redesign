@@ -15,6 +15,8 @@ const isProtectedRoute = createRouteMatcher([
   '/api/razorpay/verify(.*)',
   '/api/course/content(.*)',
   '/api/course/enrollment-status(.*)',
+  '/api/templates/verify(.*)',
+  '/api/templates/download(.*)',
 ])
 
 /**
