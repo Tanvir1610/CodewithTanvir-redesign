@@ -24,8 +24,8 @@ export const REFUND_POLICY: LegalDoc = {
   path: '/refund-policy',
   title: 'Refund and Cancellation Policy',
   heading: ['Refund &', 'cancellation'],
-  description: `How refunds and cancellations work for ${SITE.name} client projects and Academy courses.`,
-  updated: UPDATED,
+  description: `How refunds and cancellations work for ${SITE.name} client projects, Academy courses and website templates.`,
+  updated: '18 December 2026',
   intro: `This policy covers payments to ${who}. Questions: ${contact}.`,
   sections: [
     { title: 'Client projects', body: [[
@@ -38,6 +38,11 @@ export const REFUND_POLICY: LegalDoc = {
       'You can ask for a full refund within 7 days of purchase. Email us from the address you bought with and include your payment ID.',
       'After 7 days, course purchases are not refundable, because the full course is available immediately.',
       'If you paid twice by mistake, or paid but could not access the course and we cannot fix it, we refund at any time.',
+    ]] },
+    { title: 'Website templates', body: [[
+      'Template files can be downloaded as soon as you pay, so template purchases are not refundable just because you changed your mind.',
+      'If the template does not work as its page and demo describe, email us within 30 days of purchase with your payment ID and what went wrong. If we cannot fix it within 7 days of your email, we refund you in full.',
+      'If you paid twice by mistake, or paid but could not download the files and we cannot fix it, we refund at any time.',
     ]] },
     { title: 'How refunds are paid', body: ['Refunds go back to the original payment method through Razorpay. We start the refund within 2 working days of approving it; your bank may take a further 5–10 working days to show it.'] },
     { title: 'Payments that failed', body: ['If money left your account but the order shows as failed, it is usually reversed automatically by the payment provider. If it has not appeared within 7 working days, email us with the payment ID.'] },
