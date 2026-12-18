@@ -179,6 +179,7 @@ export const NAV_LINKS = [
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/templates', label: 'Templates' },
   { href: '/academy/sales-bizdev', label: 'Academy' },
   { href: '/careers', label: 'Careers' },
   { href: '/contact', label: 'Contact' },
