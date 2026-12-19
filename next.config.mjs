@@ -4,7 +4,11 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // WebP only: AVIF encoding is several times slower on the CPU, and the optimised-image
+    // cache starts empty after every deploy, so each redeploy re-encodes every size again.
+    formats: ['image/webp'],
+    // Keep optimised images for 30 days; the template preview images rarely change.
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       { protocol: 'https', hostname: 'img.clerk.com' },
       { protocol: 'https', hostname: 'images.clerk.dev' },
@@ -13,6 +17,14 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion', 'recharts'],
+    // The site is built on the Hostinger server itself, which shares CPU and memory with other
+    // sites. By default Next.js starts one build worker per CPU core it can see minus one, and on a
+    // shared machine it sees the whole server's cores, so one build can start dozens of Node
+    // processes. One worker keeps a build inside the plan's process and memory limits.
+    cpus: 1,
+    staticGenerationMaxConcurrency: 4,
+    // Lower peak memory in the webpack compile at the cost of a slightly slower build.
+    webpackMemoryOptimizations: true,
     agentUpgrade: 'security',
   },
   async headers() {
