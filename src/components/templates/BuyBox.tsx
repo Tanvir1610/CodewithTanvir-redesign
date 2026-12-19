@@ -7,16 +7,17 @@ import { Download } from 'lucide-react'
 import { toast } from 'sonner'
 import { RazorpayButton } from '@/components/shared/RazorpayButton'
 import { formatInr } from '@/lib/site'
-import { LICENCES, type Licence } from '@/lib/templates'
+import { kindLabel, licencesFor, type Licence, type TemplateKind } from '@/lib/templates'
 
-type Props = { slug: string; name: string; standardInr: number; agencyInr: number }
+type Props = { slug: string; name: string; standardInr: number; agencyInr: number; kind?: TemplateKind }
 
 const inp = {
   width: '100%', padding: '12px 14px', marginTop: 6, background: 'var(--hover-bg)', border: '1px solid var(--border)',
   color: 'var(--fg)', fontSize: 16, outline: 'none', boxSizing: 'border-box' as const, borderRadius: 10,
 }
 
-export function BuyBox({ slug, name, standardInr, agencyInr }: Props) {
+export function BuyBox({ slug, name, standardInr, agencyInr, kind = 'website' }: Props) {
+  const LICENCES = licencesFor(kind)
   const { user, isSignedIn, isLoaded } = useUser()
   const [licence, setLicence] = useState<Licence>('standard')
   // null = not typed yet, so the signed-in account's name and email are used.
@@ -52,7 +53,7 @@ export function BuyBox({ slug, name, standardInr, agencyInr }: Props) {
     return (
       <aside className="card" style={{ padding: 24 }}>
         <h2 style={{ fontSize: 22, margin: '0 0 8px', color: 'var(--fg)' }}>{name} is yours</h2>
-        <p style={{ color: 'var(--fg2)', margin: '0 0 18px' }}>Download the source code, then follow README.md to put it online.</p>
+        <p style={{ color: 'var(--fg2)', margin: '0 0 18px' }}>{kind === 'workflow' ? 'Download the workflow, then follow README.md to import it into n8n and connect your accounts.' : 'Download the source code, then follow README.md to put it online.'}</p>
         <button onClick={download} disabled={busy} className="btn-solid" style={{ width: '100%' }}>
           <Download size={16} aria-hidden /> {busy ? 'Preparing…' : 'Download zip'}
         </button>
@@ -99,7 +100,7 @@ export function BuyBox({ slug, name, standardInr, agencyInr }: Props) {
             createOrderUrl="/api/templates/create-order"
             verifyUrl="/api/templates/verify"
             label={`Pay ${formatInr(price)}`}
-            description={`${name} template, ${LICENCES[licence].label} licence`}
+            description={`${name} ${kindLabel(kind)}, ${LICENCES[licence].label} licence`}
             name={buyerName}
             email={buyerEmail}
             onSuccess={() => setOwned(true)}

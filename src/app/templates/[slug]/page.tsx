@@ -12,8 +12,8 @@ import { JsonLd, breadcrumbLd } from '@/components/seo/JsonLd'
 import { BuyBox } from '@/components/templates/BuyBox'
 import { pageMetadata } from '@/lib/seo'
 import { SITE, absoluteUrl, formatInr } from '@/lib/site'
-import { LICENCES, availableTemplates, findTemplate } from '@/lib/templates'
-import { TEMPLATE_FAQS } from '../faqs'
+import { availableTemplates, findTemplate, kindLabel, kindOf, licencesFor } from '@/lib/templates'
+import { TEMPLATE_FAQS, WORKFLOW_FAQS } from '../faqs'
 
 export const dynamicParams = false
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = findTemplate(slug)
   if (!t) return {}
   return pageMetadata({
-    title: `${t.name}: Next.js website template for ${t.niche.toLowerCase()}`,
+    title: kindOf(t) === 'workflow' ? `${t.name}: ${kindLabel('workflow')}` : `${t.name}: Next.js website template for ${t.niche.toLowerCase()}`,
     description: `${t.summary} ${formatInr(t.standardInr)}, instant download.`.slice(0, 160),
     path: `/templates/${slug}`,
   })
@@ -41,11 +41,14 @@ export default async function TemplatePage({ params }: Props) {
   const t = findTemplate(slug)
   if (!t || t.status !== 'available') notFound()
   const path = `/templates/${slug}`
+  const kind = kindOf(t)
+  const LICENCES = licencesFor(kind)
+  const isWorkflow = kind === 'workflow'
 
   const productLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: `${t.name} website template`,
+    name: `${t.name} ${kindLabel(kind)}`,
     description: t.summary,
     image: t.image ? absoluteUrl(t.image) : undefined,
     brand: { '@type': 'Brand', name: SITE.name },
@@ -81,17 +84,17 @@ export default async function TemplatePage({ params }: Props) {
           <div className="section-inner" style={{ display: 'grid', gap: 32, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', alignItems: 'start', paddingBottom: 48 }}>
             <div style={{ display: 'grid', gap: 16 }}>
               {t.image && (
-                <a href={t.demo} target="_blank" rel="noopener" aria-label={`Open the ${t.name} live demo`}>
-                  <Image src={t.image} alt={`${t.name} template home page`} width={1200} height={750} priority className="card" style={{ width: '100%', height: 'auto', padding: 0, overflow: 'hidden' }} />
+                <a href={t.demo} target="_blank" rel="noopener" aria-label={isWorkflow ? `See how ${t.name} works` : `Open the ${t.name} live demo`}>
+                  <Image src={t.image} alt={isWorkflow ? `${t.name} workflow overview` : `${t.name} template home page`} width={1200} height={750} priority className="card" style={{ width: '100%', height: 'auto', padding: 0, overflow: 'hidden' }} />
                 </a>
               )}
               {t.demo && (
                 <a href={t.demo} target="_blank" rel="noopener" className="btn-ghost" style={{ justifySelf: 'start' }}>
-                  View live demo <ArrowUpRight size={16} aria-hidden />
+                  {isWorkflow ? 'See how it works' : 'View live demo'} <ArrowUpRight size={16} aria-hidden />
                 </a>
               )}
             </div>
-            <BuyBox slug={t.slug} name={t.name} standardInr={t.standardInr} agencyInr={t.agencyInr} />
+            <BuyBox slug={t.slug} name={t.name} standardInr={t.standardInr} agencyInr={t.agencyInr} kind={kind} />
           </div>
         </section>
 
@@ -108,17 +111,23 @@ export default async function TemplatePage({ params }: Props) {
               </ul>
             </div>
             <div>
-              <h2 style={h2}>Sections on the page</h2>
-              <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 8, listStyle: 'none', padding: 0, margin: '0 0 24px' }}>
-                {t.sections.map(s => <li key={s} className="chip">{s}</li>)}
-              </ul>
-              <h2 style={h2}>Built with</h2>
+              <h2 style={h2}>{isWorkflow ? 'What it does, step by step' : 'Sections on the page'}</h2>
+              {isWorkflow ? (
+                <ol style={{ margin: '0 0 24px', paddingLeft: 22, display: 'grid', gap: 6, color: 'var(--fg)', fontSize: 16, lineHeight: 1.55 }}>
+                  {t.sections.map(s => <li key={s}>{s}</li>)}
+                </ol>
+              ) : (
+                <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 8, listStyle: 'none', padding: 0, margin: '0 0 24px' }}>
+                  {t.sections.map(s => <li key={s} className="chip">{s}</li>)}
+                </ul>
+              )}
+              <h2 style={h2}>{isWorkflow ? 'Works with' : 'Built with'}</h2>
               <p style={{ color: 'var(--fg2)', margin: 0 }}>{t.stack.join(' · ')}{t.version && ` · version ${t.version}`}</p>
             </div>
           </div>
         </section>
 
-        <FaqSection faqs={TEMPLATE_FAQS} title="Before you buy" label="Good to know" />
+        <FaqSection faqs={isWorkflow ? WORKFLOW_FAQS : TEMPLATE_FAQS} title="Before you buy" label="Good to know" />
       </main>
       <Footer />
       <Chatbot />

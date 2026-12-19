@@ -5,20 +5,26 @@
  */
 export type Licence = 'standard' | 'agency'
 
+/** What the buyer downloads: website source code, or an n8n automation workflow. */
+export type TemplateKind = 'website' | 'workflow'
+
 export type Template = {
   slug: string
+  /** Defaults to 'website'. */
+  kind?: TemplateKind
   name: string
   niche: string
   status: 'available' | 'coming-soon'
   standardInr: number
   agencyInr: number
   summary: string
-  /** Live demo, served from /public/demos. */
+  /** Live demo (or, for a workflow, a walk-through page), served from /public/demos. */
   demo?: string
   /** Preview image in /public/templates. */
   image?: string
   version?: string
   updated?: string
+  /** Website: sections on the page. Workflow: the steps it runs, in order. */
   sections: string[]
   features: string[]
   stack: string[]
@@ -28,6 +34,19 @@ export const LICENCES: Record<Licence, { label: string; sites: string; text: str
   standard: { label: 'Standard', sites: '1 website', text: 'One website for one business: your own or one client’s.' },
   agency: { label: 'Agency', sites: 'Up to 10 websites', text: 'For freelancers and agencies building sites for up to 10 clients.' },
 }
+
+const WORKFLOW_LICENCES: Record<Licence, { label: string; sites: string; text: string }> = {
+  standard: { label: 'Standard', sites: '1 business', text: 'Use the workflow for one business: your own or one client’s.' },
+  agency: { label: 'Agency', sites: 'Up to 10 businesses', text: 'For freelancers and agencies setting it up for up to 10 clients.' },
+}
+
+export const kindOf = (t: Pick<Template, 'kind'>): TemplateKind => t.kind ?? 'website'
+
+/** Licence wording that fits what is being sold. */
+export const licencesFor = (kind: TemplateKind = 'website') => (kind === 'workflow' ? WORKFLOW_LICENCES : LICENCES)
+
+/** Short label used in titles and payment descriptions. */
+export const kindLabel = (kind: TemplateKind = 'website') => (kind === 'workflow' ? 'n8n workflow template' : 'website template')
 
 export const TEMPLATES: Template[] = [
   {
@@ -53,6 +72,41 @@ export const TEMPLATES: Template[] = [
       'Setup guide, licence and 6 months of bug fixes',
     ],
     stack: ['Next.js 16', 'React 19', 'Tailwind CSS 4', 'TypeScript'],
+  },
+  {
+    slug: 'ai-enquiry-assistant',
+    kind: 'workflow',
+    name: 'AI enquiry assistant',
+    niche: 'n8n automation for any business that gets enquiries by email',
+    status: 'available',
+    standardInr: 1999,
+    agencyInr: 5999,
+    summary:
+      'An n8n workflow that reads new Gmail enquiries, logs them to Google Sheets and drafts a polite reply with Google Gemini. Anything about a price, date, discount or promise waits for your one-click approval.',
+    demo: '/demos/ai-enquiry-assistant/index.html',
+    image: '/templates/ai-enquiry-assistant.webp',
+    version: '1.0.0',
+    updated: '2026-12-19',
+    sections: [
+      'New email arrives in Gmail',
+      'Gemini checks it is a real enquiry',
+      'Name, service, budget and urgency pulled out',
+      'Row added to your Google Sheet',
+      'Reply drafted in the customer’s language',
+      'Risk check for prices, dates and promises',
+      'Approve or reject from your inbox',
+      'Sheet updated with what was sent',
+    ],
+    features: [
+      'Fill in one Settings box: business name, signature, owner email and sheet link',
+      'Nothing about a price, stock, date, discount or promise is sent without your approval',
+      'Approve and send, or reject and edit the saved Gmail draft yourself',
+      'Optional auto-send for low-risk replies, switched off by default',
+      'Every enquiry logged to Google Sheets with its status',
+      'Each email handled once, even if you open it on your phone first',
+      'Setup guide, sample sheet, licence and 6 months of bug fixes',
+    ],
+    stack: ['n8n', 'Gmail', 'Google Sheets', 'Google Gemini'],
   },
   {
     slug: 'neem-clinic',

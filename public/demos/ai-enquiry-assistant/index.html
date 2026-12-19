@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the AI enquiry assistant works (n8n workflow)</title>
+<meta name="description" content="A walk-through of the AI enquiry assistant n8n workflow: Gmail enquiries logged to Google Sheets, replies drafted by Gemini, and an approval step for anything about prices or dates.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#fbfaf8; --card:#fff; --ink:#17171a; --ink2:#55555c; --ink3:#86868d; --line:#e6e3de; --accent:#a3324f; --ok:#1f7a4d; --warn:#9a5b00; --soft:#f3f1ed; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --card:#1c1c1f; --ink:#f2f1ee; --ink2:#c2c1bd; --ink3:#8d8c88; --line:#2e2e32; --accent:#e0718d; --ok:#5fcf97; --warn:#f0b35c; --soft:#232327; } }
+  * { box-sizing: border-box }
+  body { margin:0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink) }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px }
+  .tag { display:inline-block; font-size:13px; color:var(--accent); font-weight:600; letter-spacing:.02em; text-transform:uppercase }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height:1.15; margin: 8px 0 12px }
+  h2 { font-size: 22px; margin: 44px 0 14px }
+  p.lead { font-size: 18px; color: var(--ink2); margin:0; max-width: 680px }
+  .note { font-size: 14px; color: var(--ink3) }
+  ol.flow { list-style:none; padding:0; margin:0; display:grid; gap:12px; counter-reset: s }
+  ol.flow li { counter-increment: s; display:grid; grid-template-columns: 40px 1fr; gap:14px; align-items:start; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px }
+  ol.flow li::before { content: counter(s); width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--soft); font-weight:700; color:var(--accent) }
+  ol.flow strong { display:block }
+  ol.flow span { color: var(--ink2); font-size: 15px }
+  .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px }
+  .mail { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; white-space: pre-wrap; background:var(--soft); border-radius:10px; padding:14px; margin: 12px 0; color: var(--ink) }
+  .btns { display:flex; gap:10px; flex-wrap:wrap }
+  .btn { border-radius:10px; padding:10px 16px; font-weight:600; font-size:15px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:default }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff }
+  table { width:100%; border-collapse: collapse; font-size: 14px }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align: top }
+  th { color: var(--ink3); font-weight:600 }
+  .ok { color: var(--ok); font-weight:600 } .warn { color: var(--warn); font-weight:600 }
+  .scroll { overflow-x:auto }
+  a { color: var(--accent) }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">n8n workflow · walk-through</span>
+  <h1>AI enquiry assistant with an approval gate</h1>
+  <p class="lead">It reads new enquiry emails, logs them to Google Sheets and drafts a reply with Google Gemini. Anything about a price, date, discount or promise waits for you to approve it.</p>
+  <p class="note">This page shows how the workflow behaves, using a made-up business and customer. It is not connected to a real inbox.</p>
+
+  <h2>What happens to each email</h2>
+  <ol class="flow">
+    <li><div><strong>A new email arrives in Gmail</strong><span>Promotions, social, updates and your own sent mail are skipped. Each email is handled once.</span></div></li>
+    <li><div><strong>Gemini decides whether it is a real enquiry</strong><span>Newsletters, receipts, job applications and sales pitches are ignored.</span></div></li>
+    <li><div><strong>The details are pulled out</strong><span>Name, what they want, budget exactly as written, urgency and a one-line summary.</span></div></li>
+    <li><div><strong>A row is added to your Google Sheet</strong><span>So no enquiry gets lost, even if you never reply from the workflow.</span></div></li>
+    <li><div><strong>A reply is drafted in the customer's language</strong><span>Warm, short, with your signature, and saved as a Gmail draft in the same thread.</span></div></li>
+    <li><div><strong>The risk check runs</strong><span>Prices, costs, stock, dates, deadlines, discounts, refunds, contracts or any number in the draft mean it needs you.</span></div></li>
+    <li><div><strong>You approve or reject from your inbox</strong><span>Approve sends the draft. Reject sends nothing and leaves the draft for you to edit.</span></div></li>
+    <li><div><strong>The sheet records what happened</strong><span>Sent after approval, not sent, or auto-sent.</span></div></li>
+  </ol>
+
+  <h2>Example: the approval email you get</h2>
+  <div class="card">
+    <div class="note">To: you · Subject: Approve reply to Ravi Mehta: Kitchen redesign quote</div>
+    <div class="mail">New enquiry from Ravi Mehta &lt;ravi@example.com&gt;
+Service: modular kitchen redesign
+Budget: not stated
+Urgency: medium
+Summary: Wants a quote and timeline for redesigning a 2BHK kitchen.
+
+Why this needs you:
+- customer asks about price or cost
+- customer asks about date or deadline
+- auto-send is off in Settings, so every reply needs approval
+
+---- Draft reply ----
+Hi Ravi,
+
+Thank you for getting in touch about redesigning your kitchen. We would love to help you plan a space that suits how your family cooks.
+
+Priya will confirm the cost and timeline personally once she understands what you need. Could you share a few photos of the current kitchen, and tell us whether you are thinking of a full redesign or new cabinets only?
+
+Would a short, free call this week work for you?
+
+Priya
+Sharma Interiors
+---------------------</div>
+    <div class="btns"><span class="btn primary">Approve and send</span><span class="btn">Reject</span></div>
+  </div>
+
+  <h2>Example: your enquiries sheet</h2>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>Received</th><th>Name</th><th>Service</th><th>Budget</th><th>Urgency</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>19 Dec, 10:04</td><td>Ravi Mehta</td><td>Kitchen redesign</td><td>not stated</td><td>medium</td><td class="ok">Sent after approval</td></tr>
+        <tr><td>19 Dec, 11:37</td><td>Anjali Rao</td><td>Office interiors</td><td>₹3 lakh</td><td>high</td><td class="warn">Not sent (rejected). Edit the Gmail draft to reply.</td></tr>
+        <tr><td>19 Dec, 13:15</td><td>Kabir Singh</td><td>Consultation</td><td>not stated</td><td>low</td><td class="ok">Auto-sent (low risk)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What you set up</h2>
+  <div class="grid">
+    <div class="card"><strong>Accounts</strong><p class="note">n8n (Cloud or self-hosted), Gmail, a Google Sheet and a Google Gemini API key.</p></div>
+    <div class="card"><strong>One Settings box</strong><p class="note">Business name, a one-line description, owner email, signature, sheet link and how long approvals stay open.</p></div>
+    <div class="card"><strong>Your choice on auto-send</strong><p class="note">Off by default. When on, only replies that pass every risk check go out by themselves.</p></div>
+  </div>
+  <p class="note" style="margin-top:28px">Setup takes about 10 minutes with the guide included in the download.</p>
+</main>
+</body>
+</html>
