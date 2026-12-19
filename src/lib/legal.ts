@@ -56,12 +56,14 @@ export const PRIVACY_POLICY: LegalDoc = {
   title: 'Privacy Policy',
   heading: ['Privacy', 'policy'],
   description: `What personal data ${SITE.name} collects, why, who it is shared with, and your rights.`,
-  updated: UPDATED,
+  updated: '19 December 2026',
   intro: `This notice explains how ${who} ("we") handles personal data on this website and in our services. For privacy questions or complaints, contact ${SITE.founder} at ${contact}.`,
   sections: [
     { title: 'What we collect and why', body: [[
       'Account details (name, email, sign-in data) when you create an account, to give you access to your dashboard and courses.',
       'Contact form details (name, email, budget, message) to reply to your enquiry. New enquiries are also emailed to us so we can answer quickly.',
+      'Free website check requests (name, business name, email, optional WhatsApp number, website and type of business) to do the check and send you the report. WhatsApp numbers are only used for questions about your check.',
+      'Email updates: only if you tick the box on the website check form, we use your name, email and business details to send you website tips and offers through Hostinger Reach. We keep the wording you agreed to and the time. Every email has an unsubscribe link, and unticking or ignoring the box does not affect your free check.',
       'Job applications (contact details, CV link and answers) to assess your application.',
       'Payment records (amount, status, payment ID). Card and bank details are handled by Razorpay; we never see or store them.',
       'Messages you send to the website chat assistant, to answer your question.',
@@ -73,10 +75,12 @@ export const PRIVACY_POLICY: LegalDoc = {
       'Supabase: our database (enquiries, applications, payment records, courses)',
       'Razorpay: payments',
       'Google: application forms and enquiry email alerts',
+      'Hostinger: our email updates (Hostinger Reach), for people who agreed to them',
       'Vercel: hosting and anonymous usage statistics',
     ], 'We never sell your personal data.'] },
     { title: 'How long we keep it', body: [[
       'Enquiries: up to 24 months after our last contact.',
+      'Website check requests: up to 24 months after our last contact. Email-update records: until you unsubscribe, then a record that you unsubscribed so we do not email you again.',
       'Job applications that are not successful: up to 6 months after the role closes.',
       'Payment records: as long as tax law requires.',
       'Accounts: until you ask us to delete them.',

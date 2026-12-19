@@ -198,3 +198,26 @@ test('005 adds defaults for id (uuid or text), status and created_at when missin
     await db.close()
   }
 })
+
+// ── 007: free website check sign-ups ────────────────────────────────────
+const sql007 = readFileSync(new URL('../supabase/migrations/007_website_check_signups.sql', import.meta.url), 'utf8')
+
+test('007 creates website_check_signups, is idempotent and only accepts recorded consent', async () => {
+  const db = new PGlite()
+  await supabaseStubs(db)
+  await db.exec(sql007)
+  await db.exec(sql007) // idempotent
+  const cols = `name, business_name, email, business_type, email_consent, consent_text, consented_at`
+  const ok = await db.query<{ source: string; status: string }>(
+    `insert into website_check_signups (${cols}) values ('Asha', 'Patel Sweets', 'a@x.co', 'Other', true, 'I agree', now()) returning source, status`)
+  assert.equal(ok.rows[0].source, 'website-check-page')
+  assert.equal(ok.rows[0].status, 'new')
+  await db.exec(`insert into website_check_signups (${cols}) values ('B', 'Biz', 'b@x.co', 'Other', false, null, null)`)
+  // consent without its wording/time, or wording without consent, is refused
+  await assert.rejects(db.query(`insert into website_check_signups (${cols}) values ('C', 'Biz', 'c@x.co', 'Other', true, null, now())`), /website_check_consent_recorded/)
+  await assert.rejects(db.query(`insert into website_check_signups (${cols}) values ('D', 'Biz', 'd@x.co', 'Other', false, 'I agree', null)`), /website_check_consent_recorded/)
+  await assert.rejects(db.query(`insert into website_check_signups (${cols}) values ('', 'Biz', 'e@x.co', 'Other', false, null, null)`), /check/)
+  const n = await db.query<{ n: number }>(`select count(*)::int as n from website_check_signups`)
+  assert.equal(n.rows[0].n, 2)
+  await db.close()
+})

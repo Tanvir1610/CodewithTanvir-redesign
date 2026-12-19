@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useUser }   from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
-import { Users, FolderOpen, CreditCard, TrendingUp, Trash2, Edit3, RefreshCw } from 'lucide-react'
+import { Users, FolderOpen, CreditCard, TrendingUp, Trash2, Edit3, RefreshCw, Download } from 'lucide-react'
 import { formatCurrency, formatDate } from '@/lib/utils'
 import { toast }     from 'sonner'
 import { PROJECT_STATUS_CONFIG, PAYMENT_STATUS_CONFIG } from '@/types/config'
@@ -16,6 +16,8 @@ export default function AdminPage() {
   const [payments, setPayments] = useState<any[]>([])
   const [loading, setLoading]   = useState(true)
   const [tab, setTab]           = useState<'overview'|'users'|'projects'|'payments'>('overview')
+  // Website check sign-ups who agreed to emails, as a CSV for Hostinger Reach (docs/WEBSITE_CHECK_SIGNUPS.md)
+  const [reachSince, setReachSince] = useState('')
   // All admin data now comes from server routes that verify the admin role on every request.
   // The browser never reads or writes these tables directly.
   const fetchAll = async () => {
@@ -67,6 +69,21 @@ export default function AdminPage() {
         <button onClick={fetchAll} style={{ display:'flex', alignItems:'center', gap:8, padding:'9px 18px', fontSize: 12, fontFamily:"'Space Mono',monospace", letterSpacing:'0.1em', textTransform:'uppercase', border:'1px solid var(--border)', background:'transparent', color:'var(--fg2)', cursor:'pointer' }}>
           <RefreshCw size={12}/> Refresh
         </button>
+      </div>
+
+      {/* Hostinger Reach export: only website-check sign-ups who ticked the email box */}
+      <div className="card" style={{ display:'flex', flexWrap:'wrap', alignItems:'flex-end', gap:12, padding:16, marginBottom:24 }}>
+        <div style={{ flex:'1 1 260px' }}>
+          <div style={{ color:'var(--fg)', fontSize:15, fontWeight:600, marginBottom:4 }}>Email list for Hostinger Reach</div>
+          <div style={{ color:'var(--fg3)', fontSize:13 }}>Website check sign-ups who agreed to emails. Pick a date to get only people who joined since your last import.</div>
+        </div>
+        <label style={{ display:'flex', flexDirection:'column', gap:4, color:'var(--fg3)', fontSize:12 }}>
+          Joined since (optional)
+          <input type="date" value={reachSince} onChange={e => setReachSince(e.target.value)} className="field" style={{ padding:'6px 10px' }} />
+        </label>
+        <a href={`/api/admin/website-checks/export${reachSince ? `?since=${reachSince}` : ''}`} className="btn-solid btn-sm" download>
+          <Download size={14} aria-hidden/> Download CSV
+        </a>
       </div>
 
       {/* Tabs */}
