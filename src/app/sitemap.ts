@@ -20,6 +20,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   ...INSIGHTS.map(a => ({ path: `/insights/${a.slug}`, priority: 0.7, changeFrequency: 'monthly' as const })),
   { path: '/about',    priority: 0.8, changeFrequency: 'monthly' },
   { path: '/contact',  priority: 0.8, changeFrequency: 'yearly'  },
+  { path: '/website-check', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/careers',  priority: 0.8, changeFrequency: 'weekly'  },
   ...publishedJobs().map(j => ({ path: `/careers/${j.slug}`, priority: 0.8, changeFrequency: 'weekly' as const })),
   { path: '/academy/sales-bizdev', priority: 0.7, changeFrequency: 'monthly' },

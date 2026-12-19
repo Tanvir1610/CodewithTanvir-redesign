@@ -9,6 +9,7 @@ import { WhyChooseUs }     from '@/components/home/WhyChooseUs'
 import { Showcase }        from '@/components/home/Showcase'
 import { FounderSection }  from '@/components/home/FounderSection'
 import { CTASection }      from '@/components/home/CTASection'
+import { WebsiteCheckSection } from '@/components/home/WebsiteCheckSection'
 import { FaqSection }      from '@/components/shared/FaqSection'
 import { Chatbot }         from '@/components/shared/ChatbotLazy'
 import { ClientEffects }   from '@/components/shared/ClientEffects'
@@ -45,6 +46,7 @@ export default function HomePage() {
         <ProcessSection />
         <WhyChooseUs />
         <Showcase />
+        <WebsiteCheckSection />
         <FounderSection />
         <FaqSection
           faqs={HOME_FAQS}
