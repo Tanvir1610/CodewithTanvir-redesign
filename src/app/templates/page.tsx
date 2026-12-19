@@ -10,12 +10,17 @@ import { FaqSection }    from '@/components/shared/FaqSection'
 import { JsonLd, breadcrumbLd, webPageLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo'
 import { formatInr } from '@/lib/site'
-import { TEMPLATES } from '@/lib/templates'
+import { TEMPLATES, kindOf, type Template } from '@/lib/templates'
 import { TEMPLATE_FAQS } from './faqs'
 
 const TITLE = 'Website Templates for Indian Salons, Clinics, Gyms and Coaching Classes'
 const DESCRIPTION =
-  'Ready-made Next.js, React and Tailwind website templates for Indian local businesses: prices in rupees, WhatsApp booking and Google-ready SEO. Buy once, download instantly.'
+  'Ready-made Next.js, React and Tailwind website templates and n8n automations for Indian local businesses: prices in rupees, WhatsApp booking and Google-ready SEO. Buy once, download instantly.'
+
+const GROUPS: { id: string; title: string; items: Template[] }[] = [
+  { id: 'tpl-websites', title: 'Website templates', items: TEMPLATES.filter(t => kindOf(t) === 'website') },
+  { id: 'tpl-workflows', title: 'Automation templates (n8n)', items: TEMPLATES.filter(t => kindOf(t) === 'workflow') },
+].filter(g => g.items.length > 0)
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/templates' })
 
@@ -33,7 +38,8 @@ export default function TemplatesPage() {
             <h1 className="page-title rise rise-1">Websites for local business,<br /><span className="gradient-text">ready to launch</span></h1>
             <p className="lead rise rise-2">
               Next.js and Tailwind templates made for Indian salons, clinics, gyms and coaching classes. Prices in rupees,
-              WhatsApp booking built in, and one file to edit. Buy once and download straight away.
+              WhatsApp booking built in, and one file to edit. Plus ready-made n8n automations for the work around them.
+              Buy once and download straight away.
             </p>
           </div>
         </header>
@@ -41,8 +47,11 @@ export default function TemplatesPage() {
         <section className="section" aria-labelledby="tpl-list">
           <div className="section-inner rpy" style={{ paddingTop: 48 }}>
             <h2 id="tpl-list" className="sr-only">All templates</h2>
+            {GROUPS.map(g => (
+            <section key={g.id} aria-labelledby={g.id} style={{ marginBottom: 40 }}>
+            <h3 id={g.id} style={{ fontSize: 'clamp(20px, 2.4vw, 26px)', color: 'var(--fg)', margin: '0 0 18px' }}>{g.title}</h3>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 20, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))' }}>
-              {TEMPLATES.map(t => {
+              {g.items.map(t => {
                 const live = t.status === 'available'
                 return (
                   <li key={t.slug} className="card card-hover" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -53,7 +62,7 @@ export default function TemplatesPage() {
                     )}
                     <div style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
                       <p style={{ margin: 0, fontSize: 13, color: 'var(--fg3)' }}>{t.niche}</p>
-                      <h3 style={{ margin: 0, fontSize: 22, color: 'var(--fg)' }}>{t.name}</h3>
+                      <h4 style={{ margin: 0, fontSize: 22, color: 'var(--fg)' }}>{t.name}</h4>
                       <p style={{ margin: 0, fontSize: 15, color: 'var(--fg2)', lineHeight: 1.6 }}>{t.summary}</p>
                       <p style={{ margin: '8px 0 14px', fontSize: 15, color: 'var(--fg)' }}>
                         {live ? <><strong style={{ fontSize: 24 }}>{formatInr(t.standardInr)}</strong> <span style={{ color: 'var(--fg3)' }}>one-time</span></> : <span style={{ color: 'var(--fg3)' }}>Coming soon · from {formatInr(t.standardInr)}</span>}
@@ -68,6 +77,8 @@ export default function TemplatesPage() {
                 )
               })}
             </ul>
+            </section>
+            ))}
             <p style={{ marginTop: 24, fontSize: 14, color: 'var(--fg3)', textAlign: 'center' }}>
               Want one built for you instead? See <Link href="/pricing" className="link-underline">website packages</Link>.
             </p>

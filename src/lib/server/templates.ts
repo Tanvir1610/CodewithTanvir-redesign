@@ -7,6 +7,7 @@ import { findTemplate, type Licence } from '@/lib/templates'
  */
 export const TEMPLATE_FILES: Record<string, string> = {
   'gulmohar-salon': 'gulmohar/gulmohar-v1.1.0.zip',
+  'ai-enquiry-assistant': 'ai-enquiry-assistant/ai-enquiry-assistant-v1.0.0.zip',
 }
 
 export const TEMPLATE_BUCKET = 'templates'
