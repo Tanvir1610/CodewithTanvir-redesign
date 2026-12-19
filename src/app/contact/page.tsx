@@ -8,8 +8,7 @@ import { ClientEffects } from '@/components/shared/ClientEffects'
 import { toast }         from 'sonner'
 import { SITE, SERVICES, PACKAGES, FOUNDING_SPOTS_LEFT, formatInr } from '@/lib/site'
 import { Mail, Phone, Clock, Globe2, Send, CheckCircle2, Loader2 } from 'lucide-react'
-
-const BUDGETS = ['Under ₹25,000', '₹25,000–₹75,000', '₹75,000–₹2,00,000', '₹2,00,000–₹5,00,000', '₹5,00,000+', 'International (USD)', 'Not sure yet']
+import { BUDGETS, CUSTOM_BUDGET_HINT, isCustomBudget } from '@/lib/leads/budget'
 
 const contactInfo = [
   { icon: Mail,   label: 'Email',         value: SITE.email,                     href: `mailto:${SITE.email}` },
@@ -28,6 +27,9 @@ export default function ContactPage() {
   const [form, setForm]       = useState(EMPTY)
   const [loading, setLoading] = useState(false)
   const [sent, setSent]       = useState(false)
+  // Set when the sent enquiry picked "Not sure yet", so the thank-you note can promise a custom plan.
+  const [customPlan, setCustomPlan] = useState(false)
+  const customBudget = isCustomBudget(form.budget)
 
   // Pre-select a service or package when arriving from /services?service=<slug> or /pricing?package=<slug>
   useEffect(() => {
@@ -61,9 +63,13 @@ export default function ContactPage() {
         const body = await res.json().catch(() => null)
         throw new Error(body?.error)
       }
+      const custom = isCustomBudget(data.budget)
+      setCustomPlan(custom)
       setSent(true)
       setForm(EMPTY)
-      const msg = "Message sent! We'll get back to you within 24 hours."
+      const msg = custom
+        ? "Message sent! We'll get back to you within 24 hours with a plan that fits your budget."
+        : "Message sent! We'll get back to you within 24 hours."
       toast.success(msg)
       return msg
     } catch (err) {
@@ -162,7 +168,11 @@ export default function ContactPage() {
                   <div role="status" style={{ textAlign: 'center', padding: '48px 8px' }}>
                     <CheckCircle2 size={48} style={{ color: 'var(--success)', margin: '0 auto 16px' }} aria-hidden />
                     <h2 style={{ fontSize: 26, color: 'var(--fg)', marginBottom: 10 }}>Thanks — message received!</h2>
-                    <p style={{ color: 'var(--fg2)', fontSize: 16, marginBottom: 24 }}>We&apos;ll reply to you within 24 hours.</p>
+                    <p style={{ color: 'var(--fg2)', fontSize: 16, marginBottom: 24 }}>
+                      {customPlan
+                        ? <>We&apos;ll reply within 24 hours with a custom plan that fits your budget.</>
+                        : <>We&apos;ll reply to you within 24 hours.</>}
+                    </p>
                     <button type="button" className="btn-ghost" onClick={() => setSent(false)}>Send another message</button>
                   </div>
                 ) : (
@@ -208,15 +218,24 @@ export default function ContactPage() {
                         </div>
                         <div>
                           <label htmlFor="cf-budget" className="field-label">Budget range</label>
-                          <select id="cf-budget" name="budget" value={form.budget} onChange={update('budget')} className="field">
+                          <select id="cf-budget" name="budget" value={form.budget} onChange={update('budget')} className="field"
+                            aria-describedby={customBudget ? 'cf-budget-hint' : undefined}
+                            toolparamdescription="Budget range. Pick 'Not sure yet' if there is no fixed budget or the listed prices are too high; a custom plan will be suggested.">
                             <option value="">Select a budget</option>
                             {BUDGETS.map(b => <option key={b} value={b}>{b}</option>)}
                           </select>
+                          {customBudget && (
+                            <p id="cf-budget-hint" role="status" style={{ color: 'var(--fg2)', fontSize: 13, lineHeight: 1.5, margin: '8px 0 0' }}>
+                              {CUSTOM_BUDGET_HINT}
+                            </p>
+                          )}
                         </div>
                       </div>
                       <div>
                         <label htmlFor="cf-message" className="field-label">Project details <span className="req" aria-hidden>*</span></label>
-                        <textarea id="cf-message" name="message" required rows={6} placeholder="What are you building, who is it for, and when do you need it?"
+                        <textarea id="cf-message" name="message" required rows={6} placeholder={customBudget
+                            ? 'What do you need, when do you need it, and roughly how much can you spend?'
+                            : 'What are you building, who is it for, and when do you need it?'}
                           value={form.message} onChange={update('message')} className="field" />
                       </div>
                       <button type="submit" disabled={loading} className="btn-solid" style={{ alignSelf: 'stretch' }} aria-busy={loading}>

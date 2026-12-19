@@ -225,7 +225,7 @@ ${contactBlock()}
   '/contact': () => `${header(`Contact — ${SITE.name}`, '/contact')}
 ${contactBlock()}
 
-The enquiry form at ${u('/contact')} asks for name, email, the service you need, a budget range and a short description of the project.
+The enquiry form at ${u('/contact')} asks for name, email, the service you need, a budget range and a short description of the project. If you have no fixed budget or the listed prices are too high, choose "Not sure yet" as the budget and we'll suggest a custom plan that fits what you can spend.
 `,
   '/careers': () => {
     const open = openJobs()
