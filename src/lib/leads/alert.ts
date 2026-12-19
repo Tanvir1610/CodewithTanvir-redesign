@@ -5,6 +5,8 @@ export type LeadAlert = {
   email: string
   service: string
   budget: string
+  /** True when the lead picked "Not sure yet": suggest a custom plan that fits their budget. */
+  customQuote?: boolean
   message: string
   source: string
   receivedAt: string

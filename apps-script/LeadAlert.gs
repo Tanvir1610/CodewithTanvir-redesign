@@ -55,9 +55,12 @@ function doGet() {
 }
 
 function sendAlert_(lead) {
+  // "Not sure yet" on the budget: the lead wants a custom plan that fits what they can spend.
+  var custom = lead.customQuote === true || /^not sure/i.test(String(lead.budget || ''));
   var lines = [
     'New lead from ' + (lead.source || 'the website'),
     '',
+  ].concat(custom ? ['CUSTOM BUDGET: suggest a plan that fits what they can spend.', ''] : []).concat([
     'Name:    ' + clip_(lead.name, 120),
     'Email:   ' + clip_(lead.email, 200),
     'Service: ' + (clip_(lead.service, 120) || '—'),
@@ -69,10 +72,10 @@ function sendAlert_(lead) {
     '',
     '—',
     'Reply within 24 hours (Sales Playbook). Log this lead in the Outreach Tracker.',
-  ];
+  ]);
   MailApp.sendEmail({
     to: CONFIG.OWNER_EMAIL,
-    subject: 'New lead: ' + clip_(lead.name, 80) + (lead.service ? ' · ' + clip_(lead.service, 60) : ''),
+    subject: (custom ? '[Custom budget] ' : '') + 'New lead: ' + clip_(lead.name, 80) + (lead.service ? ' · ' + clip_(lead.service, 60) : ''),
     body: lines.join('\n'),
     replyTo: isEmail_(lead.email) ? lead.email : CONFIG.OWNER_EMAIL,
     name: 'CodewithTanvir website',
