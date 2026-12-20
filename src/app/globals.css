@@ -581,6 +581,9 @@ textarea.field { resize: vertical; min-height: 140px; }
 /* ---------- Page-specific grids ---------- */
 .why-two-col, .about-two-col { display: grid; grid-template-columns: 1fr; gap: 48px; }
 @media (min-width: 1024px) { .why-two-col, .about-two-col { grid-template-columns: 1fr 1fr; gap: 72px; } }
+/* The intro only sticks beside the cards in the two-column layout. When stacked (phones, tablets) a sticky intro stays pinned and the cards scroll over it. */
+.why-intro { align-self: start; }
+@media (min-width: 1024px) { .why-intro { position: sticky; top: 120px; } }
 .why-feature-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 @media (min-width: 480px) { .why-feature-grid { grid-template-columns: 1fr 1fr; } }
 
