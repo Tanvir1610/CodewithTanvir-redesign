@@ -14,7 +14,7 @@ export function WhyChooseUs() {
     <section className="section" aria-labelledby="why-title">
       <div className="section-inner rpy">
         <div className="why-two-col">
-          <div style={{ alignSelf: 'start', position: 'sticky', top: 120 }}>
+          <div className="why-intro">
             <div className="section-label fade-up">Why choose us</div>
             <h2 id="why-title" className="section-heading fade-up delay-1">Products that<br /><span className="gradient-text">actually work</span></h2>
             <p className="lead fade-up delay-2" style={{ marginBottom: 32 }}>
