@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Navbar }        from '@/components/layout/Navbar'
 import { Footer }        from '@/components/layout/Footer'
 import { Chatbot }       from '@/components/shared/ChatbotLazy'
@@ -67,11 +67,15 @@ export default function TemplatesPage() {
                       <p style={{ margin: '8px 0 14px', fontSize: 15, color: 'var(--fg)' }}>
                         {live ? <><strong style={{ fontSize: 24 }}>{formatInr(t.standardInr)}</strong> <span style={{ color: 'var(--fg3)' }}>one-time</span></> : <span style={{ color: 'var(--fg3)' }}>Coming soon · from {formatInr(t.standardInr)}</span>}
                       </p>
-                      {live && (
+                      {live ? (
                         <Link href={`/templates/${t.slug}`} className="btn-solid btn-sm" style={{ marginTop: 'auto' }}>
                           See {t.name} <ArrowRight size={16} aria-hidden />
                         </Link>
-                      )}
+                      ) : t.demo ? (
+                        <a href={t.demo} target="_blank" rel="noopener" className="btn-ghost btn-sm" style={{ marginTop: 'auto' }} aria-label={`Open the ${t.name} live demo (opens in a new tab)`}>
+                          View live demo <ArrowUpRight size={16} aria-hidden />
+                        </a>
+                      ) : null}
                     </div>
                   </li>
                 )
