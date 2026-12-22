@@ -24,3 +24,10 @@ test('every template on sale has a demo, preview image, features and sections th
     assert.ok(t.features.length > 0 && t.sections.length > 0, `${t.slug} needs features and sections`)
   }
 })
+
+test('a coming-soon template that links a demo has the demo and image on disk', () => {
+  for (const t of TEMPLATES.filter(t => t.status === 'coming-soon')) {
+    if (t.demo) assert.ok(existsSync(`public${t.demo}`), `${t.slug} demo missing`)
+    if (t.image) assert.ok(existsSync(`public${t.image}`), `${t.slug} image missing`)
+  }
+})
