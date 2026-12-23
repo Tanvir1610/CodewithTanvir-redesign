@@ -114,8 +114,8 @@ export const TEMPLATES: Template[] = [
     name: 'Clinic WhatsApp booking assistant',
     niche: 'n8n automation for clinics, dentists and physiotherapy',
     status: 'available',
-    standardInr: 1999,
-    agencyInr: 5999,
+    standardInr: 2499,
+    agencyInr: 7499,
     summary:
       'An n8n workflow that lets patients book, reschedule and cancel on your clinic’s WhatsApp number, using each doctor’s Google Calendar. Freed slots go to a waitlist, and reminders and a daily report go out on their own.',
     demo: '/demos/clinic-whatsapp-booking/index.html',
