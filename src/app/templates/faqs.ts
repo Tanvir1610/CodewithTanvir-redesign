@@ -7,12 +7,29 @@ export const TEMPLATE_FAQS = [
   { q: 'Is GST added?', a: 'No. CodewithTanvir is not registered under GST, so the price you see is the price you pay.' },
 ]
 
-export const WORKFLOW_FAQS = [
-  { q: 'What do I get after I pay?', a: 'A download button appears on this page straight away. You get the n8n workflow file to import, a setup guide, a sample Google Sheet and the licence. You can download again any time from the same account.' },
-  { q: 'What else do I need?', a: 'An n8n account (n8n Cloud or self-hosted), a Gmail or Google Workspace mailbox, a Google Sheet and a Google Gemini API key. Those are billed by their own companies, and Gemini has a free tier.' },
-  { q: 'Do I need to know coding?', a: 'No. You import one file, connect your Google accounts and fill in a Settings box. The setup guide walks through each step in about 10 minutes. If you would rather not do it yourself, ask for our setup service.' },
-  { q: 'Will it reply to customers on its own?', a: 'Not unless you switch auto-send on. By default every reply waits for you to press Approve. Even with auto-send on, anything that mentions a price, date, stock, discount or promise still waits for you.' },
+type Faq = { q: string; a: string }
+
+const WORKFLOW_COMMON_FAQS: Faq[] = [
   { q: 'Which licence do I need?', a: 'Standard covers one business. Agency covers up to 10 client businesses. Neither lets you resell or share the workflow file itself.' },
   { q: 'Can I get a refund?', a: 'Files download as soon as you pay, so there are no refunds for a change of mind. If the workflow does not work as this page and its guide describe, email us within 30 days with your payment ID. If we cannot fix it within 7 days, you get a full refund. Paid twice by mistake? We refund that at any time.' },
   { q: 'Is GST added?', a: 'No. CodewithTanvir is not registered under GST, so the price you see is the price you pay.' },
 ]
+
+/** Questions for each n8n workflow, by template slug. The licence, refund and GST answers are shared. */
+const WORKFLOW_FAQS: Record<string, Faq[]> = {
+  'ai-enquiry-assistant': [
+    { q: 'What do I get after I pay?', a: 'A download button appears on this page straight away. You get the n8n workflow file to import, a setup guide, a sample Google Sheet and the licence. You can download again any time from the same account.' },
+    { q: 'What else do I need?', a: 'An n8n account (n8n Cloud or self-hosted), a Gmail or Google Workspace mailbox, a Google Sheet and a Google Gemini API key. Those are billed by their own companies, and Gemini has a free tier.' },
+    { q: 'Do I need to know coding?', a: 'No. You import one file, connect your Google accounts and fill in a Settings box. The setup guide walks through each step in about 10 minutes. If you would rather not do it yourself, ask for our setup service.' },
+    { q: 'Will it reply to customers on its own?', a: 'Not unless you switch auto-send on. By default every reply waits for you to press Approve. Even with auto-send on, anything that mentions a price, date, stock, discount or promise still waits for you.' },
+  ],
+  'clinic-whatsapp-booking': [
+    { q: 'What do I get after I pay?', a: 'A download button appears on this page straight away. You get the n8n workflow file to import, a setup guide and the licence. The workflow makes its own Google Sheet the first time you run setup. You can download again any time from the same account.' },
+    { q: 'What else do I need?', a: 'An n8n account (n8n Cloud or self-hosted), a WhatsApp Business Platform number from Meta, a Google account for Sheets and Calendar, and a Google Gemini API key. Those are billed by their own companies. Meta charges for messages the clinic starts, such as reminders, and Gemini has a free tier.' },
+    { q: 'Will it work with the WhatsApp Business app on my phone?', a: 'No. Automation needs a WhatsApp Business Platform (Cloud API) number, set up in Meta’s developer site. The setup guide shows where to find each ID, and our setup service can do it for you.' },
+    { q: 'Does the AI give medical advice?', a: 'No. Gemini only reads what the patient typed, such as the date or the specialist they want. Fixed rules decide every booking, and messages that sound urgent are told to call emergency services.' },
+    { q: 'Do I need to know coding?', a: 'No. You import one file, connect your accounts, fill in one Clinic settings box and click setup once. Most of the 30 minutes goes on Meta’s side. If you would rather not do it yourself, ask for our setup service.' },
+  ],
+}
+
+export const workflowFaqs = (slug: string): Faq[] => [...(WORKFLOW_FAQS[slug] ?? []), ...WORKFLOW_COMMON_FAQS]

@@ -31,3 +31,10 @@ test('a coming-soon template that links a demo has the demo and image on disk', 
     if (t.image) assert.ok(existsSync(`public${t.image}`), `${t.slug} image missing`)
   }
 })
+
+test('every workflow on sale has its own FAQ answers', async () => {
+  const { workflowFaqs } = await import('../src/app/templates/faqs.ts')
+  for (const t of availableTemplates().filter(t => t.kind === 'workflow')) {
+    assert.ok(workflowFaqs(t.slug).length > 3, `${t.slug} needs its own FAQs`)
+  }
+})
