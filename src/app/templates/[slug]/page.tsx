@@ -13,7 +13,7 @@ import { BuyBox } from '@/components/templates/BuyBox'
 import { pageMetadata } from '@/lib/seo'
 import { SITE, absoluteUrl, formatInr } from '@/lib/site'
 import { availableTemplates, findTemplate, kindLabel, kindOf, licencesFor } from '@/lib/templates'
-import { TEMPLATE_FAQS, WORKFLOW_FAQS } from '../faqs'
+import { TEMPLATE_FAQS, workflowFaqs } from '../faqs'
 
 export const dynamicParams = false
 
@@ -127,7 +127,7 @@ export default async function TemplatePage({ params }: Props) {
           </div>
         </section>
 
-        <FaqSection faqs={isWorkflow ? WORKFLOW_FAQS : TEMPLATE_FAQS} title="Before you buy" label="Good to know" />
+        <FaqSection faqs={isWorkflow ? workflowFaqs(t.slug) : TEMPLATE_FAQS} title="Before you buy" label="Good to know" />
       </main>
       <Footer />
       <Chatbot />

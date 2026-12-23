@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the clinic WhatsApp booking assistant works (n8n workflow)</title>
+<meta name="description" content="A walk-through of the clinic WhatsApp booking assistant n8n workflow: patients book, reschedule and cancel on WhatsApp, with Google Calendar slots, a smart waitlist, reminders and a daily report.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#fbfaf8; --card:#fff; --ink:#17171a; --ink2:#55555c; --ink3:#86868d; --line:#e6e3de; --accent:#a3324f; --ok:#1f7a4d; --warn:#9a5b00; --soft:#f3f1ed; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --card:#1c1c1f; --ink:#f2f1ee; --ink2:#c2c1bd; --ink3:#8d8c88; --line:#2e2e32; --accent:#e0718d; --ok:#5fcf97; --warn:#f0b35c; --soft:#232327; } }
+  * { box-sizing: border-box }
+  body { margin:0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink) }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px }
+  .tag { display:inline-block; font-size:13px; color:var(--accent); font-weight:600; letter-spacing:.02em; text-transform:uppercase }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height:1.15; margin: 8px 0 12px }
+  h2 { font-size: 22px; margin: 44px 0 14px }
+  p.lead { font-size: 18px; color: var(--ink2); margin:0; max-width: 680px }
+  .note { font-size: 14px; color: var(--ink3) }
+  ol.flow { list-style:none; padding:0; margin:0; display:grid; gap:12px; counter-reset: s }
+  ol.flow li { counter-increment: s; display:grid; grid-template-columns: 40px 1fr; gap:14px; align-items:start; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px }
+  ol.flow li::before { content: counter(s); width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--soft); font-weight:700; color:var(--accent) }
+  ol.flow strong { display:block }
+  ol.flow span { color: var(--ink2); font-size: 15px }
+  .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px }
+  .mail { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; white-space: pre-wrap; background:var(--soft); border-radius:10px; padding:14px; margin: 12px 0; color: var(--ink) }
+  .btns { display:flex; gap:10px; flex-wrap:wrap }
+  .btn { border-radius:10px; padding:10px 16px; font-weight:600; font-size:15px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:default }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff }
+  table { width:100%; border-collapse: collapse; font-size: 14px }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align: top }
+  th { color: var(--ink3); font-weight:600 }
+  .ok { color: var(--ok); font-weight:600 } .warn { color: var(--warn); font-weight:600 }
+  .scroll { overflow-x:auto }
+  a { color: var(--accent) }
+  .chat { display:grid; gap:8px; background:var(--soft); border-radius:12px; padding:14px }
+  .msg { max-width: 82%; padding:10px 12px; border-radius:12px; font-size:15px; white-space:pre-wrap; background:var(--card); border:1px solid var(--line) }
+  .msg.in { justify-self:start } .msg.out { justify-self:end; background:#e7f7ec; color:#17171a; border-color:#cfe9d7 }
+  @media (prefers-color-scheme: dark) { .msg.out { background:#1d3a2a; color:#f2f1ee; border-color:#2c5240 } }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px } .chip { font-size:13px; font-weight:600; color:var(--ok); border:1px solid var(--line); border-radius:8px; padding:4px 10px; background:var(--card) }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">n8n workflow · walk-through</span>
+  <h1>Clinic WhatsApp booking assistant</h1>
+  <p class="lead">Patients book, reschedule and cancel appointments on your clinic's WhatsApp number. Free slots come from each doctor's Google Calendar, freed slots go to a waitlist, and reminders and a morning report go out on their own.</p>
+  <p class="note">This page shows how the workflow behaves, using a made-up clinic and patients. It is not connected to a real WhatsApp number.</p>
+
+  <h2>What happens when a patient messages</h2>
+  <ol class="flow">
+    <li><div><strong>The message arrives on WhatsApp</strong><span>Typed text in English, Hindi or Hinglish, or a tap on a button. Duplicate messages from WhatsApp are ignored.</span></div></li>
+    <li><div><strong>Urgent messages are caught first</strong><span>Words like chest pain or can't breathe get an instant reply to call emergency services, not a booking.</span></div></li>
+    <li><div><strong>Gemini reads the text, rules decide</strong><span>The AI only pulls out the intent, name, problem, date and specialist. Fixed rules choose every next step, so it never invents a slot or a fee.</span></div></li>
+    <li><div><strong>Free slots come from the doctor's calendar</strong><span>Working days, session hours, slot length, holidays and Busy events in Google Calendar are all respected.</span></div></li>
+    <li><div><strong>The slot is booked, then checked again</strong><span>If two patients tap the same time in the same second, the earlier one keeps it and the other is shown new times.</span></div></li>
+    <li><div><strong>Confirmation with Reschedule and Cancel buttons</strong><span>The visit is saved to Google Calendar and the Appointments sheet.</span></div></li>
+  </ol>
+
+  <h2>Example chat</h2>
+  <div class="card">
+    <div class="chat">
+      <div class="msg in">dentist appointment kal shaam</div>
+      <div class="msg out">Hello! I'm the AI assistant at Neem Clinic. May I have the patient's name, please?</div>
+      <div class="msg in">Riya</div>
+      <div class="msg out">Thanks, Riya! What is the problem?</div>
+      <div class="msg in">tooth pain on the left side</div>
+      <div class="msg out">Available timings with Dr. Mehta on Mon, 28 Dec:<div class="chips"><span class="chip">10:00 AM</span><span class="chip">10:30 AM</span><span class="chip">…</span><span class="chip">5:00 PM</span><span class="chip">5:30 PM</span><span class="chip">6:00 PM</span><span class="chip">More times</span></div></div>
+      <div class="msg in">5:30 PM</div>
+      <div class="msg out">✅ Appointment confirmed
+
+Patient: Riya
+Doctor: Dr. Mehta (Dentist)
+Date: Mon, 28 Dec 2026
+Time: 5:30 PM
+Fee: ₹600<div class="chips"><span class="chip">Reschedule</span><span class="chip">Cancel</span></div></div>
+    </div>
+  </div>
+
+  <h2>What runs by itself</h2>
+  <div class="grid">
+    <div class="card"><strong>Reminders</strong><p class="note">24 hours and 1 hour before each visit, with Confirm, Reschedule and Cancel buttons. Visits staff moved or deleted in the calendar are skipped.</p></div>
+    <div class="card"><strong>Smart waitlist</strong><p class="note">When a day is full, patients can join the waitlist. When someone cancels, everyone waiting gets an offer, and the first to accept gets the slot.</p></div>
+    <div class="card"><strong>8 AM report</strong><p class="note">The owner gets yesterday's new bookings and cancellations, today's patients and today's open slots on WhatsApp.</p></div>
+  </div>
+
+  <h2>Example: the Appointments sheet</h2>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>Patient</th><th>Doctor</th><th>Visit</th><th>Status</th><th>Reminders</th></tr></thead>
+      <tbody>
+        <tr><td>Riya</td><td>Dr. Mehta</td><td>Mon 28 Dec, 5:30 PM</td><td class="ok">Confirmed</td><td>24h sent · patient confirmed</td></tr>
+        <tr><td>Arjun</td><td>Dr. Sharma</td><td>Mon 28 Dec, 11:00 AM</td><td class="warn">Cancelled</td><td>Slot offered to 2 on the waitlist</td></tr>
+        <tr><td>Meena</td><td>Dr. Sharma</td><td>Mon 28 Dec, 11:00 AM</td><td class="ok">Confirmed</td><td>Booked from the waitlist</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What you set up</h2>
+  <div class="grid">
+    <div class="card"><strong>Accounts</strong><p class="note">n8n (Cloud or self-hosted), a WhatsApp Business Platform number from Meta, Google Sheets, Google Calendar and a Google Gemini API key.</p></div>
+    <div class="card"><strong>One Clinic settings box</strong><p class="note">Clinic name and phone, doctors with their fees, working days and hours, slot length, holidays and the owner's number.</p></div>
+    <div class="card"><strong>One-click setup</strong><p class="note">Creates the Google Sheet with every tab and submits the three WhatsApp message templates to Meta for approval.</p></div>
+  </div>
+  <p class="note" style="margin-top:28px">Setup takes about 30 minutes with the guide included in the download, most of it on Meta's side.</p>
+</main>
+</body>
+</html>
