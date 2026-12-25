@@ -120,8 +120,8 @@ export const TEMPLATES: Template[] = [
       'An n8n workflow that lets patients book, reschedule and cancel on your clinic’s WhatsApp number, using each doctor’s Google Calendar. Freed slots go to a waitlist, and reminders and a daily report go out on their own.',
     demo: '/demos/clinic-whatsapp-booking/index.html',
     image: '/templates/clinic-whatsapp-booking.webp',
-    version: '1.0.0',
-    updated: '2026-12-23',
+    version: '1.0.1',
+    updated: '2026-12-25',
     sections: [
       'Patient messages your WhatsApp number',
       'Urgent messages get an emergency reply',
