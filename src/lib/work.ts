@@ -1,17 +1,21 @@
 /**
- * "Selected work": transparent portfolio pages for products CodewithTanvir built itself.
- * Every entry is our own work and is labelled as such. Facts come from the founder
- * (Errorless) or from this repository (the platform). Never add a client name, a result
- * or a number here unless it is real and you can stand behind it.
+ * "Selected work": transparent portfolio pages for client projects and for products
+ * CodewithTanvir built itself. The label on each entry says which one it is. Facts come from
+ * the founder (Errorless), the client's live site (Rutu Ice Cream) or this repository (the
+ * platform). Never add a client name, a result or a number here unless it is real, you can
+ * stand behind it and the client is happy to be shown.
  */
 
 export type WorkScreenshot = { src: string; alt: string; width: number; height: number }
 
+/** A client's own words. Copy them exactly as the client gave them, with their permission. */
+export type Testimonial = { quote: string; name: string; role: string }
+
 export type WorkItem = {
   slug: string
   name: string
-  /** Shown on every card and page so nobody mistakes it for client work. */
-  label: 'Our product' | 'Built by us'
+  /** Shown on every card and page, so it is always clear what is client work and what is our own. */
+  label: 'Client project' | 'Our product' | 'Built by us'
   status: string
   seoTitle: string
   metaDescription: string
@@ -32,6 +36,8 @@ export type WorkItem = {
   services: string[]
   /** The "at a glance" case-study block. Leave timeline out unless the dates are known. */
   glance: { product: string; scope: string; outcome: string; timeline?: string }
+  /** Nothing is shown anywhere until both the quote and the name are filled in. */
+  testimonial?: Testimonial
 }
 
 /** Descriptive link text for each service, used where work pages link to services. */
@@ -45,6 +51,46 @@ export const SERVICE_ANCHORS: Record<string, string> = {
 }
 
 export const WORK: WorkItem[] = [
+  {
+    slug: 'rutu-ice-cream',
+    name: 'Rutu Ice Cream',
+    label: 'Client project',
+    status: 'Live',
+    seoTitle: 'Rutu Ice Cream: Website for a Shop in Anand | CodewithTanvir',
+    metaDescription:
+      'A one-page website for Rutu Ice Cream, an ice cream shop in Anand, Gujarat, with a flavour picker, party orders on WhatsApp, opening hours and directions.',
+    h1: 'Rutu Ice Cream: a one-page website that starts orders on WhatsApp',
+    summary:
+      'Rutu Ice Cream is a shop in Anand, Gujarat, that makes tawa rolls and nitrogen ice cream. We designed and built its website: visitors browse flavours, put together a party order and send it to the shop on WhatsApp.',
+    problem:
+      'The shop’s Google listing had no website, so people who found it there had no page to browse flavours or plan a party order before getting in touch.',
+    role:
+      'Tanvirahmad Vhora leads the project and is the shop’s direct contact. Design, build and publishing were done by CodewithTanvir.',
+    decisions: [
+      { title: 'Orders start as a WhatsApp message', detail: 'Visitors pick flavours, the occasion, the number of guests, a date and pickup or delivery, and the page writes the message for them. Nothing is sent until they press send in WhatsApp, and they deal with the shop directly.' },
+      { title: 'One page with no framework', detail: 'The site is a single HTML page with plain CSS and JavaScript, hosted on Vercel. A shop site this size does not need a database or a content system.' },
+      { title: 'Opening status in Indian time', detail: 'The page works out from the shop’s hours whether it is open now, in Indian time, whatever time zone the visitor’s phone is set to.' },
+      { title: 'Motion the visitor can stop', detail: 'A button pauses the animations and the page remembers the choice. Visitors who ask their device for less motion get a still page from the start.' },
+    ],
+    features: ['Flavour picker with search and filters', 'Party and bulk order builder that writes the WhatsApp message', 'Live open or closed status', 'Call, WhatsApp and directions buttons always in reach on phones', 'Map that loads only when the visitor gets near it', 'Light and dark colours that follow the visitor’s device'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'WhatsApp links', 'Google Maps', 'Vercel'],
+    statusNote:
+      'Live on a Vercel address. The ice cream pictures are computer-made illustrations, not photos of the shop’s products.',
+    next: 'The shop’s full menu, prices and own photos are still to be added.',
+    links: [{ label: 'Visit the Rutu site', href: 'https://rutu-ice-cream.vercel.app/' }],
+    screenshots: [
+      { src: '/work/rutu-ice-cream-home.webp', alt: 'Rutu Ice Cream home page: three ice cream rolls on a steel tawa above the words “Rolled on the tawa. Scooped till midnight.”', width: 1373, height: 832 },
+      { src: '/work/rutu-ice-cream-party-order.webp', alt: 'Party order form on the Rutu site, with the WhatsApp message it writes shown beside it', width: 1373, height: 868 },
+    ],
+    services: ['full-stack-development', 'ui-ux-design'],
+    glance: {
+      product: 'The website of Rutu Ice Cream, a client project',
+      scope: 'Page design, writing, the flavour picker, the WhatsApp order builder, illustrations and publishing',
+      outcome: 'Live, with 12 flavours to browse and party orders that open in WhatsApp ready to send',
+    },
+    // Fill this in only with the shop's own words. While it is empty the site shows no testimonial.
+    testimonial: { quote: '', name: '', role: '' },
+  },
   {
     slug: 'errorless',
     name: 'Errorless',
@@ -114,6 +160,10 @@ export const WORK: WorkItem[] = [
     },
   },
 ]
+
+/** The item's testimonial, or undefined while the quote or the name is still empty. */
+export const testimonialOf = (w: WorkItem): Testimonial | undefined =>
+  w.testimonial?.quote.trim() && w.testimonial.name.trim() ? w.testimonial : undefined
 
 export const getWork = (slug: string) => WORK.find(w => w.slug === slug)
 export const workForService = (serviceSlug: string) => WORK.filter(w => w.services.includes(serviceSlug))

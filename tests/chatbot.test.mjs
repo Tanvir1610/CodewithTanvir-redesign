@@ -223,7 +223,7 @@ test('published promises and policies are answered from their sources, and nothi
     ['Do I own the source code?', 'code-ownership', /Terms of Service/],
     ['Do you have internships?', 'careers', /students and freshers/],
     ['How can I contact the company?', 'contact', /24 hours \(Mon–Sat\)/],
-    ['Can I see your portfolio?', 'portfolio-platform', /don't have client case studies/],
+    ['Can I see your portfolio?', 'portfolio-platform', /Client work: Rutu Ice Cream/],
   ]) { const r = ask(q); assert.equal(r.matchedIds[0], id, q); assert.match(r.text, must, q) }
   const portfolio = kb.entries.find(e => e.id === 'portfolio-platform').answer
   assert.ok(!/permission/i.test(portfolio), 'portfolio entry must not assert a client-permission policy the site never states')

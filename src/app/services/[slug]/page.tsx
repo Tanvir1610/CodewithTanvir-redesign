@@ -187,7 +187,7 @@ export default async function ServicePage({ params }: Props) {
           <section className="section" aria-labelledby="built-title">
             <div className="section-inner rpy">
               <div className="section-label">Built by us</div>
-              <h2 id="built-title" className="section-heading">Our own work in this area</h2>
+              <h2 id="built-title" className="section-heading">Our work in this area</h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, marginTop: 32 }}>
                 {built.map(b => (
                   <div key={b.slug} className="card" style={{ padding: 24, display: 'flex', flexDirection: 'column' }}>

@@ -1,21 +1,27 @@
 import Link from 'next/link'
 import { ArrowUpRight, Rocket } from 'lucide-react'
 import { SHOWCASE } from '@/lib/site'
-import { WORK } from '@/lib/work'
+import { WORK, testimonialOf } from '@/lib/work'
+import { ClientQuote } from '@/components/shared/ClientQuote'
+import { WorkCard } from '@/components/shared/WorkCard'
 
 /**
- * Proof section built only from work that exists. Client testimonials and case studies
- * go here once real clients agree to be featured.
+ * Proof section built only from work that exists. A client's testimonial appears under the
+ * projects once its quote is filled in in work.ts, and nothing is shown before that.
  */
 export function Showcase() {
+  const quotes = WORK.flatMap(w => {
+    const testimonial = testimonialOf(w)
+    return testimonial ? [{ project: w.name, slug: w.slug, testimonial }] : []
+  })
   return (
     <section className="section" aria-labelledby="showcase-title">
       <div className="section-inner rpy">
         <div className="section-label fade-up">Our work</div>
-        <h2 id="showcase-title" className="section-heading fade-up delay-1">Built in-house</h2>
+        <h2 id="showcase-title" className="section-heading fade-up delay-1">Client work and our own products</h2>
         <p className="lead fade-up delay-2">
-          We&apos;re a new studio, so instead of borrowed logos here is what we have built ourselves — the same
-          stack and standards your project gets.
+          We&apos;re a new studio, so this list is short and every item on it is real. Each one says whether we made
+          it for a client or for ourselves.
         </p>
 
         <ul style={{ listStyle: 'none', padding: 0, margin: '40px 0 0', display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))' }}>
@@ -23,7 +29,7 @@ export function Showcase() {
             const external = p.url.startsWith('http')
             const work = WORK.find(w => w.name === p.name)
             return (
-              <li key={p.name} className={`card card-hover fade-up delay-${(i % 2) + 1}`} style={{ padding: 28, display: 'flex', flexDirection: 'column' }}>
+              <WorkCard key={p.name} shot={work?.screenshots[0]} className={`fade-up delay-${(i % 2) + 1}`}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', marginBottom: 16, flexWrap: 'wrap' }}>
                   <span className="chip">{p.kind}</span>
                   <span className="chip" style={{ color: p.status === 'Live' ? 'var(--success)' : 'var(--accent)' }}>{p.status}</span>
@@ -47,15 +53,21 @@ export function Showcase() {
                   </a>
                 ) : null}
                 </div>
-              </li>
+              </WorkCard>
             )
           })}
         </ul>
 
+        {quotes.length > 0 && (
+          <div className="fade-up" style={{ display: 'grid', gap: 16, marginTop: 16 }}>
+            {quotes.map(q => <ClientQuote key={q.slug} testimonial={q.testimonial} project={q.project} />)}
+          </div>
+        )}
+
         <div className="card fade-up" style={{ padding: '22px 24px', marginTop: 16, display: 'flex', gap: 16, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
           <p style={{ margin: 0, color: 'var(--fg)', fontSize: 16, display: 'flex', gap: 12, alignItems: 'center' }}>
             <Rocket size={20} aria-hidden style={{ color: 'var(--accent)', flexShrink: 0 }} />
-            Your project could be our first featured case study.
+            Your project could be the next one here.
           </p>
           <Link href="/contact" className="btn-solid btn-sm">Book a free discovery call <ArrowUpRight size={16} aria-hidden /></Link>
         </div>

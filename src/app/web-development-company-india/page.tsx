@@ -15,7 +15,7 @@ import { WORK } from '@/lib/work'
  * One focused landing page for "web development company in India". It must stay distinct from
  * the homepage and the full-stack service page: it answers what an Indian business wants to know
  * before hiring a studio (location, remote delivery, payment, registration, price ranges, proof).
- * Facts only: no client names, results or invented figures.
+ * Facts only: no invented results or figures. The work list comes from src/lib/work.ts.
  */
 const PATH = '/web-development-company-india'
 const TITLE = 'Web Development Company in India | CodewithTanvir'
@@ -144,7 +144,7 @@ export default function WebDevelopmentCompanyIndiaPage() {
 
           <section style={{ marginBottom: 44 }}>
             <H2>Proof: what we have built</H2>
-            <Para>We are a new studio, so instead of borrowed logos we show our own products, labelled as our own work:</Para>
+            <Para>We are a new studio, so this list is short. Each item says whether it was made for a client or is our own product:</Para>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 16 }}>
               {WORK.map(w => (
                 <li key={w.slug} className="card" style={{ padding: 22 }}>

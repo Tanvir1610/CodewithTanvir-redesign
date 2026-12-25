@@ -151,8 +151,20 @@ export const STATS = [
   { val: 'Weekly', lbl: 'Progress demos' },
 ]
 
-/** Work we have built ourselves. Add client projects here only with the client's permission. */
+/**
+ * Client projects and work we have built ourselves. `kind` says which is which. Add client
+ * projects here only with the client's permission. Pictures and testimonials live in work.ts.
+ */
 export const SHOWCASE = [
+  {
+    name: 'Rutu Ice Cream',
+    kind: 'Client project',
+    status: 'Live',
+    desc: 'A one-page website for an ice cream shop in Anand, Gujarat. Visitors browse flavours, put together a party order and send it to the shop on WhatsApp.',
+    url: 'https://rutu-ice-cream.vercel.app/',
+    cta: 'Visit the site',
+    tech: ['HTML', 'CSS', 'JavaScript', 'WhatsApp', 'Google Maps'],
+  },
   {
     name: 'Errorless',
     kind: 'Own product',

@@ -604,6 +604,12 @@ textarea.field { resize: vertical; min-height: 140px; }
 .prose-legal p, .prose-legal li { color: var(--fg2); font-size: 16px; line-height: 1.8; }
 .prose-legal ul { padding-left: 20px; list-style: disc; margin: 8px 0; }
 
+/* A work card with a picture takes the whole row: picture above the text, then beside it from 900px. */
+.work-feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; }
+.work-feature-img { width: 100%; height: auto; border-radius: 10px; }
+.work-feature-text { display: flex; flex-direction: column; padding: 16px; }
+@media (min-width: 900px) { .work-feature { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: center; } }
+
 /* Legacy project list (kept for compatibility) */
 .project-list-item { display: grid; grid-template-columns: 48px 1fr; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
 @media (min-width: 768px) { .project-list-item { grid-template-columns: 64px 1fr 160px; } }
