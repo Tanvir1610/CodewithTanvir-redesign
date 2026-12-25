@@ -30,6 +30,14 @@ const WORKFLOW_FAQS: Record<string, Faq[]> = {
     { q: 'Does the AI give medical advice?', a: 'No. Gemini only reads what the patient typed, such as the date or the specialist they want. Fixed rules decide every booking, and messages that sound urgent are told to call emergency services.' },
     { q: 'Do I need to know coding?', a: 'No. You import one file, connect your accounts, fill in one Clinic settings box and click setup once. Most of the 30 minutes goes on Meta’s side. If you would rather not do it yourself, ask for our setup service.' },
   ],
+  'beauty-parlour-whatsapp': [
+    { q: 'What do I get after I pay?', a: 'A download button appears on this page straight away. You get the n8n workflow file to import, a starter spreadsheet with the text of all 8 WhatsApp templates, a setup guide and the licence. You can download again any time from the same account.' },
+    { q: 'What else do I need?', a: 'An n8n account (n8n Cloud or self-hosted), a WhatsApp Business Platform number from Meta, a Google account for Sheets and an OpenAI API key. For missed calls you also need a phone number with a service such as Exotel. Those are billed by their own companies, and Meta charges for messages you start, such as reminders and offers.' },
+    { q: 'Will it work with the WhatsApp Business app on my phone?', a: 'No. Automation needs a WhatsApp Business Platform (Cloud API) number, set up in Meta’s developer site. The setup guide shows where to find each ID, and our setup service can do it for you.' },
+    { q: 'Can I use it without the missed-call part?', a: 'Yes. Leave that step out and everything else works: WhatsApp booking, waitlist, reminders, offers and review requests.' },
+    { q: 'Does it handle more than one beautician?', a: 'Yes. Set how many customers you can serve at the same time. Customers pick a time, not a particular beautician, and every service uses one slot of the length you choose.' },
+    { q: 'Do I need to know coding?', a: 'No. You import one file, connect your accounts, fill in one Settings box and copy 8 message texts into Meta. Allow about an hour, most of it on Meta’s side. If you would rather not do it yourself, ask for our setup service.' },
+  ],
 }
 
 export const workflowFaqs = (slug: string): Faq[] => [...(WORKFLOW_FAQS[slug] ?? []), ...WORKFLOW_COMMON_FAQS]
