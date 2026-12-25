@@ -150,8 +150,8 @@ export const TEMPLATES: Template[] = [
     name: 'Beauty parlour WhatsApp assistant',
     niche: 'n8n automation for beauty parlours, salons and spas',
     status: 'available',
-    standardInr: 2499,
-    agencyInr: 7499,
+    standardInr: 3000,
+    agencyInr: 8000,
     summary:
       'An n8n workflow that turns missed calls and WhatsApp messages into parlour bookings. It also sends reminders, fills cancelled slots from a waitlist, brings customers back with offers and asks for Google reviews.',
     demo: '/demos/beauty-parlour-whatsapp/index.html',
