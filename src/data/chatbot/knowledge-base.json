@@ -679,8 +679,8 @@
     {
       "links": [
         {
-          "label": "About us",
-          "href": "/about"
+          "label": "See our work",
+          "href": "/work"
         },
         {
           "label": "Contact us",
@@ -701,12 +701,14 @@
         "case study",
         "case studies",
         "clients",
-        "work you have done"
+        "client projects",
+        "work you have done",
+        "rutu ice cream"
       ],
       "id": "portfolio-platform",
       "category": "product",
-      "title": "Our own website (portfolio)",
-      "answer": "The work we currently list on this website is what we built ourselves: Errorless (our own product) and this website, which includes marketing pages, a client dashboard with projects, messages and payments, Razorpay checkout, and a full recruitment system with an applicant tracker. I don't have client case studies to show here. Contact tanvir@codewithtanvir.in to discuss what you need.",
+      "title": "Our work (portfolio)",
+      "answer": "Client work: Rutu Ice Cream. A one-page website for an ice cream shop in Anand, Gujarat. Visitors browse flavours, put together a party order and send it to the shop on WhatsApp. We also built Errorless (our own product) and this website, which includes marketing pages, a client dashboard with projects, messages and payments, Razorpay checkout, and a full recruitment system with an applicant tracker. The Work page has the details of each. Contact tanvir@codewithtanvir.in to discuss what you need.",
       "source": "site.ts SHOWCASE"
     },
     {

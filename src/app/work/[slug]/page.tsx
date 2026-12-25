@@ -7,10 +7,11 @@ import { Navbar }        from '@/components/layout/Navbar'
 import { Footer }        from '@/components/layout/Footer'
 import { Chatbot }       from '@/components/shared/ChatbotLazy'
 import { ClientEffects } from '@/components/shared/ClientEffects'
+import { ClientQuote }   from '@/components/shared/ClientQuote'
 import { JsonLd, breadcrumbLd, webPageLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo'
 import { SERVICES, SITE, absoluteUrl } from '@/lib/site'
-import { SERVICE_ANCHORS, WORK, getWork } from '@/lib/work'
+import { SERVICE_ANCHORS, WORK, getWork, testimonialOf } from '@/lib/work'
 
 export const dynamicParams = false
 
@@ -38,6 +39,8 @@ export default async function WorkPage({ params }: Props) {
   const path = `/work/${slug}`
   const services = SERVICES.filter(s => w.services.includes(s.slug))
   const ownProduct = w.label === 'Our product'
+  const clientProject = w.label === 'Client project'
+  const testimonial = testimonialOf(w)
   const firstExternal = w.links.find(l => l.href.startsWith('http'))
 
   const itemLd = ownProduct
@@ -59,6 +62,7 @@ export default async function WorkPage({ params }: Props) {
         '@id': `${absoluteUrl(path)}#work`,
         name: w.name,
         description: w.summary,
+        ...(clientProject && firstExternal && { url: firstExternal.href }),
         creator: { '@id': `${SITE.url}/#org` },
       }
 
@@ -110,13 +114,21 @@ export default async function WorkPage({ params }: Props) {
           </section>
         )}
 
+        {testimonial && (
+          <section className="section" aria-label={`What ${w.name} says`}>
+            <div className="section-inner" style={{ paddingTop: 56, maxWidth: 960 }}>
+              <ClientQuote testimonial={testimonial} />
+            </div>
+          </section>
+        )}
+
         <section className="section" aria-labelledby="glance-title">
           <div className="section-inner" style={{ paddingTop: 56, paddingBottom: 56, maxWidth: 960 }}>
             <div className="card" style={{ padding: 28 }}>
               <h2 id="glance-title" style={{ fontSize: 22, color: 'var(--fg)', marginBottom: 18 }}>At a glance</h2>
               <dl className="glance-list">
                 {([
-                  ['Product', w.glance.product],
+                  [clientProject ? 'Project' : 'Product', w.glance.product],
                   ['Problem', w.problem],
                   ['Scope', w.glance.scope],
                   ['Technology', w.stack.join(', ')],
@@ -176,7 +188,7 @@ export default async function WorkPage({ params }: Props) {
         <section className="section" style={{ background: 'var(--bg2)' }} aria-labelledby="services-title">
           <div className="section-inner" style={{ paddingTop: 56, paddingBottom: 56 }}>
             <h2 id="services-title" style={{ fontSize: 22, color: 'var(--fg)', marginBottom: 16 }}>Want something like this built for you?</h2>
-            <p style={{ color: 'var(--fg2)', fontSize: 16, margin: '0 0 20px' }}>{w.name} is our own work. The same skills are available as services:</p>
+            <p style={{ color: 'var(--fg2)', fontSize: 16, margin: '0 0 20px' }}>{clientProject ? `We made this for ${w.name}.` : `${w.name} is our own work.`} The same skills are available as services:</p>
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px', display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {services.map(s => <li key={s.slug}><Link href={`/services/${s.slug}`} className="chip" style={{ textDecoration: 'none', padding: '8px 14px' }}>{SERVICE_ANCHORS[s.slug] ?? s.title}</Link></li>)}
             </ul>

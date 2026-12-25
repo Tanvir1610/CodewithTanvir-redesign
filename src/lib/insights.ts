@@ -290,7 +290,7 @@ export const INSIGHTS: Insight[] = [
         'No work they can show at all, and no honest explanation why.',
       ] },
       { h: 'How we answer these questions', p: [
-        'We are a new, founder-led studio, so you work directly with the founder who writes your code. Our [selected work](/work) is our own products, clearly labelled as such. Every project has a written scope and a fixed price, payment is in milestones, you see a demo every week, and you own the code. Our prices are public on the [pricing page](/pricing).',
+        'We are a new, founder-led studio, so you work directly with the founder who writes your code. Our [selected work](/work) says which projects were made for clients and which are our own products. Every project has a written scope and a fixed price, payment is in milestones, you see a demo every week, and you own the code. Our prices are public on the [pricing page](/pricing).',
         'To see how we approach a project, read about our [full-stack web development](/services/full-stack-development), or [book a free discovery call](/contact).'] },
     ],
     service: { slug: 'full-stack-development', anchor: 'full-stack web development' },

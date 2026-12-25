@@ -7,7 +7,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --experimental-strip-types --no-warnings tests/recruitment.test.ts tests/migration.test.ts tests/leads.test.ts tests/chatbot.test.mjs tests/agent.test.ts tests/templates.test.ts tests/auth-pages.test.ts tests/budget.test.ts tests/website-check.test.ts",
+    "test": "node --test --experimental-strip-types --no-warnings tests/recruitment.test.ts tests/migration.test.ts tests/leads.test.ts tests/chatbot.test.mjs tests/agent.test.ts tests/templates.test.ts tests/auth-pages.test.ts tests/budget.test.ts tests/website-check.test.ts tests/work.test.ts",
     "lead-alert:test": "node --env-file-if-exists=.env.local --experimental-strip-types --no-warnings scripts/test-lead-alert.mjs",
     "chatbot:kb": "node --experimental-strip-types --no-warnings scripts/build-chatbot-kb.mjs",
     "chatbot:check": "node --experimental-strip-types --no-warnings scripts/build-chatbot-kb.mjs --check"

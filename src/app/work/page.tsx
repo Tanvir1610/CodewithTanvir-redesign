@@ -6,13 +6,14 @@ import { Footer }        from '@/components/layout/Footer'
 import { Chatbot }       from '@/components/shared/ChatbotLazy'
 import { ClientEffects } from '@/components/shared/ClientEffects'
 import { JsonLd, breadcrumbLd, webPageLd } from '@/components/seo/JsonLd'
+import { WorkCard }      from '@/components/shared/WorkCard'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 import { WORK } from '@/lib/work'
 
-const TITLE = 'Selected Work: Products We Built Ourselves'
+const TITLE = 'Selected Work: Client Work and Our Own Products'
 const DESCRIPTION =
-  'Products CodewithTanvir built in-house, including Errorless, our AI code debugging tool, and this platform, with the problem, stack and decisions behind each.'
+  'A website for Rutu Ice Cream in Anand, plus our own products: Errorless, an AI code debugging tool, and this platform. The problem, stack and decisions behind each.'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/work' })
 
@@ -36,10 +37,10 @@ export default function WorkIndexPage() {
           <div className="glow-orb" aria-hidden style={{ width: 480, height: 480, background: 'var(--accent2)', top: '-20%', right: '-10%' }} />
           <div className="section-inner" style={{ position: 'relative' }}>
             <div className="section-label rise">Selected work</div>
-            <h1 className="page-title rise rise-1">Products we built ourselves</h1>
+            <h1 className="page-title rise rise-1">Client work and our own products</h1>
             <p className="lead rise rise-2" style={{ maxWidth: 760 }}>
-              CodewithTanvir is a new studio, so instead of borrowed logos or invented case studies, here is work we designed and built
-              in-house, labelled as our own, with the problem, the stack and the decisions behind it.
+              CodewithTanvir is a new studio, so this list is short and every item on it is real. Each one says whether we made it for a
+              client or for ourselves, with the problem, the stack and the decisions behind it.
             </p>
           </div>
         </header>
@@ -48,7 +49,7 @@ export default function WorkIndexPage() {
           <div className="section-inner rpy">
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))' }}>
               {WORK.map(w => (
-                <li key={w.slug} className="card card-hover" style={{ padding: 28, display: 'flex', flexDirection: 'column' }}>
+                <WorkCard key={w.slug} shot={w.screenshots[0]}>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
                     <span className="chip">{w.label}</span>
                     <span className="chip" style={{ color: w.status === 'Live' ? 'var(--success)' : 'var(--accent)' }}>{w.status}</span>
@@ -61,7 +62,7 @@ export default function WorkIndexPage() {
                   <Link href={`/work/${w.slug}`} className="btn-solid btn-sm" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
                     How we built {w.name} <ArrowRight size={16} className="btn-arrow" aria-hidden />
                   </Link>
-                </li>
+                </WorkCard>
               ))}
             </ul>
           </div>

@@ -183,13 +183,14 @@ add({
   links: [{ label: 'Errorless website', href: 'https://errorless.vercel.app/' }, { label: errorless.cta || 'Try Errorless', href: errorless.url }],
   source: 'site.ts SHOWCASE[Errorless]; official product URL from the owner',
 })
-const platform = SHOWCASE.find(s => s.name !== 'Errorless')
+const platform = SHOWCASE.find(s => s.kind === 'This website')
+const clientWork = SHOWCASE.filter(s => s.kind === 'Client project')
 if (platform) add({
-  id: 'portfolio-platform', category: 'product', title: 'Our own website (portfolio)',
-  keywords: ['portfolio', 'projects', 'previous work', 'past work', 'examples', 'case study', 'case studies', 'clients', 'work you have done'],
+  id: 'portfolio-platform', category: 'product', title: 'Our work (portfolio)',
+  keywords: ['portfolio', 'projects', 'previous work', 'past work', 'examples', 'case study', 'case studies', 'clients', 'client projects', 'work you have done', ...clientWork.map(c => c.name.toLowerCase())],
   examples: ['Do you have a portfolio?', 'Can I see your previous work?', 'What projects have you built?'],
-  answer: `The work we currently list on this website is what we built ourselves: Errorless (our own product) and this website, which includes ${platform.desc.replace(/^The site you are on: /, '')} I don't have client case studies to show here. Contact ${SITE.email} to discuss what you need.`,
-  links: [{ label: 'About us', href: '/about' }, { label: 'Contact us', href: '/contact' }],
+  answer: `${clientWork.length ? `Client work: ${clientWork.map(c => `${c.name}. ${c.desc}`).join(' ')} We also built` : 'We built'} Errorless (our own product) and this website, which includes ${platform.desc.replace(/^The site you are on: /, '')} The Work page has the details of each. Contact ${SITE.email} to discuss what you need.`,
+  links: [{ label: 'See our work', href: '/work' }, { label: 'Contact us', href: '/contact' }],
   source: 'site.ts SHOWCASE',
 })
 

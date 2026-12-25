@@ -23,7 +23,7 @@ Key facts:
 - Core stack: Next.js, React, TypeScript, React Native (Expo), Node.js, Python, PostgreSQL, Supabase, Figma, OpenAI, Claude API.
 - Process: ${PROCESS.map(p => p.title).join(' → ')}.
 - Pricing (INR, no GST charged${FOUNDING_SPOTS_LEFT > 0 ? '; founding-client prices for the first 3 clients' : ''}): ${PACKAGES.map(p => `${p.name} ${p.from ? 'from ' : ''}${formatInr(FOUNDING_SPOTS_LEFT > 0 ? p.foundingInr : p.standardInr)}${p.unit ?? ''}`).join('; ')}. Full details: ${SITE.url}/pricing
-- Own work: ${SHOWCASE.map(s => `${s.name} (${s.status.toLowerCase()})${s.url.startsWith('http') ? ` ${s.url}: ${s.desc}` : ''}`).join('; ')}.
+- Work: ${SHOWCASE.map(s => `${s.name} (${s.kind.toLowerCase()}, ${s.status.toLowerCase()})${s.url.startsWith('http') ? ` ${s.url}: ${s.desc}` : ''}`).join('; ')}.
 - Contact: ${SITE.email} or ${SITE.phone} — replies within 24 hours.
 - Policies: [Terms](${u('/terms')}), [Privacy](${u('/privacy')}), [Refunds](${u('/refund-policy')}).
 
@@ -33,7 +33,7 @@ Key facts:
 - [Services](${u('/services')}): Each service, what is included and the tech stack
 ${SERVICES.filter(sv => SERVICE_PAGES[sv.slug]).map(sv => `- [${sv.title}](${u(`/services/${sv.slug}`)}): ${SERVICE_PAGES[sv.slug].metaDescription}`).join('\n')}
 - [Web development company in India](${u('/web-development-company-india')}): How the studio works with businesses across India: location, remote delivery, payment, registration and prices
-- [Selected work](${u('/work')}): Products the studio built itself, labelled as its own work
+- [Selected work](${u('/work')}): Client projects and the studio's own products, each labelled as one or the other
 ${WORK.map(w => `- [${w.name}](${u(`/work/${w.slug}`)}): ${w.label}, ${w.status.toLowerCase()}. ${w.metaDescription}`).join('\n')}
 - [Insights](${u('/insights')}): Guides for business owners
 ${INSIGHTS.map(a => `- [${a.h1}](${u(`/insights/${a.slug}`)}): ${a.description}`).join('\n')}
