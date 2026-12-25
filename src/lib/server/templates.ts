@@ -9,6 +9,7 @@ export const TEMPLATE_FILES: Record<string, string> = {
   'gulmohar-salon': 'gulmohar/gulmohar-v1.1.0.zip',
   'ai-enquiry-assistant': 'ai-enquiry-assistant/ai-enquiry-assistant-v1.0.0.zip',
   'clinic-whatsapp-booking': 'clinic-whatsapp-booking/clinic-whatsapp-booking-v1.0.0.zip',
+  'beauty-parlour-whatsapp': 'beauty-parlour-whatsapp/beauty-parlour-whatsapp-v1.0.0.zip',
   'neem-clinic': 'neem/neem-v1.0.0.zip',
   'akhada-gym': 'akhada/akhada-v1.0.0.zip',
   'pathshala-coaching': 'pathshala/pathshala-v1.0.0.zip',
