@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Sutravani silk store</title>
+<meta name="description" content="An online silk saree store: shop by look, browse sarees, half sarees and blouses on a clothes rail, build a three-silk set and check out.">
+<meta property="og:type" content="website"><meta property="og:title" content="Sutravani silk store"><meta property="og:description" content="An online silk saree store: shop by look, browse sarees, half sarees and blouses on a clothes rail, build a three-silk set and check out.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4f1426">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="sr" href="#looks">Skip to the looks</a>
+<div id="splash" aria-hidden="true"></div>
+
+<header id="nav">
+  <a href="#home" class="brand" aria-label="Sutravani, home"></a>
+  <nav id="links" aria-label="Sections"></nav>
+  <div class="acts">
+    <button class="ic" id="openWish" aria-label="Saved pieces"></button>
+    <button class="ic" id="openBag" aria-label="Bag"><span class="n" hidden></span></button>
+    <button class="go" id="openApp">Open the app<i></i></button>
+    <button class="ic" id="openMenu" aria-label="Menu" aria-expanded="false"></button>
+  </div>
+</header>
+
+<main>
+<section id="home">
+  <div class="stage">
+    <img src="img/hero.webp" alt="A teak-shelved saree shop at golden hour, with folded silks on both walls and a carved arch at the end" fetchpriority="high">
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <div class="beat on"><h1>Come in. The silks are warm from the loom.</h1><p>Handwoven sarees, half sarees and blouses, styled head to toe.</p><a class="go" href="#looks">Try the looks<i></i></a></div>
+    <div class="beat"><h2>Six metres of patience.</h2><p>One warp, two hands and a border that is woven in, never stitched on.</p></div>
+    <div class="beat"><h2>Now find the one that is yours.</h2><a class="go" href="#rail">Browse the rail<i></i></a></div>
+  </div>
+</section>
+
+<section id="moods" class="pad">
+  <div class="head split"><h2>Six occasions. <em>One drape each.</em></h2><p>Start with where you are going. Each arch opens the silks that belong there.</p></div>
+  <div id="arches"></div>
+</section>
+
+<section id="looks">
+  <div class="lookL">
+    <div class="head"><h2>Wear the <em>whole look.</em></h2><p>Eight looks, styled head to toe. Tap one to see its pieces.</p></div>
+    <div id="lookRing" class="ring" tabindex="0" aria-label="Looks, use left and right arrow keys"></div>
+    <div class="lookNav"><button class="ic" id="lookPrev" aria-label="Previous look"></button><span id="lookName" aria-live="polite"></span><button class="ic" id="lookNext" aria-label="Next look"></button></div>
+  </div>
+  <aside id="lookR" aria-label="Pieces in this look"></aside>
+</section>
+
+<section id="silks">
+  <div class="head split"><h2>Play a <em>colour.</em></h2><p>Drag the deck, tilt a card, press <span class="dot"></span> to drop that saree in your bag.</p></div>
+  <div id="deck" class="ring" tabindex="0" aria-label="Silk cards, use left and right arrow keys"></div>
+</section>
+
+<section id="rail">
+  <div class="head mid"><h2>Every piece, <em>on one rail.</em></h2></div>
+  <div id="filters" role="group" aria-label="Filter the rail"></div>
+  <div id="railBox"></div>
+  <p class="hint" id="railHint"></p>
+</section>
+
+<section id="muse">
+  <div class="head split"><h2>Ten portraits. <em>Ten weaves.</em></h2><p>Kanjivaram, Paithani, tissue and chiffon, shown the way they are worn. Pause on a drape and add it to your bag.</p></div>
+  <div id="arc" class="ring" tabindex="0" aria-label="Portraits, use left and right arrow keys"></div>
+  <svg id="curve" viewBox="0 0 1400 170" aria-hidden="true"><path id="cv" d="M-400 230Q700 -90 1800 230" fill="none"/><text><textPath href="#cv" startOffset="0"></textPath></text></svg>
+  <div class="row"><button class="go" data-open="bag"><span id="museBag">View bag</span><i></i></button><a class="go pale" href="#rail">Shop the rail<i></i></a></div>
+</section>
+
+<section id="film" class="pad">
+  <div class="col up" aria-hidden="true"></div>
+  <div class="mid"><div class="head mid"><h2>See how it <em>falls.</em></h2></div>
+    <div class="frame"><div id="screen" role="img" aria-label="A slow sequence of portraits and close-up silks"></div><button id="filmBtn" aria-label="Pause the film"></button></div>
+    <a class="go" href="#bridal">Shop the collection<i></i></a></div>
+  <div class="col down" aria-hidden="true"></div>
+</section>
+
+<section id="reels">
+  <div class="head split"><h2>Silk, <em>on the move.</em></h2><div><p>Five short stories of one drape each. Tap the centre one to open it full screen.</p><div class="ctl"><button class="ic" id="rPrev" aria-label="Previous story"></button><button class="ic dark" id="rPlay" aria-label="Pause"></button><button class="ic" id="rNext" aria-label="Next story"></button></div></div></div>
+  <div id="flow" class="ring" tabindex="0" aria-label="Stories, use left and right arrow keys"></div>
+</section>
+
+<section id="bridal">
+  <div class="head mid"><h2>The wedding <em>trunk.</em></h2><p>For the muhurtham, the reception and the morning after.</p></div>
+  <div id="fan" class="ring" tabindex="0" aria-label="Bridal sarees, use left and right arrow keys"></div>
+  <div id="fanInfo" aria-live="polite"></div>
+</section>
+
+<section id="weave">
+  <div class="head mid"><h2>Three silks, <em>one weave.</em></h2><p>Pick any three for a trousseau set and take 10% off.</p></div>
+  <canvas id="loom" role="img" aria-label="Three threads that turn into ribbons of the silks you choose"></canvas>
+  <div class="wrow"><ol id="slots"></ol><div class="wmid"><p id="wname" aria-live="polite"></p><div id="swatches"></div></div><div class="wbuy"><p id="wprice"></p><button class="go flat" id="wadd" disabled></button></div></div>
+</section>
+
+<section id="app" class="pad">
+  <div><h2>The same shop, <em>in your pocket.</em></h2><p>The app shares your bag and saved pieces with this page. Shop by look, search the full collection, check out and follow an order.</p><button class="go" data-open="app">Open it full screen<i></i></button></div>
+  <div class="phone"><iframe title="Sutravani mobile app" data-src="app.html" loading="lazy"></iframe></div>
+</section>
+</main>
+
+<footer>
+  <div class="card">
+    <div class="ft"><h2>Woven by hand.<br>Worn for <em>decades.</em></h2><span class="big">Sutravani</span></div>
+    <div class="fc" id="fcols"></div>
+    <div class="fb"><span>© 2026 Sutravani. Demo store: products, prices and pictures are samples.</span><a href="#home">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<div id="ticker" aria-hidden="true"><svg viewBox="0 0 1440 14" preserveAspectRatio="none"><path d="M0 8C240 0 420 13 720 7S1200 1 1440 9V14H0z"/></svg><div></div></div>
+<div id="toast" role="status"></div>
+
+<dialog id="drawer" class="side" aria-label="Bag"></dialog>
+<dialog id="menu" class="side" aria-label="Menu"></dialog>
+<dialog id="story" aria-label="Story"></dialog>
+<dialog id="appFull" aria-label="Mobile app"><button class="ic" aria-label="Close the app"></button><iframe title="Sutravani mobile app"></iframe></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.42C0 .36.06.36.07.31.06.25.13.23.16.2.17.13.26.13.3.09.36.1.44.05.5 0 .56.05.64.1.7.09.74.13.83.13.84.2.87.23.94.25.93.31.94.36 1 .36 1 .42V1Z"/></clipPath></svg>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ring.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

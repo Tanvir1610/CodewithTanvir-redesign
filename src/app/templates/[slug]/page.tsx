@@ -13,7 +13,7 @@ import { BuyBox } from '@/components/templates/BuyBox'
 import { pageMetadata } from '@/lib/seo'
 import { SITE, absoluteUrl, formatInr } from '@/lib/site'
 import { availableTemplates, findTemplate, kindLabel, kindOf, licencesFor } from '@/lib/templates'
-import { TEMPLATE_FAQS, workflowFaqs } from '../faqs'
+import { websiteFaqs, workflowFaqs } from '../faqs'
 
 export const dynamicParams = false
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = findTemplate(slug)
   if (!t) return {}
   return pageMetadata({
-    title: kindOf(t) === 'workflow' ? `${t.name}: ${kindLabel('workflow')}` : `${t.name}: Next.js website template for ${t.niche.toLowerCase()}`,
+    title: kindOf(t) === 'workflow' ? `${t.name}: ${kindLabel('workflow')}` : `${t.name}: ${t.stack.some(s => s.startsWith('Next.js')) ? 'Next.js ' : ''}website template for ${t.niche.toLowerCase()}`,
     description: `${t.summary} ${formatInr(t.standardInr)}, instant download.`.slice(0, 160),
     path: `/templates/${slug}`,
   })
@@ -127,7 +127,7 @@ export default async function TemplatePage({ params }: Props) {
           </div>
         </section>
 
-        <FaqSection faqs={isWorkflow ? workflowFaqs(t.slug) : TEMPLATE_FAQS} title="Before you buy" label="Good to know" />
+        <FaqSection faqs={isWorkflow ? workflowFaqs(t.slug) : websiteFaqs(t.slug)} title="Before you buy" label="Good to know" />
       </main>
       <Footer />
       <Chatbot />

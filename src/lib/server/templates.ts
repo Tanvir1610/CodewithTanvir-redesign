@@ -14,6 +14,7 @@ export const TEMPLATE_FILES: Record<string, string> = {
   'akhada-gym': 'akhada/akhada-v1.0.0.zip',
   'pathshala-coaching': 'pathshala/pathshala-v1.0.0.zip',
   'adda-cafe': 'adda/adda-v1.0.0.zip',
+  'sutravani-saree-store': 'sutravani/sutravani-v1.0.0.zip',
 }
 
 export const TEMPLATE_BUCKET = 'templates'

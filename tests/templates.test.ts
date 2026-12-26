@@ -32,6 +32,18 @@ test('a coming-soon template that links a demo has the demo and image on disk', 
   }
 })
 
+test('only templates built with Next.js use the Next.js answers, and the saree store says its checkout is a demo', async () => {
+  const { websiteFaqs } = await import('../src/app/templates/faqs.ts')
+  for (const t of availableTemplates().filter(t => t.kind !== 'workflow' && !t.stack.some(s => s.startsWith('Next.js')))) {
+    const text = JSON.stringify(websiteFaqs(t.slug))
+    assert.doesNotMatch(text, /Next\.js|Vercel/, t.slug)
+    assert.match(text, /Which licence/, t.slug)
+  }
+  const saree = TEMPLATES.find(t => t.slug === 'sutravani-saree-store')!
+  assert.match(saree.summary, /Checkout is a demo/)
+  assert.match(saree.features.join(' '), /AI-generated samples/)
+})
+
 test('every workflow on sale has its own FAQ answers', async () => {
   const { workflowFaqs } = await import('../src/app/templates/faqs.ts')
   for (const t of availableTemplates().filter(t => t.kind === 'workflow')) {
