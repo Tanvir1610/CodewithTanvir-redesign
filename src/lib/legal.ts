@@ -56,7 +56,7 @@ export const PRIVACY_POLICY: LegalDoc = {
   title: 'Privacy Policy',
   heading: ['Privacy', 'policy'],
   description: `What personal data ${SITE.name} collects, why, who it is shared with, and your rights.`,
-  updated: '19 December 2026',
+  updated: '26 December 2026',
   intro: `This notice explains how ${who} ("we") handles personal data on this website and in our services. For privacy questions or complaints, contact ${SITE.founder} at ${contact}.`,
   sections: [
     { title: 'What we collect and why', body: [[
@@ -68,18 +68,21 @@ export const PRIVACY_POLICY: LegalDoc = {
       'Payment records (amount, status, payment ID). Card and bank details are handled by Razorpay; we never see or store them.',
       'Messages you send to the website chat assistant, to answer your question.',
       'Anonymous usage statistics (pages visited, device type), to improve the site. These do not identify you.',
+      'Visits from a link in an email we sent to your business: the link carries a code for your business, so we can see that it was opened, which page it opened and whether the WhatsApp or contact link was tapped. We use this to decide whether to follow up. Visits without such a link are not recorded this way.',
     ]] },
     { title: 'Legal basis', body: ['We use your data with your consent (for example when you send a form or chat message) or because we need it to provide what you asked for (an account, a course, a project). You can withdraw consent at any time by emailing us; we will stop using that data, though some services may no longer work.'] },
     { title: 'Who receives your data', body: ['We use these service providers. Some of them store data outside India.', [
       'Clerk: accounts and sign-in',
       'Supabase: our database (enquiries, applications, payment records, courses)',
       'Razorpay: payments',
-      'Google: application forms and enquiry email alerts',
+      'Google: application forms, enquiry email alerts and our record of businesses we have contacted',
+      'n8n: visit alerts from links in our emails, and handling replies to them',
       'Hostinger: our email updates (Hostinger Reach), for people who agreed to them',
       'Vercel: hosting and anonymous usage statistics',
     ], 'We never sell your personal data.'] },
     { title: 'How long we keep it', body: [[
       'Enquiries: up to 24 months after our last contact.',
+      'Records of businesses we have emailed, including link visits: up to 24 months after our last contact.',
       'Website check requests: up to 24 months after our last contact. Email-update records: until you unsubscribe, then a record that you unsubscribed so we do not email you again.',
       'Job applications that are not successful: up to 6 months after the role closes.',
       'Payment records: as long as tax law requires.',
