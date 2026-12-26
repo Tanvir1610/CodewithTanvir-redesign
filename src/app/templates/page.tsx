@@ -15,7 +15,7 @@ import { TEMPLATE_FAQS } from './faqs'
 
 const TITLE = 'Website Templates for Indian Salons, Clinics, Gyms and Coaching Classes'
 const DESCRIPTION =
-  'Ready-made Next.js, React and Tailwind website templates and n8n automations for Indian local businesses: prices in rupees, WhatsApp booking and Google-ready SEO. Buy once, download instantly.'
+  'Ready-made website templates (Next.js or plain HTML) and n8n automations for Indian local businesses: salons, clinics, gyms, coaching, cafes and saree shops. Prices in rupees, instant download.'
 
 const GROUPS: { id: string; title: string; items: Template[] }[] = [
   { id: 'tpl-websites', title: 'Website templates', items: TEMPLATES.filter(t => kindOf(t) === 'website') },
@@ -37,8 +37,8 @@ export default function TemplatesPage() {
             <div className="section-label rise">Templates</div>
             <h1 className="page-title rise rise-1">Websites for local business,<br /><span className="gradient-text">ready to launch</span></h1>
             <p className="lead rise rise-2">
-              Next.js and Tailwind templates made for Indian salons, clinics, gyms and coaching classes. Prices in rupees,
-              WhatsApp booking built in, and one file to edit. Plus ready-made n8n automations for the work around them.
+              Templates made for Indian salons, clinics, gyms, coaching classes, cafes and saree shops. Prices in rupees, and
+              names, prices and products in one file to edit. Plus ready-made n8n automations for the work around them.
               Buy once and download straight away.
             </p>
           </div>

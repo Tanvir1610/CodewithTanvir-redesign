@@ -1,5 +1,5 @@
 export const TEMPLATE_FAQS = [
-  { q: 'What do I get after I pay?', a: 'A download button appears on the template page straight away. You get the full Next.js source code as a zip, a setup guide and the licence. You can download again any time from the same account.' },
+  { q: 'What do I get after I pay?', a: 'A download button appears on the template page straight away. You get the full source code as a zip, a setup guide and the licence. You can download again any time from the same account.' },
   { q: 'Do I need to know coding?', a: 'Basic comfort with editing a text file helps. All names, prices and timings are in one file. If you would rather not touch code, add our setup service and we put it online with your content.' },
   { q: 'Where can I host it?', a: 'Free on Vercel, or on Hostinger and most web hosts as a static site. The setup guide covers both.' },
   { q: 'Which licence do I need?', a: 'Standard covers one website for one business. Agency covers up to 10 client websites. Neither lets you resell the template itself.' },
@@ -8,6 +8,23 @@ export const TEMPLATE_FAQS = [
 ]
 
 type Faq = { q: string; a: string }
+
+/** Questions for a website template that differs from the Next.js ones, by slug. The licence, refund and GST answers are shared. */
+const WEBSITE_FAQS: Record<string, Faq[]> = {
+  'sutravani-saree-store': [
+    { q: 'What do I get after I pay?', a: 'A download button appears on this page straight away. You get the website and the phone app as a zip of HTML, CSS and JavaScript files with the sample pictures, a setup guide and the licence. You can download again any time from the same account.' },
+    { q: 'Can I take orders with it straight away?', a: 'Not yet. The checkout is a demo: it takes no payment and sends no order. A developer needs to connect a payment provider, such as Razorpay, and a place to store orders. The newsletter form also needs your mailing list. The setup guide shows where each one goes, and you can ask us for our setup service.' },
+    { q: 'Can I use the pictures?', a: 'They are AI-generated samples to show the design. Replace them with photos of the pieces you really sell before you launch. The products, prices, delivery times and return terms are made up too.' },
+    { q: 'Is the phone app on the Play Store or App Store?', a: 'No. It is a web app: customers open it in their phone’s browser and can add it to the home screen. It needs a host with HTTPS.' },
+    { q: 'Do I need to know coding?', a: 'Basic comfort with editing a text file is enough for products, prices and pictures. Connecting payments and orders needs a developer.' },
+    { q: 'Where can I host it?', a: 'On Hostinger or any web host with HTTPS: upload the files, there is nothing to build. The setup guide covers it.' },
+  ],
+}
+
+const SHARED_WEBSITE_QUESTIONS = ['Which licence do I need?', 'Can I get a refund?', 'Is GST added?']
+
+export const websiteFaqs = (slug: string): Faq[] =>
+  WEBSITE_FAQS[slug] ? [...WEBSITE_FAQS[slug], ...TEMPLATE_FAQS.filter(f => SHARED_WEBSITE_QUESTIONS.includes(f.q))] : TEMPLATE_FAQS
 
 const WORKFLOW_COMMON_FAQS: Faq[] = [
   { q: 'Which licence do I need?', a: 'Standard covers one business. Agency covers up to 10 client businesses. Neither lets you resell or share the workflow file itself.' },
