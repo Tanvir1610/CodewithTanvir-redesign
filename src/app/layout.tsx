@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 import { ClerkProvider } from '@clerk/nextjs'
 import { Toaster } from 'sonner'
 import { Analytics } from '@vercel/analytics/next'
@@ -162,6 +163,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               /_vercel/*, which only exists on Vercel; elsewhere (Hostinger) they 404 and log console errors. */}
           {ON_VERCEL && <Analytics />}
           {ON_VERCEL && <SpeedInsights />}
+          {/* Visit alerts for people we emailed: does nothing unless the link carries a lead code
+              (?ref=CWT-…). Ordinary visitors are never reported. Disclosed in the privacy policy. */}
+          <Script src="/cwt-signal.js" strategy="afterInteractive" />
           <Toaster
             position="top-right"
             richColors
