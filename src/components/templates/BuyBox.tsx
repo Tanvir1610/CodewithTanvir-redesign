@@ -84,7 +84,7 @@ export function BuyBox({ slug, name, standardInr, agencyInr, kind = 'website' }:
       {isLoaded && !isSignedIn ? (
         <div style={{ textAlign: 'center' }}>
           <p style={{ color: 'var(--fg2)', fontSize: 14, margin: '0 0 12px' }}>Sign in first. Your download stays on your account, so you can get it again any time.</p>
-          <Link href={`/sign-in?redirect_url=${encodeURIComponent(`/templates/${slug}`)}`} className="btn-solid" style={{ width: '100%' }}>Sign in to buy</Link>
+          <Link href={`/sign-in?redirect_url=${encodeURIComponent(`/templates/${slug}`)}`} rel="nofollow" className="btn-solid" style={{ width: '100%' }}>Sign in to buy</Link>
         </div>
       ) : (
         <>

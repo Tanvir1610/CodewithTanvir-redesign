@@ -9,7 +9,10 @@ import { SITE } from '@/lib/site'
  */
 export const dynamic = 'force-static'
 
-const PRIVATE = ['/dashboard', '/api/', '/sign-in', '/sign-up', '/application-status', '/admin']
+// /sign-in and /sign-up are left out on purpose. Public pages link to them, so Google finds them,
+// and it can only obey their noindex if it is allowed to open them. Blocked here, they show up in
+// Search Console as "Blocked by robots.txt" and can still be listed as a bare link.
+const PRIVATE = ['/dashboard', '/api/', '/application-status', '/admin']
 
 // AI search / answer-engine crawlers are explicitly welcomed so the studio can be
 // cited in ChatGPT, Claude, Perplexity, Gemini, Copilot and Apple Intelligence answers.
