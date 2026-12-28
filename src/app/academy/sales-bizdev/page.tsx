@@ -304,7 +304,7 @@ export default function SalesBizDevCoursePage() {
                     {!isSignedIn && (
                       <div style={{ marginTop:14, padding:'12px 16px', border:'1px solid rgba(79,124,255,0.25)', background:'rgba(79,124,255,0.05)', textAlign:'center' }}>
                         <p style={{ color:'var(--fg2)', fontSize:12, marginBottom:10 }}>Sign in to enroll — course access is tied to your account</p>
-                        <Link href="/sign-in" className="btn-ghost" style={{ fontSize: 12, padding:'8px 18px', display:'inline-flex' }}>Sign In to Continue</Link>
+                        <Link href="/sign-in" rel="nofollow" className="btn-ghost" style={{ fontSize: 12, padding:'8px 18px', display:'inline-flex' }}>Sign In to Continue</Link>
                       </div>
                     )}
 

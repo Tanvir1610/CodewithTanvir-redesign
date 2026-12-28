@@ -39,7 +39,8 @@ const nextConfig = {
         ],
       },
       // Private, signed-in areas: never indexed, even if Google learns a URL from a link.
-      // robots.txt also stops crawling them; this header covers redirects and direct hits.
+      // robots.txt also stops crawling them, except /sign-in and /sign-up: public pages link to
+      // those, so crawlers must be able to open them and read this header.
       ...['/dashboard', '/dashboard/:path*', '/admin', '/admin/:path*', '/application-status', '/sign-in', '/sign-in/:path*', '/sign-up', '/sign-up/:path*'].map(source => ({
         source,
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
