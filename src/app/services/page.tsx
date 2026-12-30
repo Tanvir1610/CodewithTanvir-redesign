@@ -12,7 +12,7 @@ import { SERVICES, PROCESS, HOME_FAQS, SITE, absoluteUrl } from '@/lib/site'
 
 const TITLE = 'Web, Mobile App, UI/UX & AI Development Services'
 const DESCRIPTION =
-  'Full-stack web development, React Native mobile apps, UI/UX design, backend APIs, AI integration and SaaS development — scoped, priced and delivered by one senior team.'
+  'Full-stack web development, React Native mobile apps, UI/UX design, backend APIs, AI integration, SaaS development and video editing, scoped and priced for your project.'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/services' })
 
@@ -56,8 +56,8 @@ export default function ServicesPage() {
               Services built<br /><span className="gradient-text">for scale</span>
             </h1>
             <p className="lead rise rise-2">
-              We offer six core services — web development, mobile apps, UI/UX design, backend APIs, AI integration and
-              SaaS development. Hire us for one, or for the whole product. Looking for a{' '}
+              We offer {SERVICES.length} services: web development, mobile apps, UI/UX design, backend APIs, AI integration,
+              SaaS development and video editing. Hire us for one, or for the whole product. Looking for a{' '}
               <Link href="/web-development-company-india" className="hero-link">web development company in India</Link>? Here is how we work with businesses across the country.
             </p>
 
