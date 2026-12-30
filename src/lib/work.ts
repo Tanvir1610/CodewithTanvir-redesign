@@ -1,7 +1,7 @@
 /**
  * "Selected work": transparent portfolio pages for client projects and for products
  * CodewithTanvir built itself. The label on each entry says which one it is. Facts come from
- * the founder (Errorless), the client's live site (Rutu Ice Cream) or this repository (the
+ * the founder (Errorless), the client's site (Rutu Ice Cream, Cafesito) or this repository (the
  * platform). Never add a client name, a result or a number here unless it is real, you can
  * stand behind it and the client is happy to be shown.
  */
@@ -48,6 +48,7 @@ export const SERVICE_ANCHORS: Record<string, string> = {
   'backend-api-development': 'backend and API development',
   'ai-integration': 'AI integration services',
   'saas-development': 'SaaS development',
+  'video-editing': 'video editing',
 }
 
 export const WORK: WorkItem[] = [
@@ -90,6 +91,44 @@ export const WORK: WorkItem[] = [
     },
     // Fill this in only with the shop's own words. While it is empty the site shows no testimonial.
     testimonial: { quote: '', name: '', role: '' },
+  },
+  {
+    slug: 'cafesito',
+    name: 'Cafesito Coffee & Resto',
+    label: 'Client project',
+    status: 'In progress',
+    seoTitle: 'Cafesito: Café Website Design in Anand | CodewithTanvir',
+    metaDescription:
+      'A one-page website for Cafesito Coffee & Resto in Vallabh Vidyanagar, Anand, with a visual menu, table requests on WhatsApp and directions.',
+    h1: 'Cafesito: a café website where a table request starts on WhatsApp',
+    summary:
+      'Cafesito Coffee & Resto is a café in Vallabh Vidyanagar, Anand. We designed and built a one-page website for it: visitors look through the pizzas, garlic bread and shakes, pick a day, time and group size, and send a table request on WhatsApp.',
+    problem:
+      'The café’s Google listing had no website, so people who found it there had no page to see the food or ask for a table.',
+    role:
+      'Tanvirahmad Vhora leads the project and is the café’s direct contact. Design and build are done by CodewithTanvir.',
+    decisions: [
+      { title: 'A table request, not a booking system', detail: 'Visitors slide to a time, choose a day and the number of people, and the page writes the message for them. Nothing is sent until they press send in WhatsApp, and the café confirms the table itself.' },
+      { title: 'The food leads the page', detail: 'Each dish is shown with a large picture of its own, and the colours come from the café’s green wall and yellow chairs.' },
+      { title: 'One page with no framework', detail: 'The site is plain HTML, CSS and JavaScript with a small animation library, hosted on Vercel. A café site this size does not need a database or a content system.' },
+      { title: 'Details in one settings file', detail: 'The WhatsApp number, opening hours, dishes and prices sit in one file, so adding the full menu later is a small change.' },
+    ],
+    features: ['Pizzas, garlic bread and shakes shown one by one', '“Fill your table” menu that visitors can copy as a list', 'Table request that writes the WhatsApp message', 'Live open or closed status in Indian time', 'Address, directions and common questions', 'A still version for visitors who ask their device for less motion'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Motion', 'WhatsApp links', 'Google Maps', 'Vercel'],
+    statusNote:
+      'The first version is up on a Vercel address, with six dishes from the menu. It is not in Google yet.',
+    next: 'The full menu and prices go in before the site launches.',
+    links: [{ label: 'See the Cafesito site so far', href: 'https://cafesito-website.vercel.app/' }],
+    screenshots: [
+      { src: '/work/cafesito-home.webp', alt: 'Cafesito home page: a tall chocolate milk shake in front of the café’s name on a green wall', width: 1358, height: 860 },
+      { src: '/work/cafesito-table-request.webp', alt: 'Table request on the Cafesito site: a time slider, day and group size, with the WhatsApp message it writes', width: 1358, height: 550 },
+    ],
+    services: ['full-stack-development', 'ui-ux-design'],
+    glance: {
+      product: 'The website of Cafesito Coffee & Resto, a client project',
+      scope: 'Page design, writing, the visual menu, the WhatsApp table request and publishing',
+      outcome: 'A working first version, with six dishes and table requests that open in WhatsApp ready to send',
+    },
   },
   {
     slug: 'errorless',

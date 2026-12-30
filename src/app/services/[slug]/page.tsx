@@ -9,7 +9,7 @@ import { ClientEffects } from '@/components/shared/ClientEffects'
 import { FaqSection }    from '@/components/shared/FaqSection'
 import { JsonLd, breadcrumbLd, webPageLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo'
-import { FOUNDING_SPOTS_LEFT, PACKAGES, PROCESS, SERVICES, SITE, absoluteUrl, formatInr } from '@/lib/site'
+import { CUSTOM_QUOTES, FOUNDING_SPOTS_LEFT, PACKAGES, PROCESS, SERVICES, SITE, absoluteUrl, formatInr, listText } from '@/lib/site'
 import { SERVICE_PAGES } from '@/lib/service-pages'
 import { workForService } from '@/lib/work'
 import { insightsForService } from '@/lib/insights'
@@ -51,6 +51,8 @@ export default async function ServicePage({ params }: Props) {
   const { svc, page } = f
   const path = `/services/${slug}`
   const packages = page.packages.map(p => PACKAGES.find(x => x.slug === p)).filter(p => p !== undefined)
+  const customQuote = CUSTOM_QUOTES.find(q => q.slug === slug)
+  const steps = page.process ?? PROCESS
   const built = workForService(slug)
   const reading = insightsForService(slug)
   const others = SERVICES.filter(s => s.slug !== slug && SERVICE_PAGES[s.slug])
@@ -128,7 +130,7 @@ export default async function ServicePage({ params }: Props) {
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12 }}>
                   {svc.features.map(x => <li key={x} style={{ display: 'flex', gap: 12, color: 'var(--fg)', fontSize: 16, lineHeight: 1.6 }}><Tick />{x}</li>)}
                 </ul>
-                <h3 style={{ fontSize: 18, color: 'var(--fg)', margin: '32px 0 14px' }}>Technology</h3>
+                <h3 style={{ fontSize: 18, color: 'var(--fg)', margin: '32px 0 14px' }}>{svc.techLabel ?? 'Technology'}</h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   {svc.tech.map(t => <span key={t} className="chip">{t}</span>)}
                 </div>
@@ -167,12 +169,26 @@ export default async function ServicePage({ params }: Props) {
           </section>
         )}
 
+        {customQuote && (
+          <section className="section" style={{ background: 'var(--bg2)' }} aria-labelledby="quote-title">
+            <div className="section-inner rpy">
+              <div className="section-label">Pricing</div>
+              <h2 id="quote-title" className="section-heading">Custom price for every client</h2>
+              <p className="lead" style={{ maxWidth: 760 }}>
+                There is no fixed price. Your quote depends on {listText(customQuote.dependsOn)}. You get it in writing, and
+                work starts only after you agree to it.
+              </p>
+              <Link href={`/contact?service=${slug}`} className="btn-solid" style={{ marginTop: 28 }}>Get a custom quote <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
+            </div>
+          </section>
+        )}
+
         <section className="section" aria-labelledby="process-title">
           <div className="section-inner rpy">
             <div className="section-label">How it works</div>
             <h2 id="process-title" className="section-heading">Our process</h2>
             <ol className="process-grid" style={{ listStyle: 'none', padding: 0 }}>
-              {PROCESS.map(step => (
+              {steps.map(step => (
                 <li key={step.step} className="process-step-item">
                   <div className="process-num" aria-hidden>{step.step}</div>
                   <h3 style={{ fontSize: 19, color: 'var(--fg)', marginBottom: 10 }}>{step.title}</h3>

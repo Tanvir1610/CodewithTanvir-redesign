@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Globe, Layers, Server, Smartphone, Palette, BrainCircuit, ArrowUpRight, type LucideIcon } from 'lucide-react'
+import { Globe, Layers, Server, Smartphone, Palette, BrainCircuit, Film, ArrowUpRight, type LucideIcon } from 'lucide-react'
 import { SERVICES } from '@/lib/site'
 
 const ICONS: Record<string, LucideIcon> = {
@@ -9,6 +9,7 @@ const ICONS: Record<string, LucideIcon> = {
   'backend-api-development': Server,
   'ai-integration': BrainCircuit,
   'saas-development': Globe,
+  'video-editing': Film,
 }
 
 export function ServicesSection() {
@@ -21,7 +22,7 @@ export function ServicesSection() {
             <h2 id="services-title" className="section-heading fade-up delay-1">Web, mobile app &amp; AI development<br />for startups and businesses in India</h2>
             <p className="lead fade-up delay-2" style={{ margin: 0, maxWidth: 760 }}>
               Based in Anand, Gujarat, we work remotely with startups and businesses across India: business websites, web apps,
-              Android and iOS apps, SaaS products and AI features. You deal directly with the founder, from the first call to launch.
+              Android and iOS apps, SaaS products and AI features. We also edit videos, at a custom price. You deal directly with the founder, from the first call to launch.
               See <Link href="/services" className="hero-link">all our services</Link>, <Link href="/pricing" className="hero-link">our prices</Link>,
               why we are a <Link href="/web-development-company-india" className="hero-link">web development company in India</Link> you deal with directly,
               or <Link href="/contact" className="hero-link">book a free discovery call</Link>.

@@ -9,8 +9,8 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import {
-  SITE, SERVICES, PACKAGES, PROCESS, HOME_FAQS, PRICING_FAQS, SHOWCASE, NAV_LINKS, STATS,
-  FOUNDING_SPOTS_LEFT, formatInr,
+  SITE, SERVICES, PACKAGES, CUSTOM_QUOTES, PROCESS, HOME_FAQS, PRICING_FAQS, SHOWCASE, NAV_LINKS, STATS,
+  FOUNDING_SPOTS_LEFT, formatInr, listText,
 } from '../src/lib/site.ts'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -88,8 +88,10 @@ for (const s of curated.officialServices) {
     ({ answer, links, source } = s.from)
   } else if (s.from.type === 'service') {
     const v = bySlug(SERVICES, s.from.slug)
-    answer = `${v.title}: ${v.desc} What this includes: ${v.features.join(', ')}. Technologies: ${v.tech.join(', ')}.`
-    links = [{ label: 'Services', href: '/services' }, { label: 'Contact us', href: '/contact' }]
+    const quote = CUSTOM_QUOTES.find(q => q.slug === v.slug)
+    answer = `${v.title}: ${v.desc} What this includes: ${v.features.join(', ')}. ${v.techLabel ?? 'Technologies'}: ${v.tech.join(', ')}.` +
+      (quote ? ` The quote depends on ${listText(quote.dependsOn)}.` : '')
+    links = [quote ? { label: v.title, href: `/services/${v.slug}` } : { label: 'Services', href: '/services' }, { label: 'Contact us', href: '/contact' }]
     source = `site.ts SERVICES[${v.slug}]`
   } else if (s.from.type === 'package') {
     const p = bySlug(PACKAGES, s.from.slug)
@@ -107,7 +109,7 @@ add({
   examples: ['What are your prices?', 'How much does a project cost?', 'How much will a website cost?', 'Can I get a quotation?'],
   answer: `Published ${founding ? 'founding-client ' : ''}package prices: ` +
     PACKAGES.map(p => `${p.name} ${p.from ? 'from ' : ''}${formatInr(founding ? p.foundingInr : p.standardInr)}${p.unit ?? ''}`).join('; ') +
-    `. No GST is charged. Anything outside a package is quoted in writing before work starts, and app MVPs are scoped after a free discovery call. For a project-specific quotation, contact ${SITE.email}.`,
+    `. ${CUSTOM_QUOTES.map(q => q.name).join(' and ')} has no fixed price and is quoted for each client. No GST is charged. Anything outside a package is quoted in writing before work starts, and app MVPs are scoped after a free discovery call. For a project-specific quotation, contact ${SITE.email}.`,
   links: [{ label: 'Pricing', href: '/pricing' }, { label: 'Contact us', href: '/contact' }],
   source: 'site.ts PACKAGES, FOUNDING_SPOTS_LEFT, PRICING_FAQS',
 })
@@ -149,6 +151,7 @@ const PRICING_FAQ_KEYWORDS = [
   ['gst', 'tax', 'taxes', 'hidden costs', 'vat'],
   ['international', 'outside india', 'usd', 'dollars', 'abroad', 'overseas', 'foreign clients'],
   ['not in a package', 'custom quote', 'something else', 'outside a package', 'custom requirement'],
+  ['video editing price', 'video editing cost', 'price of video editing', 'cost of video editing', 'reel price', 'editing charges'],
 ]
 PRICING_FAQS.forEach((f, i) => add({
   id: `pricing-faq-${i + 1}`, category: 'faq', title: f.q, keywords: PRICING_FAQ_KEYWORDS[i] ?? [], examples: [f.q], answer: f.a,

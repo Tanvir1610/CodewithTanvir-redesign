@@ -43,6 +43,8 @@ export type Service = {
   desc: string
   features: string[]
   tech: string[]
+  /** Heading for `tech` when the list is not technology, e.g. "Formats". */
+  techLabel?: string
 }
 
 export const SERVICES: Service[] = [
@@ -100,6 +102,16 @@ export const SERVICES: Service[] = [
     features: ['Multi-tenancy', 'Subscription billing', 'Analytics dashboards', 'User onboarding', 'Role-based access', 'Email automation'],
     tech: ['Clerk', 'Stripe', 'Razorpay', 'Supabase', 'Resend', 'Vercel'],
   },
+  {
+    slug: 'video-editing',
+    num: '07',
+    title: 'Video Editing',
+    short: 'Reels, Shorts, YouTube and promo videos edited from your footage, at a custom price.',
+    desc: 'You send the footage and we edit it into Reels, Shorts, YouTube videos or promo videos that are ready to post. There is no fixed price: the quote is made for you, based on what you need.',
+    features: ['Editing from your raw footage', 'Captions', 'Motion graphics', 'Thumbnails', 'Single videos or a monthly batch', 'Written quote before work starts'],
+    tech: ['Instagram Reels', 'YouTube Shorts', 'YouTube videos', 'Promo videos'],
+    techLabel: 'Formats',
+  },
 ]
 
 export const PROCESS = [
@@ -116,7 +128,7 @@ export const PROCESS = [
 export const HOME_FAQS = [
   {
     q: 'What does CodewithTanvir do?',
-    a: 'CodewithTanvir is a product studio that designs and builds full-stack web applications, cross-platform mobile apps, SaaS products, backend APIs and AI integrations — from first idea to launch and ongoing support.',
+    a: 'CodewithTanvir is a product studio that designs and builds full-stack web applications, cross-platform mobile apps, SaaS products, backend APIs and AI integrations — from first idea to launch and ongoing support. We also edit videos for businesses and creators.',
   },
   {
     q: 'Which technologies do you use?',
@@ -128,7 +140,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'How much does a project cost?',
-    a: 'Fixed-price packages start at ₹14,999 for a Starter Website and ₹34,999 for a Business Website (founding-client prices), with a Website Care plan from ₹2,999 a month. Web and Android app MVPs start from ₹85,000–₹99,000 and are scoped after a free discovery call. No GST is charged. See the pricing page for every package.',
+    a: 'Fixed-price packages start at ₹14,999 for a Starter Website and ₹34,999 for a Business Website (founding-client prices), with a Website Care plan from ₹2,999 a month. Web and Android app MVPs start from ₹85,000–₹99,000 and are scoped after a free discovery call. Video editing has no fixed price: you get a custom quote for what you need. No GST is charged. See the pricing page for every package.',
   },
   {
     q: 'Do you work with international clients remotely?',
@@ -163,6 +175,15 @@ export const SHOWCASE = [
     desc: 'A one-page website for an ice cream shop in Anand, Gujarat. Visitors browse flavours, put together a party order and send it to the shop on WhatsApp.',
     url: 'https://rutu-ice-cream.vercel.app/',
     cta: 'Visit the site',
+    tech: ['HTML', 'CSS', 'JavaScript', 'WhatsApp', 'Google Maps'],
+  },
+  {
+    name: 'Cafesito Coffee & Resto',
+    kind: 'Client project',
+    status: 'In progress',
+    desc: 'A one-page website for a café in Vallabh Vidyanagar, Anand. Visitors look through the pizzas and shakes, pick a day, time and group size, and ask for a table on WhatsApp.',
+    url: 'https://cafesito-website.vercel.app/',
+    cta: 'See it so far',
     tech: ['HTML', 'CSS', 'JavaScript', 'WhatsApp', 'Google Maps'],
   },
   {
@@ -256,6 +277,26 @@ export const PACKAGES: Package[] = [
     foundingInr: 85000, standardInr: 120000 },
 ]
 
+/** Services sold without a package price. The quote is made for each client, so no figure is shown. */
+export type CustomQuote = {
+  slug: string         // the service's slug in SERVICES
+  name: string
+  for: string
+  includes: string[]
+  /** What the quote is based on. */
+  dependsOn: string[]
+}
+
+export const CUSTOM_QUOTES: CustomQuote[] = [
+  { slug: 'video-editing', name: 'Video Editing', for: 'Businesses and creators who post videos',
+    includes: ['Reels, Shorts, YouTube and promo videos', 'Captions, motion graphics and thumbnails if you want them', 'A single video or a monthly batch', 'A written quote before work starts'],
+    dependsOn: ['how many videos you need', 'how long each one is', 'the style of editing', 'when you need them'] },
+]
+
+/** "a, b, c and d" */
+export const listText = (items: string[]) =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
+
 export const formatInr = (n: number) => `₹${n.toLocaleString('en-IN')}`
 
 export const PRICING_FAQS = [
@@ -264,4 +305,5 @@ export const PRICING_FAQS = [
   { q: 'Is GST included?', a: 'CodewithTanvir is not registered under GST, so no GST is charged. The price you are quoted is the price you pay.' },
   { q: 'Do you work with clients outside India?', a: 'Yes. International projects are quoted in US dollars — for example, a Starter Website is $399 and a Business Website $799 at standard prices.' },
   { q: 'What if I need something that is not in a package?', a: 'Tell us what you need. Anything outside a package is quoted in writing before work starts, so there are no surprise charges.' },
+  { q: 'How much does video editing cost?', a: `Video editing has no fixed price. The quote is made for you and depends on ${listText(CUSTOM_QUOTES[0].dependsOn)}. Tell us what you need and you get the price in writing before any work starts.` },
 ]

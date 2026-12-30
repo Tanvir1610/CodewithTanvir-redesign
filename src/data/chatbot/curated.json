@@ -256,6 +256,33 @@
         "type": "service",
         "slug": "ui-ux-design"
       }
+    },
+    {
+      "id": "service-video-editing",
+      "name": "Video Editing",
+      "keywords": [
+        "video editing",
+        "video editor",
+        "edit video",
+        "edit my video",
+        "reels",
+        "reel",
+        "shorts",
+        "youtube video",
+        "youtube editing",
+        "promo video",
+        "thumbnail"
+      ],
+      "examples": [
+        "Do you do video editing?",
+        "Can you edit my videos?",
+        "Can you edit Instagram Reels?",
+        "Do you edit YouTube videos?"
+      ],
+      "from": {
+        "type": "service",
+        "slug": "video-editing"
+      }
     }
   ],
   "entries": [

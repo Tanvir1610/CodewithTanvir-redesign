@@ -6,7 +6,7 @@
     "email": "tanvir@codewithtanvir.in",
     "phone": "+91 6354686821",
     "foundingPricesActive": true,
-    "entryCount": 41
+    "entryCount": 43
   },
   "entries": [
     {
@@ -703,12 +703,13 @@
         "clients",
         "client projects",
         "work you have done",
-        "rutu ice cream"
+        "rutu ice cream",
+        "cafesito coffee & resto"
       ],
       "id": "portfolio-platform",
       "category": "product",
       "title": "Our work (portfolio)",
-      "answer": "Client work: Rutu Ice Cream. A one-page website for an ice cream shop in Anand, Gujarat. Visitors browse flavours, put together a party order and send it to the shop on WhatsApp. We also built Errorless (our own product) and this website, which includes marketing pages, a client dashboard with projects, messages and payments, Razorpay checkout, and a full recruitment system with an applicant tracker. The Work page has the details of each. Contact tanvir@codewithtanvir.in to discuss what you need.",
+      "answer": "Client work: Rutu Ice Cream. A one-page website for an ice cream shop in Anand, Gujarat. Visitors browse flavours, put together a party order and send it to the shop on WhatsApp. Cafesito Coffee & Resto. A one-page website for a café in Vallabh Vidyanagar, Anand. Visitors look through the pizzas and shakes, pick a day, time and group size, and ask for a table on WhatsApp. We also built Errorless (our own product) and this website, which includes marketing pages, a client dashboard with projects, messages and payments, Razorpay checkout, and a full recruitment system with an applicant tracker. The Work page has the details of each. Contact tanvir@codewithtanvir.in to discuss what you need.",
       "source": "site.ts SHOWCASE"
     },
     {
@@ -841,6 +842,30 @@
         {
           "label": "Pricing",
           "href": "/pricing"
+        }
+      ],
+      "examples": [
+        "How much does video editing cost?"
+      ],
+      "keywords": [
+        "video editing price",
+        "video editing cost",
+        "price of video editing",
+        "cost of video editing",
+        "reel price",
+        "editing charges"
+      ],
+      "id": "pricing-faq-6",
+      "category": "faq",
+      "title": "How much does video editing cost?",
+      "answer": "Video editing has no fixed price. The quote is made for you and depends on how many videos you need, how long each one is, the style of editing and when you need them. Tell us what you need and you get the price in writing before any work starts.",
+      "source": "site.ts PRICING_FAQS[5]"
+    },
+    {
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing"
         },
         {
           "label": "Contact us",
@@ -871,7 +896,7 @@
       "id": "pricing-overview",
       "category": "pricing",
       "title": "Pricing",
-      "answer": "Published founding-client package prices: Starter Website ₹14,999; Business Website ₹34,999; Website Care Plan ₹2,999/month; SEO Setup ₹9,999; AI Website Assistant ₹24,999; UI/UX Design ₹2,500/screen; Web App MVP from ₹99,000; Android App MVP from ₹85,000. No GST is charged. Anything outside a package is quoted in writing before work starts, and app MVPs are scoped after a free discovery call. For a project-specific quotation, contact tanvir@codewithtanvir.in.",
+      "answer": "Published founding-client package prices: Starter Website ₹14,999; Business Website ₹34,999; Website Care Plan ₹2,999/month; SEO Setup ₹9,999; AI Website Assistant ₹24,999; UI/UX Design ₹2,500/screen; Web App MVP from ₹99,000; Android App MVP from ₹85,000. Video Editing has no fixed price and is quoted for each client. No GST is charged. Anything outside a package is quoted in writing before work starts, and app MVPs are scoped after a free discovery call. For a project-specific quotation, contact tanvir@codewithtanvir.in.",
       "source": "site.ts PACKAGES, FOUNDING_SPOTS_LEFT, PRICING_FAQS"
     },
     {
@@ -1228,6 +1253,42 @@
     {
       "links": [
         {
+          "label": "Video Editing",
+          "href": "/services/video-editing"
+        },
+        {
+          "label": "Contact us",
+          "href": "/contact"
+        }
+      ],
+      "examples": [
+        "Do you do video editing?",
+        "Can you edit my videos?",
+        "Can you edit Instagram Reels?",
+        "Do you edit YouTube videos?"
+      ],
+      "keywords": [
+        "video editing",
+        "video editor",
+        "edit video",
+        "edit my video",
+        "reels",
+        "reel",
+        "shorts",
+        "youtube video",
+        "youtube editing",
+        "promo video",
+        "thumbnail"
+      ],
+      "id": "service-video-editing",
+      "category": "service",
+      "title": "Video Editing",
+      "answer": "Video Editing: You send the footage and we edit it into Reels, Shorts, YouTube videos or promo videos that are ready to post. There is no fixed price: the quote is made for you, based on what you need. What this includes: Editing from your raw footage, Captions, Motion graphics, Thumbnails, Single videos or a monthly batch, Written quote before work starts. Formats: Instagram Reels, YouTube Shorts, YouTube videos, Promo videos. The quote depends on how many videos you need, how long each one is, the style of editing and when you need them.",
+      "source": "site.ts SERVICES[video-editing]"
+    },
+    {
+      "links": [
+        {
           "label": "Services",
           "href": "/services"
         },
@@ -1295,7 +1356,7 @@
       "id": "services-overview",
       "category": "service",
       "title": "Our services",
-      "answer": "CodewithTanvir offers these services: Website Development; Business Website Development; Affordable Website Development; Custom Software Development; SaaS Product Development; AI Integration; Backend & API Development; Android Application Development; SEO Services; UI/UX Design. Ask me about any of them for details. Errorless is not a service: it is a separate product we own.",
+      "answer": "CodewithTanvir offers these services: Website Development; Business Website Development; Affordable Website Development; Custom Software Development; SaaS Product Development; AI Integration; Backend & API Development; Android Application Development; SEO Services; UI/UX Design; Video Editing. Ask me about any of them for details. Errorless is not a service: it is a separate product we own.",
       "source": "official services list (curated.json)"
     },
     {

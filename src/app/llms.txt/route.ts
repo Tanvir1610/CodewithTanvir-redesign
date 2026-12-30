@@ -1,4 +1,4 @@
-import { SITE, SERVICES, HOME_FAQS, PROCESS, SHOWCASE, PACKAGES, FOUNDING_SPOTS_LEFT, formatInr } from '@/lib/site'
+import { SITE, SERVICES, HOME_FAQS, PROCESS, SHOWCASE, PACKAGES, CUSTOM_QUOTES, FOUNDING_SPOTS_LEFT, formatInr } from '@/lib/site'
 import { JOBS, isOpen } from '@/lib/jobs'
 import { SERVICE_PAGES } from '@/lib/service-pages'
 import { WORK } from '@/lib/work'
@@ -22,7 +22,7 @@ Key facts:
 - Services: ${SERVICES.map(s => s.title).join('; ')}.
 - Core stack: Next.js, React, TypeScript, React Native (Expo), Node.js, Python, PostgreSQL, Supabase, Figma, OpenAI, Claude API.
 - Process: ${PROCESS.map(p => p.title).join(' → ')}.
-- Pricing (INR, no GST charged${FOUNDING_SPOTS_LEFT > 0 ? '; founding-client prices for the first 3 clients' : ''}): ${PACKAGES.map(p => `${p.name} ${p.from ? 'from ' : ''}${formatInr(FOUNDING_SPOTS_LEFT > 0 ? p.foundingInr : p.standardInr)}${p.unit ?? ''}`).join('; ')}. Full details: ${SITE.url}/pricing
+- Pricing (INR, no GST charged${FOUNDING_SPOTS_LEFT > 0 ? '; founding-client prices for the first 3 clients' : ''}): ${PACKAGES.map(p => `${p.name} ${p.from ? 'from ' : ''}${formatInr(FOUNDING_SPOTS_LEFT > 0 ? p.foundingInr : p.standardInr)}${p.unit ?? ''}`).join('; ')}. Quoted for each client, no fixed price: ${CUSTOM_QUOTES.map(q => q.name).join('; ')}. Full details: ${SITE.url}/pricing
 - Work: ${SHOWCASE.map(s => `${s.name} (${s.kind.toLowerCase()}, ${s.status.toLowerCase()})${s.url.startsWith('http') ? ` ${s.url}: ${s.desc}` : ''}`).join('; ')}.
 - Contact: ${SITE.email} or ${SITE.phone} — replies within 24 hours.
 - Policies: [Terms](${u('/terms')}), [Privacy](${u('/privacy')}), [Refunds](${u('/refund-policy')}).

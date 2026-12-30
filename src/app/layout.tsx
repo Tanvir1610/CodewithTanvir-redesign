@@ -110,7 +110,7 @@ const siteLd = {
       identifier: { '@type': 'PropertyValue', propertyID: 'Udyam Registration Number', value: SITE.udyam },
       areaServed: 'Worldwide',
       priceRange: '$$',
-      knowsAbout: ['Web development', 'Mobile app development', 'UI/UX design', 'SaaS', 'Artificial intelligence', 'Next.js', 'React Native', 'TypeScript', 'Supabase'],
+      knowsAbout: ['Web development', 'Mobile app development', 'UI/UX design', 'SaaS', 'Artificial intelligence', 'Next.js', 'React Native', 'TypeScript', 'Supabase', 'Video editing'],
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, availableLanguage: ['English', 'Hindi'] },
       sameAs: Object.values(SITE.socials),
       hasOfferCatalog: {

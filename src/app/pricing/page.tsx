@@ -8,11 +8,11 @@ import { ClientEffects } from '@/components/shared/ClientEffects'
 import { FaqSection }    from '@/components/shared/FaqSection'
 import { JsonLd, breadcrumbLd, webPageLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo'
-import { FOUNDING_SPOTS_LEFT, PACKAGES, PRICING_FAQS, SITE, absoluteUrl, formatInr } from '@/lib/site'
+import { CUSTOM_QUOTES, FOUNDING_SPOTS_LEFT, PACKAGES, PRICING_FAQS, SITE, absoluteUrl, formatInr, listText } from '@/lib/site'
 
 const TITLE = 'Pricing — Website, App & AI Development Packages in India'
 const DESCRIPTION =
-  'Fixed-price packages in INR: Starter Website from ₹14,999, Business Website, monthly Website Care, SEO setup, AI website assistant, UI/UX design, and web or Android app MVPs. No GST, no hidden costs.'
+  'Fixed-price packages in INR: Starter Website from ₹14,999, Business Website, monthly Website Care, SEO setup, AI website assistant, UI/UX design, and web or Android app MVPs. Video editing is quoted for each client. No GST.'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/pricing' })
 
@@ -57,8 +57,8 @@ export default function PricingPage() {
             <div className="section-label rise">Pricing</div>
             <h1 className="page-title rise rise-1">Clear prices,<br /><span className="gradient-text">fixed scope</span></h1>
             <p className="lead rise rise-2">
-              Every package has a fixed price in rupees and a written scope. No GST is charged, and anything outside a
-              package is quoted before work starts.
+              Every package has a fixed price in rupees and a written scope. Video editing gets a custom price for each
+              client. No GST is charged, and anything outside a package is quoted before work starts.
             </p>
             {founding && (
               <div className="status-pill rise rise-3" style={{ marginTop: 24 }}>
@@ -111,6 +111,25 @@ export default function PricingPage() {
                   </li>
                 )
               })}
+              {CUSTOM_QUOTES.map(q => (
+                <li key={q.slug} id={q.slug} className="card fade-up" style={{ padding: 24, display: 'flex', flexDirection: 'column' }}>
+                  <h3 style={{ fontSize: 20, color: 'var(--fg)', margin: '0 0 4px' }}>{q.name}</h3>
+                  <p style={{ fontSize: 14, color: 'var(--fg3)', margin: '0 0 18px' }}>{q.for}</p>
+                  <p style={{ fontSize: 34, fontWeight: 700, color: 'var(--fg)', letterSpacing: '-0.02em', margin: '0 0 4px' }}>Custom price</p>
+                  <p style={{ fontSize: 13, color: 'var(--fg3)', margin: '0 0 20px', minHeight: 20 }}>Based on what you need</p>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 16px', display: 'grid', gap: 8 }}>
+                    {q.includes.map(i => (
+                      <li key={i} style={{ display: 'flex', gap: 10, fontSize: 15, color: 'var(--fg)', lineHeight: 1.5 }}>
+                        <Check size={16} aria-hidden style={{ color: 'var(--success)', flexShrink: 0, marginTop: 3 }} />{i}
+                      </li>
+                    ))}
+                  </ul>
+                  <p style={{ fontSize: 13, color: 'var(--fg2)', lineHeight: 1.6, margin: '0 0 20px' }}>Your quote depends on {listText(q.dependsOn)}.</p>
+                  <Link href={`/contact?service=${q.slug}`} className="btn-ghost btn-sm" style={{ marginTop: 'auto' }}>
+                    Get a quote for {q.name} <ArrowRight size={16} aria-hidden />
+                  </Link>
+                </li>
+              ))}
             </ul>
             <p style={{ marginTop: 24, fontSize: 14, color: 'var(--fg3)', textAlign: 'center' }}>
               Prices in Indian rupees. CodewithTanvir is not registered under GST, so no GST is added. International clients are quoted in US dollars.

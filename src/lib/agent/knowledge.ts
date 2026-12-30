@@ -7,8 +7,8 @@
  * /mcp rather than importing this module.
  */
 import {
-  SITE, SERVICES, PROCESS, HOME_FAQS, PACKAGES, PRICING_FAQS, SHOWCASE,
-  FOUNDING_SPOTS_LEFT, formatInr,
+  SITE, SERVICES, PROCESS, HOME_FAQS, PACKAGES, CUSTOM_QUOTES, PRICING_FAQS, SHOWCASE,
+  FOUNDING_SPOTS_LEFT, formatInr, listText,
 } from '@/lib/site'
 import { CAREERS_FAQS, JOBS, isOpen, formatDate } from '@/lib/jobs'
 import { MARKDOWN_PAGES, type MarkdownPage } from '@/lib/agent/pages'
@@ -58,6 +58,10 @@ export function pricing() {
       unit: p.unit ?? null, startingPrice: !!p.from,
       includes: p.includes, excludes: p.excludes, timeline: p.timeline, revisions: p.revisions,
     })),
+    customQuotes: CUSTOM_QUOTES.map(q => ({
+      service: q.slug, name: q.name, for: q.for, price: 'Custom quote, no fixed price',
+      includes: q.includes, dependsOn: q.dependsOn, quoteForm: u(`/contact?service=${q.slug}`),
+    })),
     paymentTerms: PRICING_FAQS.find(f => f.q.startsWith('How do payments'))?.a ?? null,
     url: u('/pricing'),
   }
@@ -102,14 +106,14 @@ export const AGENT_TOOLS: AgentTool[] = [
   {
     name: 'list_services',
     title: 'Services',
-    description: `The services ${SITE.name} offers (web, mobile, UI/UX, backend, AI, SaaS) with features and tech stack.`,
+    description: `The services ${SITE.name} offers (web, mobile, UI/UX, backend, AI, SaaS, video editing) with features and tech stack.`,
     inputSchema: NO_ARGS,
     run: () => services(),
   },
   {
     name: 'get_pricing',
     title: 'Pricing packages',
-    description: 'Fixed-price packages in INR with what is included, timeline, revisions and payment terms.',
+    description: 'Fixed-price packages in INR with what is included, timeline, revisions and payment terms, plus services quoted for each client.',
     inputSchema: NO_ARGS,
     run: () => pricing(),
   },
@@ -159,14 +163,19 @@ const servicesBlock = () => SERVICES.map(s => `### ${s.title}
 ${s.desc}
 
 - Includes: ${s.features.join(', ')}
-- Tech: ${s.tech.join(', ')}`).join('\n\n')
+- ${s.techLabel ?? 'Tech'}: ${s.tech.join(', ')}`).join('\n\n')
 
 const pricingBlock = () => PACKAGES.map(p => `### ${p.name} — ${priceOf(p)}${founding ? ` (standard ${formatInr(p.standardInr)}${p.unit ?? ''})` : ''}
 
 For: ${p.for}. Timeline: ${p.timeline}. Revisions: ${p.revisions}.
 
 - Includes: ${p.includes.join('; ')}
-- Not included: ${p.excludes.join('; ')}`).join('\n\n')
+- Not included: ${p.excludes.join('; ')}`).concat(CUSTOM_QUOTES.map(q => `### ${q.name} — custom quote, no fixed price
+
+For: ${q.for}. The quote depends on ${listText(q.dependsOn)}.
+
+- Includes: ${q.includes.join('; ')}
+- Ask for a quote: ${u(`/contact?service=${q.slug}`)}`)).join('\n\n')
 
 const faqBlock = (list: readonly { q: string; a: string }[]) =>
   list.map(f => `**${f.q}**\n${f.a}`).join('\n\n')
@@ -187,7 +196,7 @@ ${PROCESS.map(p => `${Number(p.step)}. **${p.title}** — ${p.desc}`).join('\n')
 
 ## Pricing
 
-${PACKAGES.map(p => `- ${p.name}: ${priceOf(p)}`).join('\n')}
+${PACKAGES.map(p => `- ${p.name}: ${priceOf(p)}`).concat(CUSTOM_QUOTES.map(q => `- ${q.name}: custom quote`)).join('\n')}
 
 No GST is charged.${founding ? ' Founding-client prices apply to the first 3 clients.' : ''} Details: ${u('/pricing')}
 

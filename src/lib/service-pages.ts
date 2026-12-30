@@ -20,6 +20,8 @@ export type ServicePage = {
   depth?: DepthSection[]
   /** Slugs from PACKAGES that fit this service. */
   packages: string[]
+  /** Steps shown instead of PROCESS, for a service that does not follow the software process. */
+  process?: { step: string; title: string; desc: string }[]
   faqs: { q: string; a: string }[]
 }
 
@@ -172,6 +174,32 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       { q: 'Do you help after launch?', a: 'Yes. Every project includes a post-launch support window, and monthly maintenance plans are available for updates and new features.' },
       {"q": "Can you build a multi-tenant SaaS?", "a": "Yes. Multi-tenancy, where each customer organisation’s data is kept separate, is a standard part of our SaaS builds."},
       {"q": "Should I start with an MVP?", "a": "Usually, yes. The Web App MVP package covers login, roles, a database, a dashboard and an admin panel, with the scope fixed after a free discovery call."},
+    ],
+  },
+  'video-editing': {
+    seoTitle: 'Video Editing for Reels, Shorts & YouTube | CodewithTanvir',
+    metaDescription:
+      'Video editing for businesses and creators: Reels, Shorts, YouTube and promo videos edited from your footage, with a custom quote based on what you need.',
+    h1: 'Video editing for Reels, Shorts and YouTube',
+    intro:
+      'CodewithTanvir edits videos for businesses and creators. You send the footage, and we turn it into Reels, Shorts, YouTube videos or promo videos that are ready to post. Every quote is made for the client, so you pay for what you need.',
+    whoFor: [
+      'Businesses that want Reels and promo videos from their own footage',
+      'YouTubers and creators who want help with editing',
+      'Coaches and teachers who record lessons or talks',
+    ],
+    packages: [],
+    process: [
+      { step: '01', title: 'Tell us what you need', desc: 'The kind of video, how many, how long, and any video whose style you like.' },
+      { step: '02', title: 'Get your quote', desc: 'You get a price in writing for your videos. Work starts only after you agree to it.' },
+      { step: '03', title: 'We edit', desc: 'You share the footage, and we edit it and send you the video to check.' },
+      { step: '04', title: 'Post it', desc: 'Once you are happy with the video, you get the final file, ready to post.' },
+    ],
+    faqs: [
+      { q: 'How much does video editing cost?', a: 'There is no fixed price. The quote depends on how many videos you need, how long each one is, the style of editing and when you need them. You get it in writing before any work starts.' },
+      { q: 'Which videos do you edit?', a: 'Instagram Reels, YouTube Shorts, longer YouTube videos and promo videos. Captions, motion graphics and thumbnails can be part of the quote.' },
+      { q: 'Can I get videos edited every month?', a: 'Yes. Ask for a single video or a batch every month, and the quote will cover the number you need.' },
+      { q: 'What should I send for a quote?', a: 'Tell us the kind of video, the number of videos, the length you want and your deadline. A link to a video you like helps us understand the style.' },
     ],
   },
 }

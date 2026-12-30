@@ -13,7 +13,7 @@ import { WORK } from '@/lib/work'
 
 const TITLE = 'Selected Work: Client Work and Our Own Products'
 const DESCRIPTION =
-  'A website for Rutu Ice Cream in Anand, plus our own products: Errorless, an AI code debugging tool, and this platform. The problem, stack and decisions behind each.'
+  'Websites for Rutu Ice Cream and Cafesito in Anand, plus our own products: Errorless, an AI code debugging tool, and this platform. How and why we built each.'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/work' })
 

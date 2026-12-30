@@ -472,6 +472,9 @@ textarea.field { resize: vertical; min-height: 140px; }
 .services-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 640px)  { .services-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+/* A last card left alone in its row spans the row instead of leaving empty slots. */
+@media (min-width: 640px) and (max-width: 1023.98px) { .services-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 1024px) { .services-grid > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; } }
 .service-card-item {
   display: flex; flex-direction: column;
   padding: 28px 24px; position: relative; overflow: hidden;

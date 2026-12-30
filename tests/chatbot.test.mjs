@@ -31,9 +31,9 @@ test('every entry is well formed, sourced and free of placeholders', () => {
   }
 })
 
-test('all 10 official services have an entry; Errorless is a product, never a service', () => {
+test('all 11 official services have an entry; Errorless is a product, never a service', () => {
   const official = ['Website Development', 'Business Website Development', 'Affordable Website Development', 'Custom Software Development',
-    'SaaS Product Development', 'AI Integration', 'Backend & API Development', 'Android Application Development', 'SEO Services', 'UI/UX Design']
+    'SaaS Product Development', 'AI Integration', 'Backend & API Development', 'Android Application Development', 'SEO Services', 'UI/UX Design', 'Video Editing']
   const serviceTitles = kb.entries.filter(e => e.id.startsWith('service-') && e.id !== 'services-overview').map(e => e.title)
   assert.deepEqual([...serviceTitles].sort(), [...official].sort())
   const err = kb.entries.find(e => e.id === 'product-errorless')
@@ -153,6 +153,9 @@ test('the FAQ questions from the brief each reach the right entry', () => {
     ['Do you do custom software development?', 'service-custom-software'],
     ['Do you offer affordable websites?', 'service-affordable-website'],
     ['Do you build business websites?', 'service-business-website'],
+    ['Do you do video editing?', 'service-video-editing'],
+    ['Can you edit Instagram Reels?', 'service-video-editing'],
+    ['How much does video editing cost?', 'pricing-faq-6'],
     ['How long does a website take?', 'faq-3'],
     ['What technologies do you use?', 'faq-2'],
     ['Are you a real person?', 'assistant-about'],
