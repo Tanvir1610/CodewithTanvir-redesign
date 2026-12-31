@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { CheckCircle2, Loader2, Send } from 'lucide-react'
 import { SITE } from '@/lib/site'
+import { openAtTop, prefillChoice } from '@/lib/prefill'
 import { BUSINESS_TYPES, EMAIL_CONSENT_TEXT, type Source } from '@/lib/leads/websiteCheck'
 
 const EMPTY = { name: '', businessName: '', email: '', whatsapp: '', website: '', businessType: '', company: '' }
@@ -18,10 +19,12 @@ export function WebsiteCheckForm() {
   const [sent, setSent] = useState<null | { consent: boolean }>(null)
   const [fieldError, setFieldError] = useState<{ field: string; error: string } | null>(null)
 
-  // /website-check?from=home records that the person came from the home page section.
+  // /website-check#from=home records that the person came from the home page section.
   useEffect(() => {
+    if (prefillChoice('from', window.location) !== 'home') return
+    openAtTop()
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
-    if (new URLSearchParams(window.location.search).get('from') === 'home') setSource('home-page')
+    setSource('home-page')
   }, [])
 
   const update = (k: Field) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {

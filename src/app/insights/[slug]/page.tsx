@@ -115,7 +115,7 @@ export default async function InsightPage({ params }: Props) {
                   See our <Link href={`/services/${a.service.slug}`} className="hero-link">{a.service.anchor}</Link>, or send your requirements for a fixed quote.
                 </p>
               </div>
-              <Link href={`/contact?service=${a.service.slug}`} className="btn-solid">Get a quote <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
+              <Link href={`/contact#service=${a.service.slug}`} className="btn-solid">Get a quote <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
             </aside>
           </div>
         </article>

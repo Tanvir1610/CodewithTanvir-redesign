@@ -45,6 +45,8 @@ const nextConfig = {
         source,
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       })),
+      // Template previews are made-up businesses. The page to find in search is /templates/<slug>.
+      { source: '/demos/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
     ]
   },
   async redirects() {

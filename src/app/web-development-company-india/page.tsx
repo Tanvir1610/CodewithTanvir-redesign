@@ -83,7 +83,7 @@ export default function WebDevelopmentCompanyIndiaPage() {
               and SaaS products for startups and businesses across India, remotely, with a written scope, a fixed price and a demo every week.
             </p>
             <div className="rise rise-3" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 32 }}>
-              <Link href="/contact?service=full-stack-development" className="btn-solid">Book a free discovery call <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
+              <Link href="/contact#service=full-stack-development" className="btn-solid">Book a free discovery call <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
               <Link href="/pricing" className="btn-ghost">See prices</Link>
             </div>
           </div>
@@ -166,7 +166,7 @@ export default function WebDevelopmentCompanyIndiaPage() {
               <h2 id="india-cta" style={{ fontSize: 24, color: 'var(--fg)', margin: '0 0 6px' }}>Tell us what you need</h2>
               <p style={{ color: 'var(--fg2)', fontSize: 16, margin: 0 }}>Free discovery call, a fixed quote and a reply within 24 hours.</p>
             </div>
-            <Link href="/contact?service=full-stack-development" className="btn-grad">Book a free discovery call <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
+            <Link href="/contact#service=full-stack-development" className="btn-grad">Book a free discovery call <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
           </div>
         </section>
       </main>

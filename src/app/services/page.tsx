@@ -92,7 +92,7 @@ export default function ServicesPage() {
                     <Link href={`/services/${svc.slug}`} className="btn-solid btn-sm">
                       More about {svc.title} <ArrowRight size={16} className="btn-arrow" aria-hidden />
                     </Link>
-                    <Link href={`/contact?service=${svc.slug}`} className="btn-ghost btn-sm">Get a quote</Link>
+                    <Link href={`/contact#service=${svc.slug}`} className="btn-ghost btn-sm">Get a quote</Link>
                   </div>
                 </div>
 

@@ -8,6 +8,7 @@ import { ClientEffects } from '@/components/shared/ClientEffects'
 import { toast }         from 'sonner'
 import { SITE, SERVICES, PACKAGES, FOUNDING_SPOTS_LEFT, formatInr } from '@/lib/site'
 import { Mail, Phone, Clock, Globe2, Send, CheckCircle2, Loader2 } from 'lucide-react'
+import { openAtTop, prefillChoice } from '@/lib/prefill'
 import { BUDGETS, CUSTOM_BUDGET_HINT, isCustomBudget } from '@/lib/leads/budget'
 
 const contactInfo = [
@@ -31,14 +32,17 @@ export default function ContactPage() {
   const [customPlan, setCustomPlan] = useState(false)
   const customBudget = isCustomBudget(form.budget)
 
-  // Pre-select a service or package when arriving from /services?service=<slug> or /pricing?package=<slug>
+  // Pre-select a service or package when arriving at /contact#service=<slug> or /contact#package=<slug>
   useEffect(() => {
-    const sp = new URLSearchParams(window.location.search)
-    const svc = SERVICES.find(s => s.slug === sp.get('service'))
-    const pkg = PACKAGES.find(p => p.slug === sp.get('package'))
+    const service = prefillChoice('service', window.location)
+    const packageSlug = prefillChoice('package', window.location)
+    const svc = SERVICES.find(s => s.slug === service)
+    const pkg = PACKAGES.find(p => p.slug === packageSlug)
     const value = pkg ? packageLabel(pkg) : svc?.title
+    if (!value) return
+    openAtTop()
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
-    if (value) setForm(f => ({ ...f, service: value }))
+    setForm(f => ({ ...f, service: value }))
   }, [])
 
   const update = (k: keyof typeof EMPTY) =>

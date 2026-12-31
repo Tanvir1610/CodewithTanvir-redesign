@@ -98,7 +98,7 @@ export default async function ServicePage({ params }: Props) {
             <h1 className="page-title rise rise-1" style={{ maxWidth: 900 }}>{page.h1}</h1>
             <p className="lead rise rise-2" style={{ maxWidth: 760 }}>{page.intro}</p>
             <div className="rise rise-3" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 32 }}>
-              <Link href={`/contact?service=${slug}`} className="btn-solid">Get a free quote <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
+              <Link href={`/contact#service=${slug}`} className="btn-solid">Get a free quote <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
               <Link href="/pricing" className="btn-ghost">See prices</Link>
             </div>
           </div>
@@ -178,7 +178,7 @@ export default async function ServicePage({ params }: Props) {
                 There is no fixed price. Your quote depends on {listText(customQuote.dependsOn)}. You get it in writing, and
                 work starts only after you agree to it.
               </p>
-              <Link href={`/contact?service=${slug}`} className="btn-solid" style={{ marginTop: 28 }}>Get a custom quote <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
+              <Link href={`/contact#service=${slug}`} className="btn-solid" style={{ marginTop: 28 }}>Get a custom quote <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
             </div>
           </section>
         )}
@@ -241,7 +241,7 @@ export default async function ServicePage({ params }: Props) {
             </ul>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 24 }}>
               <p style={{ color: 'var(--fg2)', fontSize: 16, margin: 0 }}>Tell us about your project. Free consultation, reply within 24 hours.</p>
-              <Link href={`/contact?service=${slug}`} className="btn-grad">Start a project <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
+              <Link href={`/contact#service=${slug}`} className="btn-grad">Start a project <ArrowRight size={18} className="btn-arrow" aria-hidden /></Link>
             </div>
           </div>
         </section>

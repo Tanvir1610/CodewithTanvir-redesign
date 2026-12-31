@@ -186,7 +186,7 @@ export const INSIGHTS: Insight[] = [
       { h: 'How to keep the first version affordable', p: [
         'Start with the smallest app that does one job well for your users, and launch it on the platform most of them use. In India most smartphone users are on Android, so many businesses launch an Android app first and add iOS once the app has proved itself.',
         'Design before you build. A clickable prototype of the main screens, made in Figma during [UI/UX design](/services/ui-ux-design), shows what is really needed before any development money is spent.',
-        'For the full scope of what we build, see our [mobile app development](/services/mobile-app-development) service, compare packages on the [pricing page](/pricing), or [send us your app idea](/contact?service=mobile-app-development) for a fixed quote.'] },
+        'For the full scope of what we build, see our [mobile app development](/services/mobile-app-development) service, compare packages on the [pricing page](/pricing), or [send us your app idea](/contact#service=mobile-app-development) for a fixed quote.'] },
     ],
     service: { slug: 'mobile-app-development', anchor: 'mobile app development' },
   },
@@ -218,7 +218,7 @@ export const INSIGHTS: Insight[] = [
         'AI providers charge for the text that goes in and out of each request, so cost grows with traffic and with how much context each answer needs. Choose the smallest model that answers your questions well, send only the content each question needs, and set monthly limits and alerts. Review the costs after the first month of real use and adjust.'] },
       { h: 'Where to start', p: [
         'Collect the 30 to 50 questions customers ask most often, with the answers you give today. That list shows which kind of chatbot you need and becomes the test it must pass before launch.',
-        'See what we build under [AI integration services](/services/ai-integration), read about [AI use cases, costs and risks for Indian businesses](/insights/ai-integration-for-indian-businesses), or [ask us for a quote](/contact?service=ai-integration).'] },
+        'See what we build under [AI integration services](/services/ai-integration), read about [AI use cases, costs and risks for Indian businesses](/insights/ai-integration-for-indian-businesses), or [ask us for a quote](/contact#service=ai-integration).'] },
     ],
     service: { slug: 'ai-integration', anchor: 'AI integration services' },
   },
@@ -251,7 +251,7 @@ export const INSIGHTS: Insight[] = [
       { h: 'How the build usually runs', p: [
         'After the discovery call, the core screens are designed and approved first, often as a clickable prototype made during [UI/UX design](/services/ui-ux-design). Then the product is built with a working demo every week: accounts and data structure first, then the core feature, then billing and emails, then launch.',
         'Underneath, the [backend and API development](/services/backend-api-development) decides how well the product scales, so the data model is planned for many customers from the start, with each customer’s data kept separate.',
-        'Our own platform uses the same building blocks: a signed-in dashboard, Razorpay payments and role-based access. [See how we built the CodewithTanvir platform](/work/codewithtanvir-platform), read about our [SaaS development](/services/saas-development) service, or [tell us about your product](/contact?service=saas-development).'] },
+        'Our own platform uses the same building blocks: a signed-in dashboard, Razorpay payments and role-based access. [See how we built the CodewithTanvir platform](/work/codewithtanvir-platform), read about our [SaaS development](/services/saas-development) service, or [tell us about your product](/contact#service=saas-development).'] },
     ],
     service: { slug: 'saas-development', anchor: 'SaaS development' },
   },
