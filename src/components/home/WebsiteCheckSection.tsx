@@ -16,7 +16,7 @@ export function WebsiteCheckSection() {
               No website yet? We&apos;ll tell you what a simple one should have.
             </p>
           </div>
-          <Link href={`${WEBSITE_CHECK_PATH}?from=home`} className="btn-solid">
+          <Link href={`${WEBSITE_CHECK_PATH}#from=home`} className="btn-solid">
             Check my website <ArrowRight size={18} className="btn-arrow" aria-hidden />
           </Link>
         </div>

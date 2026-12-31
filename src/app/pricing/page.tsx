@@ -105,7 +105,7 @@ export default function PricingPage() {
                       <div><dt style={{ display: 'inline', color: 'var(--fg3)' }}>Timeline: </dt><dd style={{ display: 'inline', margin: 0 }}>{p.timeline}</dd></div>
                       {p.revisions !== '—' && <div><dt style={{ display: 'inline', color: 'var(--fg3)' }}>Revisions: </dt><dd style={{ display: 'inline', margin: 0 }}>{p.revisions}</dd></div>}
                     </dl>
-                    <Link href={`/contact?package=${p.slug}`} className={p.featured ? 'btn-solid btn-sm' : 'btn-ghost btn-sm'} style={{ marginTop: 'auto' }}>
+                    <Link href={`/contact#package=${p.slug}`} className={p.featured ? 'btn-solid btn-sm' : 'btn-ghost btn-sm'} style={{ marginTop: 'auto' }}>
                       Enquire about {p.name} <ArrowRight size={16} aria-hidden />
                     </Link>
                   </li>
@@ -125,7 +125,7 @@ export default function PricingPage() {
                     ))}
                   </ul>
                   <p style={{ fontSize: 13, color: 'var(--fg2)', lineHeight: 1.6, margin: '0 0 20px' }}>Your quote depends on {listText(q.dependsOn)}.</p>
-                  <Link href={`/contact?service=${q.slug}`} className="btn-ghost btn-sm" style={{ marginTop: 'auto' }}>
+                  <Link href={`/contact#service=${q.slug}`} className="btn-ghost btn-sm" style={{ marginTop: 'auto' }}>
                     Get a quote for {q.name} <ArrowRight size={16} aria-hidden />
                   </Link>
                 </li>

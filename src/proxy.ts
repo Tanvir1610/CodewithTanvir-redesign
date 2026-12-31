@@ -1,6 +1,7 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { SITE } from '@/lib/site'
+import { prefillRedirect } from '@/lib/prefill'
 import { isMarkdownPage, markdownRoute, markdownUrl, prefersMarkdown, type MarkdownPage } from '@/lib/agent/pages'
 
 /**
@@ -61,6 +62,10 @@ function agentResponse(req: NextRequest): NextResponse {
   if (req.method !== 'GET' && req.method !== 'HEAD') return NextResponse.next()
 
   const { pathname } = req.nextUrl
+
+  // Old links such as /contact?package=mvp: one address per page, so search engines index /contact.
+  const single = prefillRedirect(pathname, req.nextUrl.search)
+  if (single) return NextResponse.redirect(new URL(single, req.url), 308)
 
   // Explicit Markdown alternates: /index.md, /pricing.md, ...
   const mdPage = pageFromMarkdownUrl(pathname)

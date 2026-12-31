@@ -60,7 +60,7 @@ export function pricing() {
     })),
     customQuotes: CUSTOM_QUOTES.map(q => ({
       service: q.slug, name: q.name, for: q.for, price: 'Custom quote, no fixed price',
-      includes: q.includes, dependsOn: q.dependsOn, quoteForm: u(`/contact?service=${q.slug}`),
+      includes: q.includes, dependsOn: q.dependsOn, quoteForm: u(`/contact#service=${q.slug}`),
     })),
     paymentTerms: PRICING_FAQS.find(f => f.q.startsWith('How do payments'))?.a ?? null,
     url: u('/pricing'),
@@ -175,7 +175,7 @@ For: ${p.for}. Timeline: ${p.timeline}. Revisions: ${p.revisions}.
 For: ${q.for}. The quote depends on ${listText(q.dependsOn)}.
 
 - Includes: ${q.includes.join('; ')}
-- Ask for a quote: ${u(`/contact?service=${q.slug}`)}`)).join('\n\n')
+- Ask for a quote: ${u(`/contact#service=${q.slug}`)}`)).join('\n\n')
 
 const faqBlock = (list: readonly { q: string; a: string }[]) =>
   list.map(f => `**${f.q}**\n${f.a}`).join('\n\n')
