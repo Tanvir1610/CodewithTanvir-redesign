@@ -13,6 +13,7 @@ const isProtectedRoute = createRouteMatcher([
   '/dashboard(.*)',
   '/admin(.*)',
   '/api/admin(.*)',
+  '/api/crm(.*)',
   '/api/razorpay/verify(.*)',
   '/api/course/content(.*)',
   '/api/course/enrollment-status(.*)',

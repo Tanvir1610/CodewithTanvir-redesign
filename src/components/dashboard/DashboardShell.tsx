@@ -7,11 +7,13 @@ import { useUser, UserButton } from '@clerk/nextjs'
 import * as Dialog from '@radix-ui/react-dialog'
 import {
   LayoutDashboard, FolderOpen, MessageSquare, Calendar, CreditCard, Settings,
-  ShieldCheck, GraduationCap, Users, Menu, X, PanelLeftClose, PanelLeftOpen,
+  ShieldCheck, GraduationCap, Users, UserSearch, Menu, X, PanelLeftClose, PanelLeftOpen,
   type LucideIcon,
 } from 'lucide-react'
 import { useUIStore } from '@/store'
 import { ThemeToggle } from '@/components/shared/ThemeToggle'
+import { NoticeBell } from '@/components/crm/NoticeBell'
+import { AdminProvider } from '@/components/crm/ui'
 import { SITE } from '@/lib/site'
 
 /**
@@ -39,12 +41,17 @@ const clientNav: NavItem[] = [
   { href: '/dashboard/settings', icon: Settings,        label: 'Settings' },
 ]
 
-// Same routes and order as before; admin-only entries are inserted after Overview.
 const adminNav: NavItem[] = [
   clientNav[0],
-  { href: '/dashboard/admin',   icon: ShieldCheck, label: 'Admin' },
-  { href: '/admin/recruitment', icon: Users,       label: 'Recruitment' },
-  ...clientNav.slice(1),
+  { href: '/dashboard/clients',  icon: Users,         label: 'Clients' },
+  { href: '/dashboard/projects', icon: FolderOpen,    label: 'Projects' },
+  { href: '/dashboard/messages', icon: MessageSquare, label: 'Messages' },
+  { href: '/dashboard/meetings', icon: Calendar,      label: 'Meetings' },
+  { href: '/dashboard/payments', icon: CreditCard,    label: 'Payments' },
+  { href: '/dashboard/course',   icon: GraduationCap, label: 'My Course' },
+  { href: '/admin/recruitment',  icon: UserSearch,    label: 'Recruitment' },
+  { href: '/dashboard/admin',    icon: ShieldCheck,   label: 'Admin' },
+  { href: '/dashboard/settings', icon: Settings,      label: 'Settings' },
 ]
 
 function isActive(pathname: string, item: NavItem) {
@@ -100,7 +107,8 @@ function UserBadge({ name, isAdmin }: { name: string; isAdmin: boolean }) {
 
 /* ── Shell ── */
 
-export function DashboardShell({ children }: { children: React.ReactNode }) {
+/** `isAdmin` comes from the server-side check in dashboard/layout.tsx. It only decides what is shown. */
+export function DashboardShell({ isAdmin, children }: { isAdmin: boolean; children: React.ReactNode }) {
   const { user } = useUser()
   const pathname = usePathname() ?? ''
 
@@ -109,10 +117,6 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const drawerOpen = useUIStore(s => s.sidebarOpen)
   const setDrawerOpen = useUIStore(s => s.setSidebarOpen)
 
-  // UI gating only (server routes enforce real authorization). Guard against the env var being unset:
-  // `undefined === undefined` would otherwise show admin navigation while Clerk is still loading.
-  const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL
-  const isAdmin = !!adminEmail && user?.emailAddresses?.[0]?.emailAddress === adminEmail
   const nav = isAdmin ? adminNav : clientNav
   const currentLabel = nav.find(n => isActive(pathname, n))?.label ?? 'Dashboard'
   const firstName = user?.firstName || 'User'
@@ -126,6 +130,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   }, [setDrawerOpen])
 
   return (
+    <AdminProvider value={isAdmin}>
     <div className="dash-shell" data-collapsed={collapsed}>
       {/* ── Desktop sidebar (grid column, hidden below 1024px by CSS) ── */}
       <aside id="dash-sidebar" className="dash-aside" aria-label="Sidebar">
@@ -184,6 +189,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           <p className="dash-header-title">{currentLabel}</p>
 
           <div className="dash-header-actions">
+            <NoticeBell />
             <ThemeToggle />
             {/* Below 1024px the sidebar (and its avatar) is hidden, so keep account access in the header */}
             <span className="dash-header-user">
@@ -197,5 +203,6 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
     </div>
+    </AdminProvider>
   )
 }
