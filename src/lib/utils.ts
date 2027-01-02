@@ -24,9 +24,3 @@ export function truncate(str: string, length: number): string {
   if (str.length <= length) return str
   return str.substring(0, length) + '...'
 }
-
-export const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL || 'vhoratanvir1610@gmail.com'
-
-export function isAdmin(email: string): boolean {
-  return email === ADMIN_EMAIL
-}

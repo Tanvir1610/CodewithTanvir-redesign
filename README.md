@@ -11,8 +11,8 @@ npm run build && npm start
 ```
 
 Required environment variables (`.env.local`): `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`,
-`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
-`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`, `NEXT_PUBLIC_ADMIN_EMAIL`.
+`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
+`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`. Optional: `ADMIN_EMAILS` (see `docs/CRM.md`).
 
 ## Where things live
 
@@ -24,6 +24,7 @@ Required environment variables (`.env.local`): `NEXT_PUBLIC_CLERK_PUBLISHABLE_KE
 | Design tokens & components (dark + light theme) | `src/app/globals.css` |
 | Sitemap / robots / manifest / icons / OG image | `src/app/sitemap.ts`, `robots.ts`, `manifest.ts`, `icon.tsx`, `apple-icon.tsx`, `opengraph-image.tsx` |
 | AI-crawler summary | `public/llms.txt` |
+| Dashboard and CRM: screens, rules, database access | `src/components/crm/`, `src/lib/crm/` (see `docs/CRM.md`) |
 | Auth-protected routes | `src/proxy.ts` (only `/dashboard` and private APIs) |
 
 ## SEO & AEO checklist

@@ -1,46 +1,46 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
+
+export type Theme = 'dark' | 'light'
+const CHANGED = 'cw-theme'
+
+const read = (): Theme => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
+const subscribe = (done: () => void) => {
+  window.addEventListener(CHANGED, done)
+  return () => window.removeEventListener(CHANGED, done)
+}
 
 /**
- * ThemeToggle — dark/light switch for the CodewithTanvir design system.
- * Toggles `data-theme` on <html>, persists to localStorage as `cw-ds-theme`.
- * Dark-first by brand identity; an inline script in layout.tsx applies the
- * saved theme before paint to avoid a flash of the wrong theme.
+ * The site theme: `data-theme` on <html>, saved as `cw-ds-theme`. Every control that uses this hook
+ * (the header button, dashboard settings) stays in step. An inline script in layout.tsx applies the
+ * saved theme before paint; the server always renders the dark icon, so hydration matches.
  */
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    const current =
-      (document.documentElement.getAttribute('data-theme') as 'dark' | 'light') || 'dark'
-    setTheme(current)
-    setMounted(true)
-  }, [])
-
-  const toggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark'
+export function useTheme(): [Theme, (t: Theme) => void] {
+  const theme = useSyncExternalStore(subscribe, read, () => 'dark' as Theme)
+  const set = useCallback((next: Theme) => {
     document.documentElement.setAttribute('data-theme', next)
-    try {
-      localStorage.setItem('cw-ds-theme', next)
-    } catch {}
-    setTheme(next)
-  }
+    try { localStorage.setItem('cw-ds-theme', next) } catch {}
+    window.dispatchEvent(new Event(CHANGED))
+  }, [])
+  return [theme, set]
+}
 
+/** Dark/light switch. Dark-first by brand identity. */
+export function ThemeToggle() {
+  const [theme, setTheme] = useTheme()
   const isDark = theme === 'dark'
 
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       aria-pressed={!isDark}
       title={isDark ? 'Light mode' : 'Dark mode'}
       className="icon-btn"
     >
-      {/* Render a stable icon until mounted to avoid hydration mismatch */}
-      {mounted && !isDark ? (
+      {!isDark ? (
         // moon → currently light, click for dark
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />

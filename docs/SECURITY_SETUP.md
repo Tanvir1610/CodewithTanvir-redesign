@@ -5,7 +5,7 @@
 | Variable | Required | Notes |
 | --- | --- | --- |
 | `SUPABASE_SERVICE_ROLE_KEY` | **Yes** | Supabase → Project Settings → API → `service_role`. Server-only. Without it payments, enrollments, contact form and admin pages return errors (on purpose — no silent fallback). |
-| `ADMIN_EMAILS` | **Yes** | Comma-separated admin emails, e.g. `tanvir@codewithtanvir.in`. Must be the *verified primary* email of the Clerk account. |
+| `ADMIN_EMAILS` | No | Extra admin emails, comma-separated. The company address in `src/lib/site.ts` is always an admin. Each must be the *verified primary* email of its Clerk account. |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Yes | Use **newly regenerated** keys — the old ones are in public git history. |
 | `COURSE_COUPONS` | No | e.g. `CWT2024:500,DIWALI:300` (code:rupees off). Defaults to `CWT2024:500`. |
 
@@ -21,28 +21,8 @@ Alternatively make someone admin in Clerk → Users → (user) → Metadata → 
 
 > The YouTube video IDs were public before. Set both videos to **Unlisted** in YouTube Studio (or re-upload them) so old links can't be shared around.
 
-## 3. Still to do — Supabase Row Level Security (needs your database schema)
+## 3. Dashboard data
 
-The rest of the dashboard (projects, messages, meetings, payments, profile) still reads Supabase from the browser with the public anon key, because Supabase is not yet told who the Clerk user is. Until RLS is tightened, anyone holding the anon key may be able to read/write those tables directly.
-
-Planned fix:
-1. Enable **Clerk ↔ Supabase third-party auth** (Clerk dashboard → Integrations → Supabase; Supabase → Authentication → Sign In / Providers → Third-party → Clerk).
-2. Pass the Clerk session token to the browser Supabase client.
-3. Apply RLS policies so users only see their own rows and only admins see everything.
-
-To write correct policies, run this in **Supabase → SQL Editor** and send the result:
-
-```sql
--- Tables, columns and whether RLS is enabled
-select c.table_name, string_agg(c.column_name || ' ' || c.data_type, ', ' order by c.ordinal_position) as columns,
-       (select relrowsecurity from pg_class where relname = c.table_name and relnamespace = 'public'::regnamespace) as rls_enabled
-from information_schema.columns c
-where c.table_schema = 'public'
-group by c.table_name order by c.table_name;
-
--- Existing policies
-select tablename, policyname, cmd, roles, qual, with_check
-from pg_policies where schemaname = 'public' order by tablename, policyname;
-```
-
-(No passwords or keys are included in that output.)
+The browser never talks to Supabase. Every dashboard screen calls `/api/crm/*`, which checks the
+signed-in person on the server and returns only what they may see (`docs/CRM.md`). The tables keep
+row level security on with no public policies, so the public key can read and write nothing.
